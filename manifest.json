@@ -1,0 +1,18 @@
+{
+  "name": "KILO — Precision Strength Ledger",
+  "short_name": "KILO",
+  "description": "Local-first personal strength & biomechanics ledger with Google Drive AI Sync and Universal MCP",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
