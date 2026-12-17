@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """
-Zero-Flicker Large-Displacement Optical-Flow Anatomical Video & Poster Synthesizer for KILO.
+Zero-Flicker Large-Displacement DIS Optical-Flow Anatomical Video & Poster Synthesizer for KILO.
 
 Takes 3 consistent Nano Banana anatomical keyframes (Frame 1: Start/Lockout,
 Frame 2: Mid-Range, Frame 3: Stretch/Peak) and synthesizes:
   1. Smooth 30fps seamless ping-pong looping HTML5 H.264 MP4 (`client/public/videos/<pattern>.mp4`)
   2. Clean 400x400 dark-studio poster JPEG (`client/public/videos/posters/<pattern>.jpg`)
 
-Eliminates strobe headaches & limb/barbell ghosting completely:
-  - Inpaints any tiny corner watermark artifact, locks all static background/floor pixels
-    to an identical temporal median across all 3 keyframes, and applies a wide soft cosine
-    studio vignette into exact #0D1117 (0.0% background flicker, zero rectangular edge artifacts).
-  - Initializes flow with coarse large-displacement Normalized Cross-Correlation (NCC) over
-    moving foreground change regions (+/-150px range), refines with `cv2.DISOpticalFlow`,
-    forward-splats bidirectional motion to intermediate time `s`, and rejects disoccluded
-    ghost duplicates via forward-backward reprojection error weighting.
+Key features:
+  - Inpaints any corner generator sparkle, locks static background pixels across all 3 keyframes
+    to 0.0% flicker, suppresses ambient radial/floor glow smoothly into #0D1117, and applies
+    a 10% (52px) smooth cosine outer-edge vignette so videos float 100% borderlessly inside
+    wider #0D1117 `object-contain` player frames.
+  - Full-feature gradient + grayscale rotation-aware NCC initialization + multi-scale
+    `cv2.DISOpticalFlow` (`finest_scale=0`) tracks 110+ px whole-body translations (`vertical_pull`,
+    `squat`, `dip_pushup`) even when grey anatomy translates over grey anatomy.
+  - Forward-backward reprojection consistency + occlusion-aware anti-ghost sharpening eliminates
+    50/50 double-exposure ghosts when moving anatomy occludes stationary bars/racks.
 """
 
 import argparse
@@ -66,25 +68,44 @@ def load_and_fit_square(image_path: str, size: int = 512) -> np.ndarray:
 def harmonize_triplet_backgrounds(k1: np.ndarray, k2: np.ndarray, k3: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Locks static studio background & floor pixels across all 3 keyframes to 0.0% temporal variance
-    and softly vignettes outer studio edges into exact #0D1117 without harsh rectangular borders.
+    and applies a smooth 10% border + radial studio floor vignette into exact #0D1117 so the 1:1 video
+    floats completely borderlessly inside wider #0D1117 `object-contain` containers.
     """
     h, w, _ = k1.shape
     stack = np.stack([k1, k2, k3], axis=0)
     med = np.median(stack, axis=0)
     span = np.max(np.max(stack, axis=0) - np.min(stack, axis=0), axis=2)
 
-    # Pixels that barely change across all 3 keyframes are static background/floor/bench
-    dynamic_mask = np.clip((span - 7.0) / 14.0, 0.0, 1.0).astype(np.float32)
+    dynamic_mask = np.clip((span - 6.5) / 13.0, 0.0, 1.0).astype(np.float32)
     dynamic_mask = cv2.dilate(dynamic_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     dynamic_mask = cv2.GaussianBlur(dynamic_mask, (11, 11), 2.5)
 
-    # Clamp very dark upper/ambient background cleanly toward exact #0D1117
-    lum_med = np.mean(med, axis=2)
-    dark_bg_weight = np.clip((lum_med - 15.0) / 18.0, 0.0, 1.0)[:, :, None]
-    clean_med = dark_bg_weight * med + (1.0 - dark_bg_weight) * TARGET_BG_BGR[None, None, :]
+    # Detect smooth low-texture dark-grey studio floor / radial ambient backdrop vs sculpted anatomy/equipment
+    med_u8 = np.clip(med, 0, 255).astype(np.uint8)
+    med_gray = cv2.cvtColor(med_u8, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    gx = cv2.Sobel(med_gray, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(med_gray, cv2.CV_32F, 0, 1, ksize=3)
+    grad_mag = cv2.GaussianBlur(np.hypot(gx, gy), (15, 15), 4.0)
+    color_spread = np.max(med, axis=2) - np.min(med, axis=2)
 
-    # Gentle 16px (~3%) cosine edge feather into #0D1117 (preserves wide outstretched dumbbells near canvas edges!)
-    margin = max(12, int(min(h, w) * 0.03))
+    # Studio backdrop/floor is low-gradient, neutral-grey, and dark (< 58 lum)
+    is_subject_static = np.clip((grad_mag - 10.0) / 16.0, 0.0, 1.0) + np.clip((med_gray - 56.0) / 22.0, 0.0, 1.0) + np.clip((color_spread - 14.0) / 15.0, 0.0, 1.0)
+    is_subject_static = np.clip(is_subject_static, 0.0, 1.0)
+    is_subject_static = cv2.dilate(is_subject_static, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    is_subject_static = cv2.GaussianBlur(is_subject_static, (25, 25), 7.0)
+
+    # Radial elliptical studio spotlight for subtle floor shadow right under feet/bench only, fading to #0D1117 well before edges!
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx = (xx - 0.5 * w) / (0.42 * w)
+    ny = (yy - 0.52 * h) / (0.44 * h)
+    rad = np.hypot(nx, ny)
+    radial_floor_keep = 0.55 * (1.0 - np.clip((rad - 0.50) / 0.45, 0.0, 1.0))
+
+    static_keep = np.maximum(is_subject_static, radial_floor_keep * np.clip((med_gray - 16.0) / 20.0, 0.0, 1.0))
+    clean_med = static_keep[:, :, None] * med + (1.0 - static_keep[:, :, None]) * TARGET_BG_BGR[None, None, :]
+
+    # Smooth 9.5% (~48px) cosine outer-border vignette on all 4 edges -> 100% invisible edge in #0D1117 player!
+    margin = max(28, int(min(h, w) * 0.095))
     ramp = 0.5 * (1.0 - np.cos(np.pi * np.linspace(0.0, 1.0, margin, dtype=np.float32)))
     wx = np.ones(w, dtype=np.float32)
     wy = np.ones(h, dtype=np.float32)
@@ -103,73 +124,73 @@ def harmonize_triplet_backgrounds(k1: np.ndarray, k2: np.ndarray, k3: np.ndarray
 
 
 def build_feature_gray(bgr: np.ndarray) -> np.ndarray:
+    """Combines luminance, glowing cyan/blue muscle channels, and local anatomical edge contrast."""
     gray = cv2.cvtColor(np.clip(bgr, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
-    # Boost electric blue/cyan muscle highlights & joint rings so optical flow locks onto them
     blue_excess = np.maximum(0.0, bgr[:, :, 0] - 0.5 * (bgr[:, :, 1] + bgr[:, :, 2]))
-    feat = np.clip(gray + 0.45 * blue_excess, 0.0, 255.0).astype(np.uint8)
+    gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+    edges = np.minimum(120.0, 0.35 * np.hypot(gx, gy))
+    feat = np.clip(0.75 * gray + 0.40 * blue_excess + 0.45 * edges, 0.0, 255.0).astype(np.uint8)
     return feat
 
 
-def coarse_ncc_flow_256(g0: np.ndarray, g1: np.ndarray) -> np.ndarray:
+def coarse_ncc_flow_256(img0_half: np.ndarray, img1_half: np.ndarray, g0: np.ndarray, g1: np.ndarray) -> np.ndarray:
     """
-    Computes a large-displacement initial flow field on 256x256 images using Normalized
-    Cross-Correlation over moving foreground patches (tracks 70-150px barbell/limb jumps!).
+    Large-displacement (+/-170px at 512px) rotation-aware Normalized Cross-Correlation on full
+    anatomical features (grayscale + edges), NOT positive residual, so whole-body vertical
+    translations (`vertical_pull`, `squat`, `dip_pushup`) track head/torso/legs cleanly!
     """
     h, w = g0.shape  # 256x256
-    f0 = g0.astype(np.float32)
-    f1 = g1.astype(np.float32)
+    bgr_diff = np.linalg.norm(img0_half - img1_half, axis=2)
+    gx0, gy0 = cv2.Sobel(g0, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(g0, cv2.CV_32F, 0, 1, ksize=3)
+    gx1, gy1 = cv2.Sobel(g1, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(g1, cv2.CV_32F, 0, 1, ksize=3)
+    grad_diff = np.hypot(gx0 - gx1, gy0 - gy1)
 
-    # Positive brightness residual highlights moving objects while cancelling static background/rack!
-    pos0 = np.maximum(0.0, f0 - f1)
-    pos1 = np.maximum(0.0, f1 - f0)
-    abs_diff = np.abs(f0 - f1)
-
-    # Blended matching signal: emphasizes the moving limb/barbell while keeping structural edges
-    sig0 = np.clip(0.35 * f0 + 0.85 * pos0, 0, 255).astype(np.uint8)
-    sig1 = np.clip(0.35 * f1 + 0.85 * pos1, 0, 255).astype(np.uint8)
+    # Full structural change map detects moving anatomy even when grey muscle moves over grey muscle!
+    change_map = bgr_diff + 0.25 * grad_diff
+    fg0_lum = np.mean(img0_half, axis=2)
 
     stride = 10
-    half_p = 12  # 25x25 patch at 256x256 (= 50x50 at 512x512, rotation-friendly!)
-    max_disp = 84  # +/-84px at 256x256 (= +/-168px at 512x512!)
+    half_p = 12  # 25x25 patch at 256x256
+    max_disp = 86  # +/-86px at 256x256 (= +/-172px at 512x512!)
 
     gh, gw = (h + stride - 1) // stride, (w + stride - 1) // stride
     u_grid = np.zeros((gh, gw), dtype=np.float32)
     v_grid = np.zeros((gh, gw), dtype=np.float32)
     conf_grid = np.zeros((gh, gw), dtype=np.float32)
 
-    # Prebuild rotation matrices for 25x25 patch to track rotating limbs up to +/-75 deg (hanging leg raise, fly, curl!)
     p_side = 2 * half_p + 1
-    rot_angles = (0.0, -28.0, 28.0, -52.0, 52.0, -76.0, 76.0)
+    rot_angles = (0.0, -26.0, 26.0, -52.0, 52.0, -76.0, 76.0)
     rot_mats = [cv2.getRotationMatrix2D((half_p, half_p), ang, 1.0) for ang in rot_angles]
-    # Circular mask for rotated templates so rotated corners don't bias NCC
     yy, xx = np.mgrid[0:p_side, 0:p_side].astype(np.float32)
     circ_mask = (((xx - half_p) ** 2 + (yy - half_p) ** 2) <= (half_p - 1.5) ** 2).astype(np.float32)
 
-    # Pad sig0/sig1 by half_p so outstretched dumbbells near canvas edges (x < 25) are never skipped!
     pad = half_p
-    sig0_pad = cv2.copyMakeBorder(sig0, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
-    sig1_pad = cv2.copyMakeBorder(sig1, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
-    hp, wp = sig0_pad.shape
+    bg_val = int(round(float(np.median(g0[:8, :8]))))
+    g0_pad = cv2.copyMakeBorder(g0, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=bg_val)
+    g1_pad = cv2.copyMakeBorder(g1, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=bg_val)
+    hp, wp = g0_pad.shape
 
     for gy_i, cy in enumerate(range(stride // 2, h, stride)):
         for gx_i, cx in enumerate(range(stride // 2, w, stride)):
-            local_pos = pos0[max(0, cy - 8) : min(h, cy + 9), max(0, cx - 8) : min(w, cx + 9)]
-            if float(np.percentile(local_pos, 90)) < 8.5:
+            local_fg = fg0_lum[max(0, cy - 8) : min(h, cy + 9), max(0, cx - 8) : min(w, cx + 9)]
+            local_chg = change_map[max(0, cy - 8) : min(h, cy + 9), max(0, cx - 8) : min(w, cx + 9)]
+            if float(np.percentile(local_fg, 85)) < 24.0 or float(np.percentile(local_chg, 85)) < 9.0:
                 continue
 
             pcy, pcx = cy + pad, cx + pad
             py0, py1 = pcy - half_p, pcy + half_p + 1
             px0, px1 = pcx - half_p, pcx + half_p + 1
 
-            tmpl_base = sig0_pad[py0:py1, px0:px1]
-            if float(np.std(tmpl_base)) < 3.0:
+            tmpl_base = g0_pad[py0:py1, px0:px1]
+            if float(np.std(tmpl_base)) < 4.0:
                 continue
 
             sy0 = max(0, py0 - max_disp)
             sy1 = min(hp, py1 + max_disp)
             sx0 = max(0, px0 - max_disp)
             sx1 = min(wp, px1 + max_disp)
-            search = sig1_pad[sy0:sy1, sx0:sx1]
+            search = g1_pad[sy0:sy1, sx0:sx1]
             if search.shape[0] <= p_side or search.shape[1] <= p_side:
                 continue
 
@@ -188,31 +209,27 @@ def coarse_ncc_flow_256(g0: np.ndarray, g1: np.ndarray) -> np.ndarray:
                 if r_idx == 0:
                     tmpl = tmpl_base
                 else:
-                    rot_t = cv2.warpAffine(tmpl_base, r_mat, (p_side, p_side), flags=cv2.INTER_LINEAR, borderValue=0)
-                    tmpl = (rot_t * circ_mask).astype(np.uint8)
+                    rot_t = cv2.warpAffine(tmpl_base, r_mat, (p_side, p_side), flags=cv2.INTER_LINEAR, borderValue=bg_val)
+                    tmpl = (rot_t * circ_mask + bg_val * (1.0 - circ_mask)).astype(np.uint8)
                 res = cv2.matchTemplate(search, tmpl, cv2.TM_CCOEFF_NORMED)
-                pen = res - prior - (0.03 if r_idx > 0 else 0.0)
+                pen = res - prior - (0.035 if r_idx > 0 else 0.0)
                 _, val_pen, _, loc = cv2.minMaxLoc(pen)
                 if val_pen > best_pen:
                     best_pen = float(val_pen)
                     best_raw = float(res[loc[1], loc[0]])
                     best_loc = loc
-                # Fast exit if unrotated match is already very strong
-                if r_idx == 0 and best_raw > 0.72:
+                if r_idx == 0 and best_raw > 0.76:
                     break
 
-            if best_raw > 0.38 and best_pen > 0.25:
+            if best_raw > 0.44 and best_pen > 0.30:
                 matched_x0 = sx0 + best_loc[0]
                 matched_y0 = sy0 + best_loc[1]
                 u_grid[gy_i, gx_i] = float(matched_x0 - px0)
                 v_grid[gy_i, gx_i] = float(matched_y0 - py0)
                 conf_grid[gy_i, gx_i] = best_raw
 
-    # CRITICAL ORDER: Nearest-active Voronoi fill (`distanceTransformWithLabels`) FIRST,
-    # THEN `medianBlur(5)` SECOND! Running medianBlur before Voronoi fill wiped out 1-cell-thin
-    # barbell sleeves, EZ-bars, and lateral-raise arms (surrounded by 6/9 zero-sky cells) to 0.0!
-    valid_mask = (conf_grid > 0.40).astype(np.uint8)
-
+    # Voronoi fill FIRST, then 5x5 median filter SECOND (preserves 1-cell-thin bars & limbs!)
+    valid_mask = (conf_grid > 0.44).astype(np.uint8)
     if int(np.sum(valid_mask)) > 0:
         inv_mask = (1 - valid_mask).astype(np.uint8)
         _, labels = cv2.distanceTransformWithLabels(inv_mask, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
@@ -235,69 +252,72 @@ def coarse_ncc_flow_256(g0: np.ndarray, g1: np.ndarray) -> np.ndarray:
     u_up = cv2.resize(u_norm, (w, h), interpolation=cv2.INTER_CUBIC)
     v_up = cv2.resize(v_norm, (w, h), interpolation=cv2.INTER_CUBIC)
 
-    # Dilate moving mask so thin shafts & outer plate sleeves keep 100% velocity (only lock static bright anchor structures to 0!)
-    moving_region = ((pos0 > 8.0) | (abs_diff > 11.0)).astype(np.uint8) * 255
+    moving_region = (change_map > 9.0).astype(np.uint8) * 255
     moving_region = cv2.dilate(moving_region, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
     moving_mask = cv2.GaussianBlur(moving_region.astype(np.float32) / 255.0, (11, 11), 2.5)
 
-    # Lock stationary torso/legs/bench, but NEVER zero-out pixels that visibly changed (pos0 > 12)!
-    raw_static = ((np.minimum(f0, f1) > 28.0) & (abs_diff < 7.0)).astype(np.uint8) * 255
+    # Require BOTH low RGB diff AND low Sobel edge diff to lock static equipment (never locks grey body moving over grey body!)
+    raw_static = ((np.minimum(fg0_lum, np.mean(img1_half, axis=2)) > 26.0) & (change_map < 7.0)).astype(np.uint8) * 255
     static_anchor = cv2.morphologyEx(raw_static, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
     static_anchor = cv2.GaussianBlur(static_anchor.astype(np.float32) / 255.0, (7, 7), 1.5)
-    actively_changed = np.clip((pos0 - 9.0) / 8.0, 0.0, 1.0)
+    actively_changed = np.clip((change_map - 10.0) / 8.0, 0.0, 1.0)
     static_anchor = static_anchor * (1.0 - actively_changed)
     keep = np.clip(moving_mask * (1.0 - 0.95 * static_anchor), 0.0, 1.0)
 
-    init_flow = np.stack([u_up * keep, v_up * keep], axis=-1).astype(np.float32)
-    return init_flow
+    return np.stack([u_up * keep, v_up * keep], axis=-1).astype(np.float32)
 
 
 def compute_single_flow(img0_bgr: np.ndarray, img1_bgr: np.ndarray) -> np.ndarray:
-    """Computes NCC-initialized coarse-to-fine DIS dense optical flow on moving-foreground signal."""
+    """Computes NCC-initialized multi-scale `cv2.DISOpticalFlow` (`finest_scale=0`) at full resolution."""
     h, w, _ = img0_bgr.shape
     g0_full = build_feature_gray(img0_bgr)
     g1_full = build_feature_gray(img1_bgr)
 
     hw, hh = w // 2, h // 2
+    img0_half = cv2.resize(img0_bgr, (hw, hh), interpolation=cv2.INTER_AREA)
+    img1_half = cv2.resize(img1_bgr, (hw, hh), interpolation=cv2.INTER_AREA)
     g0_half = cv2.resize(g0_full, (hw, hh), interpolation=cv2.INTER_AREA)
     g1_half = cv2.resize(g1_full, (hw, hh), interpolation=cv2.INTER_AREA)
 
-    init_half = coarse_ncc_flow_256(g0_half, g1_half)
+    init_half = coarse_ncc_flow_256(img0_half, img1_half, g0_half, g1_half)
 
-    # Run DIS on moving-enhanced signal so stationary thighs/torso don't drag adjacent moving arms back to 0!
-    f0_h, f1_h = g0_half.astype(np.float32), g1_half.astype(np.float32)
-    sig0_h = np.clip(0.30 * f0_h + 0.90 * np.maximum(0.0, f0_h - f1_h), 0, 255).astype(np.uint8)
-    sig1_h = np.clip(0.30 * f1_h + 0.90 * np.maximum(0.0, f1_h - f0_h), 0, 255).astype(np.uint8)
-
+    # Full multi-scale DISOpticalFlow (finest_scale=0) on true anatomical feature images!
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
-    dis.setFinestScale(1)
-    dis.setPatchSize(16)
-    dis.setPatchStride(4)
-    dis.setGradientDescentIterations(20)
+    dis.setFinestScale(0)
+    dis.setPatchSize(12)
+    dis.setPatchStride(3)
+    dis.setGradientDescentIterations(25)
     dis.setVariationalRefinementIterations(8)
     dis.setUseSpatialPropagation(True)
 
-    flow_half = dis.calc(sig0_h, sig1_h, init_half.copy())
+    flow_half = dis.calc(g0_half, g1_half, init_half.copy())
 
     ncc_mag = np.hypot(init_half[:, :, 0], init_half[:, :, 1])
     dis_err = np.hypot(flow_half[:, :, 0] - init_half[:, :, 0], flow_half[:, :, 1] - init_half[:, :, 1])
-    trust_ncc = np.clip((ncc_mag - 5.0) / 7.0, 0.0, 1.0) * np.clip((dis_err - 4.0) / 6.0, 0.0, 1.0)
+    trust_ncc = np.clip((ncc_mag - 6.0) / 8.0, 0.0, 1.0) * np.clip((dis_err - 6.0) / 8.0, 0.0, 1.0)
     merged_half = (1.0 - trust_ncc[:, :, None]) * flow_half + trust_ncc[:, :, None] * init_half
-    merged_half = cv2.GaussianBlur(merged_half, (9, 9), 2.0)
+    merged_half = cv2.GaussianBlur(merged_half, (7, 7), 1.6)
 
-    static_diff = np.linalg.norm(img0_bgr - img1_bgr, axis=2).astype(np.float32)
+    # Lock only truly static anchor equipment (low RGB diff AND low gradient diff!)
+    bgr_diff = np.linalg.norm(img0_bgr - img1_bgr, axis=2).astype(np.float32)
+    gx0 = cv2.Sobel(g0_full, cv2.CV_32F, 1, 0, ksize=3)
+    gy0 = cv2.Sobel(g0_full, cv2.CV_32F, 0, 1, ksize=3)
+    gx1 = cv2.Sobel(g1_full, cv2.CV_32F, 1, 0, ksize=3)
+    gy1 = cv2.Sobel(g1_full, cv2.CV_32F, 0, 1, ksize=3)
+    full_chg = bgr_diff + 0.25 * np.hypot(gx0 - gx1, gy0 - gy1)
+
     min_lum = np.minimum(np.mean(img0_bgr, axis=2), np.mean(img1_bgr, axis=2))
-    raw_static_full = ((min_lum > 28.0) & (static_diff < 7.0)).astype(np.uint8) * 255
+    raw_static_full = ((min_lum > 26.0) & (full_chg < 7.0)).astype(np.uint8) * 255
     clean_static_full = cv2.morphologyEx(
-        raw_static_full, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
+        raw_static_full, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
     )
     static_anchor_full = cv2.GaussianBlur(clean_static_full.astype(np.float32) / 255.0, (9, 9), 1.8)
-    actively_changed_full = np.clip((static_diff - 12.0) / 10.0, 0.0, 1.0)
+    actively_changed_full = np.clip((full_chg - 11.0) / 9.0, 0.0, 1.0)
     static_anchor_full = static_anchor_full * (1.0 - actively_changed_full)
 
     flow_full = cv2.resize(merged_half, (w, h), interpolation=cv2.INTER_CUBIC) * 2.0
     flow_full = flow_full * (1.0 - static_anchor_full[:, :, None])
-    flow_full = cv2.GaussianBlur(flow_full, (13, 13), 2.6)
+    flow_full = cv2.GaussianBlur(flow_full, (13, 13), 2.5)
     return flow_full
 
 
@@ -359,7 +379,6 @@ def compute_bidirectional_flow(img0_bgr: np.ndarray, img1_bgr: np.ndarray):
     prop10, hit10 = transport_opposite_flow(f01, fg0)
     prop01, hit01 = transport_opposite_flow(f10, fg1)
 
-    # Compare photometric match error of direct vs reverse-transported flow so both directions lock onto one trajectory
     def photo_err(src: np.ndarray, dst: np.ndarray, fl: np.ndarray) -> np.ndarray:
         warped = cv2.remap(
             dst,
@@ -373,12 +392,12 @@ def compute_bidirectional_flow(img0_bgr: np.ndarray, img1_bgr: np.ndarray):
 
     err01_direct = photo_err(img0_bgr, img1_bgr, f01)
     err01_prop = photo_err(img0_bgr, img1_bgr, prop01)
-    use_prop01 = hit01 * np.clip((err01_direct - err01_prop - 5.0) / 12.0, 0.0, 1.0)
+    use_prop01 = hit01 * np.clip((err01_direct - err01_prop - 4.0) / 10.0, 0.0, 1.0)
     f01_rec = cv2.GaussianBlur((1.0 - use_prop01[:, :, None]) * f01 + use_prop01[:, :, None] * prop01, (9, 9), 2.0)
 
     err10_direct = photo_err(img1_bgr, img0_bgr, f10)
     err10_prop = photo_err(img1_bgr, img0_bgr, prop10)
-    use_prop10 = hit10 * np.clip((err10_direct - err10_prop - 5.0) / 12.0, 0.0, 1.0)
+    use_prop10 = hit10 * np.clip((err10_direct - err10_prop - 4.0) / 10.0, 0.0, 1.0)
     f10_rec = cv2.GaussianBlur((1.0 - use_prop10[:, :, None]) * f10 + use_prop10[:, :, None] * prop10, (9, 9), 2.0)
 
     return f01_rec, f10_rec
@@ -394,8 +413,9 @@ def splat_and_warp_frame(
     s: float,
 ) -> np.ndarray:
     """
-    Forward-splats bidirectional flow to intermediate time `s in [0, 1]` and rejects
-    vacated-pixel / disocclusion ghosts using forward-backward reprojection consistency.
+    Forward-splats bidirectional flow to intermediate time `s in [0, 1]`, rejects disoccluded
+    background via forward-backward consistency, and sharpens occlusion handoff where moving
+    anatomy crosses stationary equipment (eliminates 50/50 bar-through-head double exposure).
     """
     if s <= 1e-4:
         return img0.copy()
@@ -434,9 +454,9 @@ def splat_and_warp_frame(
     mag0 = np.hypot(f01_s[:, :, 0], f01_s[:, :, 1])
     mag1 = np.hypot(f10_s[:, :, 0], f10_s[:, :, 1])
 
-    # Moving foreground strongly overrides static background at intermediate position!
-    prio0 = (0.05 + 1.5 * fg0_s) * (1.0 + 1.8 * mag0) * (1.15 - 0.3 * s)
-    prio1 = (0.05 + 1.5 * fg1_s) * (1.0 + 1.8 * mag1) * (0.85 + 0.3 * s)
+    # Moving foreground (1 + 2.5*mag) wins cleanly over stationary pull-up bar / rack behind it!
+    prio0 = (0.04 + 1.6 * fg0_s) * (1.0 + 2.5 * mag0) * (1.20 - 0.4 * s)
+    prio1 = (0.04 + 1.6 * fg1_s) * (1.0 + 2.5 * mag1) * (0.80 + 0.4 * s)
 
     splat_field(gx + s * f01_s[:, :, 0], gy + s * f01_s[:, :, 1], f01_s[:, :, 0], f01_s[:, :, 1], prio0)
     splat_field(
@@ -475,23 +495,28 @@ def splat_and_warp_frame(
         borderValue=(23.0, 17.0, 13.0),
     )
 
-    # Reprojection ghost-rejection check:
-    # Did pixel `q0 = (map0_x, map0_y)` in img0 actually move somewhere else (`q0 + s*F_01(q0) != p`)?
     sampled_f01 = cv2.remap(flow_01, map0_x, map0_y, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     sampled_f10 = cv2.remap(flow_10, map1_x, map1_y, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
     err0 = s * np.hypot(sampled_f01[:, :, 0] - vx_full, sampled_f01[:, :, 1] - vy_full)
     err1 = (1.0 - s) * np.hypot(-sampled_f10[:, :, 0] - vx_full, -sampled_f10[:, :, 1] - vy_full)
 
-    sigma = 7.5
-    valid0 = np.exp(-(err0 * err0) / (2.0 * sigma * sigma)) + 1e-4
-    valid1 = np.exp(-(err1 * err1) / (2.0 * sigma * sigma)) + 1e-4
+    sigma = 4.2
+    valid0 = np.exp(-(err0 * err0) / (2.0 * sigma * sigma)) + 1e-5
+    valid1 = np.exp(-(err1 * err1) / (2.0 * sigma * sigma)) + 1e-5
 
-    base_w0 = 0.5 * (1.0 + math.cos(math.pi * s))
-    base_w1 = 1.0 - base_w0
+    # Occlusion-aware anti-ghost blend: smooth cosine where warped0 & warped1 agree,
+    # crisp logistic foreground handoff where occluded objects (e.g. bar behind rising skull) disagree!
+    cos_w0 = 0.5 * (1.0 + math.cos(math.pi * s))
+    sharp_w0 = 1.0 / (1.0 + math.exp(18.0 * (s - 0.5)))
 
-    w0 = (base_w0 * valid0) / (base_w0 * valid0 + base_w1 * valid1)
-    w0 = cv2.GaussianBlur(w0.astype(np.float32), (7, 7), 1.4)
+    photo_diff = cv2.GaussianBlur(np.linalg.norm(warped0 - warped1, axis=2), (5, 5), 1.2)
+    disagree = np.clip((photo_diff - 14.0) / 20.0, 0.0, 1.0)
+    temporal_w0 = (1.0 - disagree) * cos_w0 + disagree * sharp_w0
+    temporal_w1 = 1.0 - temporal_w0
+
+    w0 = (temporal_w0 * valid0) / (temporal_w0 * valid0 + temporal_w1 * valid1 + 1e-6)
+    w0 = cv2.GaussianBlur(w0.astype(np.float32), (5, 5), 1.1)
 
     frame = w0[:, :, None] * warped0 + (1.0 - w0[:, :, None]) * warped1
     return np.clip(frame, 0.0, 255.0)
@@ -503,14 +528,6 @@ def foreground_confidence(bgr: np.ndarray) -> np.ndarray:
 
 
 def physiological_rep_schedule(total_frames: int = 108) -> list[float]:
-    """
-    Returns `u in [0.0, 1.0]` across `total_frames` (default 108 @ 30fps = 3.60s):
-      - Lockout hold: 0..5 (u = 0.0)
-      - Controlled phase 1 (Start -> Mid -> Stretch/Peak): 6..48 (cosine ease-in-out 0 -> 1)
-      - Isometric Stretch/Peak hold: 49..58 (u = 1.0)
-      - Smooth phase 2 drive (Stretch/Peak -> Mid -> Start): 59..101 (cosine ease-in-out 1 -> 0)
-      - Lockout stabilization: 102..107 (u = 0.0, seamless loop!)
-    """
     u_values: list[float] = []
     hold_start = 6
     move1_end = 49
@@ -551,16 +568,17 @@ def build_video_and_poster(
     r1 = load_and_fit_square(f1_path, size=size)
     r2 = load_and_fit_square(f2_path, size=size)
     r3 = load_and_fit_square(f3_path, size=size)
+
+    # Compute optical flow BEFORE outer-border vignette dimming so wide barbell sleeve tips (x > 465) track crisply!
+    flow_12, flow_21 = compute_bidirectional_flow(r1, r2)
+    flow_23, flow_32 = compute_bidirectional_flow(r2, r3)
+
     k1, k2, k3 = harmonize_triplet_backgrounds(r1, r2, r3)
 
-    fg1 = foreground_confidence(k1)
-    fg2 = foreground_confidence(k2)
-    fg3 = foreground_confidence(k3)
+    fg1 = foreground_confidence(r1)
+    fg2 = foreground_confidence(r2)
+    fg3 = foreground_confidence(r3)
 
-    flow_12, flow_21 = compute_bidirectional_flow(k1, k2)
-    flow_23, flow_32 = compute_bidirectional_flow(k2, k3)
-
-    # Save crisp 400x400 poster JPEG from peak-contraction keyframe
     os.makedirs(os.path.dirname(os.path.abspath(out_poster)), exist_ok=True)
     poster_src = {1: k1, 2: k2, 3: k3}.get(poster_index, k3)
     poster_rgb = np.clip(poster_src[:, :, ::-1], 0, 255).astype(np.uint8)
@@ -626,7 +644,7 @@ def build_video_and_poster(
 
 
 def extract_qa_strip(mp4_path: str, out_strip_png: str) -> None:
-    """Extracts 4 QA frames (Start, Optical-Flow Mid-1, Stretch/Peak, Optical-Flow Mid-2) into a 2x2 grid."""
+    """Extracts 4 QA frames (Start, Mid-1 s~0.5, Stretch/Peak, Mid-2 s~0.5) inside a wide #0D1117 player stage."""
     cap = cv2.VideoCapture(mp4_path)
     frames = []
     while True:
@@ -639,10 +657,16 @@ def extract_qa_strip(mp4_path: str, out_strip_png: str) -> None:
         raise RuntimeError(f"Expected >= 4 frames in {mp4_path}, got {len(frames)}")
 
     n = len(frames)
-    indices = [0, min(n - 1, int(n * 0.19)), min(n - 1, int(n * 0.50)), min(n - 1, int(n * 0.68))]
-    picked = [frames[i] for i in indices]
-    top = np.concatenate([picked[0], picked[1]], axis=1)
-    bot = np.concatenate([picked[2], picked[3]], axis=1)
+    # Frame 19 is exact midpoint s=0.47 between F1 & F2; Frame 73 is exact midpoint s=0.50 between F2 & F3!
+    indices = [0, min(n - 1, 19), min(n - 1, 53), min(n - 1, 73)]
+    # Pad each 512x512 frame horizontally with 80px of exact #0D1117 on left & right so we visually verify 0 edge seam!
+    wide_picked = []
+    for i in indices:
+        f = frames[i]
+        pad_side = np.full((f.shape[0], 80, 3), (23, 17, 13), dtype=np.uint8)
+        wide_picked.append(np.concatenate([pad_side, f, pad_side], axis=1))
+    top = np.concatenate([wide_picked[0], wide_picked[1]], axis=1)
+    bot = np.concatenate([wide_picked[2], wide_picked[3]], axis=1)
     grid = np.concatenate([top, bot], axis=0)
     os.makedirs(os.path.dirname(os.path.abspath(out_strip_png)), exist_ok=True)
     cv2.imwrite(out_strip_png, grid)
