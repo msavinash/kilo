@@ -1,336 +1,527 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronLeft, Trophy, TrendingUp, Calendar } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, Trophy, Calendar } from 'lucide-react';
 import { api } from '../api';
+import { localDb } from '../localDb/store';
 import { Exercise, ExerciseHistoryEntry, ExerciseStats, Settings } from '../types';
 import { formatDateHeader, formatWeight, kgToDisplay } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
-import { ExerciseAnimation } from './ExerciseAnimation';
+import { ExerciseAnimation, ExerciseHeroVideo } from './ExerciseAnimation';
 import { useBackHandler } from '../hooks/useBackHandler';
+import { SlidePage } from './MotionSheet';
 
 interface ExerciseDetailModalProps {
   exercise: Exercise;
   settings: Settings;
+  isClosing?: boolean;
   onClose: () => void;
 }
 
-type DetailTab = 'howto' | 'summary' | 'history' | 'prs';
+type DetailTab = 'summary' | 'history' | 'howto';
+type ChartMetric = 'heaviest' | '1rm' | 'volume';
 
-interface LineChartProps {
-  title: string;
-  unit: string;
+const DETAIL_TABS: { id: DetailTab; label: string }[] = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'history', label: 'History' },
+  { id: 'howto', label: 'How to' },
+];
+
+interface UnifiedChartProps {
   points: { date: string; value: number }[];
-  color?: string;
+  unit: string;
 }
 
-const MiniLineChart: React.FC<LineChartProps> = ({ title, unit, points, color = '#FF5A1F' }) => {
+const UnifiedMetricChart: React.FC<UnifiedChartProps> = ({ points, unit }) => {
   if (points.length === 0) {
     return (
       <div
-        className="rounded-2xl p-4 border"
-        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+        className="h-36 rounded-xl border flex items-center justify-center text-xs"
+        style={{
+          backgroundColor: 'var(--bg-card)',
+          borderColor: 'var(--border-subtle)',
+          color: 'var(--text-tertiary)',
+        }}
       >
-        <div className="text-xs font-semibold mb-2" style={{ color: 'var(--text-secondary)' }}>
-          {title}
-        </div>
-        <div className="h-28 flex items-center justify-center text-xs" style={{ color: 'var(--text-tertiary)' }}>
-          Log sets to see your progress chart
-        </div>
+        Complete sets to unlock your progression curve
       </div>
     );
   }
 
-  const width = 320;
-  const height = 110;
-  const padX = 12;
-  const padY = 14;
+  const w = 340;
+  const h = 118;
+  const padLeft = 40;
+  const padRight = 14;
+  const padTop = 14;
+  const padBottom = 24;
+  const innerW = w - padLeft - padRight;
+  const innerH = h - padTop - padBottom;
 
-  const values = points.map((p) => p.value);
-  const minVal = Math.min(...values);
-  const maxVal = Math.max(...values);
-  const range = maxVal - minVal || 1;
+  const vals = points.map((p) => p.value);
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals);
+  const span = maxV - minV || Math.max(1, maxV * 0.1);
 
   const coords = points.map((p, i) => {
-    const x =
-      points.length === 1
-        ? width / 2
-        : padX + (i / (points.length - 1)) * (width - padX * 2);
-    const y = height - padY - ((p.value - minVal) / range) * (height - padY * 2);
+    const x = padLeft + (points.length === 1 ? innerW / 2 : (i / (points.length - 1)) * innerW);
+    const y = padTop + innerH - ((p.value - minV) / span) * innerH;
     return { x, y, ...p };
   });
 
   const pathD = coords
     .map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
     .join(' ');
+  const areaD =
+    coords.length > 1
+      ? `${pathD} L ${coords[coords.length - 1].x.toFixed(1)} ${(padTop + innerH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padTop + innerH).toFixed(1)} Z`
+      : '';
 
-  const areaD = `${pathD} L ${coords[coords.length - 1].x.toFixed(1)} ${height} L ${coords[0].x.toFixed(1)} ${height} Z`;
-
-  const latest = points[points.length - 1];
+  const midV = (minV + maxV) / 2;
 
   return (
-    <div
-      className="rounded-2xl p-4 border space-y-2"
-      style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-    >
-      <div className="flex items-baseline justify-between">
-        <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-          {title}
-        </div>
-        <div className="text-sm font-bold tabular-nums" style={{ color }}>
-          {Math.round(latest.value * 10) / 10} {unit}
-        </div>
-      </div>
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-28 overflow-visible">
-        <defs>
-          <linearGradient id={`grad-${title.replace(/\s+/g, '')}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.28" />
-            <stop offset="100%" stopColor={color} stopOpacity="0.0" />
-          </linearGradient>
-        </defs>
-        {points.length > 1 && (
-          <path d={areaD} fill={`url(#grad-${title.replace(/\s+/g, '')})`} />
-        )}
-        <path d={pathD} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        {coords.map((c, i) => (
-          <circle key={i} cx={c.x} cy={c.y} r="3.5" fill={color} />
-        ))}
-      </svg>
-      <div className="flex justify-between text-[10px]" style={{ color: 'var(--text-tertiary)' }}>
-        <span>{new Date(points[0].date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
-        <span>
-          {new Date(points[points.length - 1].date).toLocaleDateString(undefined, {
-            month: 'short',
-            day: 'numeric',
-          })}
-        </span>
-      </div>
-    </div>
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36 overflow-visible select-none">
+      <defs>
+        <linearGradient id="kiloMetricGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#DC5A24" stopOpacity="0.26" />
+          <stop offset="100%" stopColor="#DC5A24" stopOpacity="0.0" />
+        </linearGradient>
+      </defs>
+
+      {/* Horizontal reference grid lines + Y axis labels */}
+      {[
+        { y: padTop, val: maxV },
+        { y: padTop + innerH / 2, val: midV },
+        { y: padTop + innerH, val: minV },
+      ].map((row, idx) => (
+        <g key={idx}>
+          <line
+            x1={padLeft}
+            y1={row.y}
+            x2={w - padRight}
+            y2={row.y}
+            stroke="var(--border-subtle)"
+            strokeWidth="1"
+            strokeDasharray={idx === 1 ? '3 3' : undefined}
+          />
+          <text
+            x={padLeft - 6}
+            y={row.y + 3}
+            textAnchor="end"
+            fontSize="9.5"
+            fill="var(--text-tertiary)"
+          >
+            {Math.round(row.val)} {unit}
+          </text>
+        </g>
+      ))}
+
+      {areaD && <path d={areaD} fill="url(#kiloMetricGrad)" />}
+      <path
+        d={pathD}
+        fill="none"
+        stroke="#DC5A24"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {coords.map((c, i) => (
+        <circle
+          key={i}
+          cx={c.x}
+          cy={c.y}
+          r={i === coords.length - 1 ? 4 : 3}
+          fill="#DC5A24"
+          stroke="var(--bg-primary)"
+          strokeWidth="1.5"
+        />
+      ))}
+
+      {/* X axis start & end dates */}
+      {coords.length >= 1 && (
+        <>
+          <text
+            x={padLeft}
+            y={h - 4}
+            textAnchor="start"
+            fontSize="9.5"
+            fill="var(--text-tertiary)"
+          >
+            {new Date(coords[0].date).toLocaleDateString(undefined, {
+              month: 'short',
+              day: 'numeric',
+            })}
+          </text>
+          {coords.length > 1 && (
+            <text
+              x={w - padRight}
+              y={h - 4}
+              textAnchor="end"
+              fontSize="9.5"
+              fill="var(--text-tertiary)"
+            >
+              {new Date(coords[coords.length - 1].date).toLocaleDateString(undefined, {
+                month: 'short',
+                day: 'numeric',
+              })}
+            </text>
+          )}
+        </>
+      )}
+    </svg>
   );
 };
 
 export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
   exercise,
   settings,
+  isClosing = false,
   onClose,
 }) => {
-  useBackHandler(true, onClose);
-  const [tab, setTab] = useState<DetailTab>('howto');
-  const [stats, setStats] = useState<ExerciseStats | null>(null);
-  const [history, setHistory] = useState<ExerciseHistoryEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  useBackHandler(!isClosing, onClose);
+
+  const [tab, setTab] = useState<DetailTab>('summary');
+  const [metric, setMetric] = useState<ChartMetric>('heaviest');
+
+  // 0ms synchronous local hydration — zero "Loading stats..." flicker!
+  const [stats, setStats] = useState<ExerciseStats>(() => localDb.getExerciseStats(exercise.id));
+  const [history, setHistory] = useState<ExerciseHistoryEntry[]>(() =>
+    localDb.getExerciseHistory(exercise.id, 30)
+  );
 
   useEffect(() => {
+    setStats(localDb.getExerciseStats(exercise.id));
+    setHistory(localDb.getExerciseHistory(exercise.id, 30));
+    setTab('summary');
+
     let active = true;
-    setLoading(true);
     Promise.all([
       api.getExerciseStats(exercise.id).catch(() => null),
-      api.getExerciseHistory(exercise.id, 30).catch(() => []),
+      api.getExerciseHistory(exercise.id, 30).catch(() => null),
     ]).then(([st, hist]) => {
       if (!active) return;
-      setStats(st);
-      setHistory(hist);
-      setLoading(false);
+      if (st) setStats(st);
+      if (hist) setHistory(hist);
     });
     return () => {
       active = false;
     };
   }, [exercise.id]);
 
+  // Horizontal thumb-swipe between Summary <-> History <-> How to
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const handleContentTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('input[type="range"], [data-no-edge-swipe="true"]')) return;
+    const x = e.touches[0].clientX;
+    // Leave left 44px edge dedicated to SlidePage interactive back-pop
+    if (x <= 44) return;
+    swipeStartRef.current = { x, y: e.touches[0].clientY };
+  };
+
+  const handleContentTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+
+    const idx = DETAIL_TABS.findIndex((t) => t.id === tab);
+    if (dx < 0 && idx < DETAIL_TABS.length - 1) {
+      setTab(DETAIL_TABS[idx + 1].id);
+    } else if (dx > 0 && idx > 0) {
+      setTab(DETAIL_TABS[idx - 1].id);
+    }
+  };
+
   const unit = settings.weightUnit;
-  const chartPoints = stats?.historyPoints || [];
+  const rawPoints = stats?.historyPoints || [];
+
+  const activeChartPoints = useMemo(() => {
+    if (metric === 'heaviest') {
+      return rawPoints
+        .filter((p) => (p.heaviestWeightKg || 0) > 0)
+        .map((p) => ({ date: p.date, value: kgToDisplay(p.heaviestWeightKg, unit) || 0 }));
+    }
+    if (metric === '1rm') {
+      return rawPoints
+        .filter((p) => (p.estimated1rmKg || 0) > 0)
+        .map((p) => ({ date: p.date, value: kgToDisplay(p.estimated1rmKg, unit) || 0 }));
+    }
+    return rawPoints
+      .filter((p) => (p.bestSetVolumeKg || 0) > 0)
+      .map((p) => ({ date: p.date, value: kgToDisplay(p.bestSetVolumeKg, unit) || 0 }));
+  }, [rawPoints, metric, unit]);
+
+  const latestPoint =
+    activeChartPoints.length > 0 ? activeChartPoints[activeChartPoints.length - 1] : null;
+  const activeTabIdx = DETAIL_TABS.findIndex((t) => t.id === tab);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex flex-col max-w-md mx-auto"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
-    >
-      {/* Header */}
+    <SlidePage isClosing={isClosing} onClose={onClose} zClass="z-[60]">
+      {/* Crisp Minimal Header */}
       <div
         className="flex items-center gap-3 px-4 py-3 border-b pt-safe shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        <button type="button" onClick={onClose} className="p-1 -ml-1 text-[#FF5A1F]">
-          <ChevronLeft className="w-6 h-6" />
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Back"
+          className="p-1.5 -ml-1.5 rounded-xl pressable"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          <ArrowLeft className="w-5 h-5" />
         </button>
-        <ExerciseThumbnail
-          exerciseName={exercise.name}
-          muscleGroup={exercise.muscleGroup}
-          size="sm"
-        />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-base font-semibold truncate">{exercise.name}</h2>
-          <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
-            {exercise.muscleGroup} · {exercise.equipment}
-          </div>
-        </div>
+        <h2 className="text-[15px] font-semibold truncate flex-1">{exercise.name}</h2>
       </div>
 
-      {/* Segmented Tabs */}
+      {/* Animated Segmented Tabs (Summary | History | How to) */}
       <div
-        className="grid grid-cols-4 border-b shrink-0"
+        className="relative grid grid-cols-3 border-b shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        {(
-          [
-            { id: 'howto', label: 'How To' },
-            { id: 'summary', label: 'Summary' },
-            { id: 'history', label: 'History' },
-            { id: 'prs', label: 'PRs' },
-          ] as { id: DetailTab; label: string }[]
-        ).map((t) => (
+        {DETAIL_TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className="py-2.5 text-xs font-semibold border-b-2 transition-colors"
+            className="py-2.5 text-xs font-semibold transition-colors"
             style={{
-              borderColor: tab === t.id ? 'var(--accent-primary)' : 'transparent',
               color: tab === t.id ? 'var(--accent-primary)' : 'var(--text-secondary)',
             }}
           >
             {t.label}
           </button>
         ))}
+        {/* GPU-accelerated sliding indicator underline */}
+        <div
+          className="absolute bottom-0 left-0 h-[2.5px] w-1/3 transition-transform duration-200 ease-out"
+          style={{
+            backgroundColor: 'var(--accent-primary)',
+            transform: `translate3d(${activeTabIdx * 100}%, 0, 0)`,
+          }}
+        />
       </div>
 
-      {/* Content */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 pb-10">
-        {tab === 'howto' ? (
-          <ExerciseAnimation exercise={exercise} theme={settings.theme} />
-        ) : loading ? (
-          <div className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Loading stats...
-          </div>
-        ) : tab === 'summary' ? (
-          <>
-            <ExerciseAnimation exercise={exercise} theme={settings.theme} compact />
-            <MiniLineChart
-              title="Heaviest Weight"
-              unit={unit}
-              color="#FF5A1F"
-              points={chartPoints
-                .filter((p) => (p.heaviestWeightKg || 0) > 0)
-                .map((p) => ({ date: p.date, value: kgToDisplay(p.heaviestWeightKg, unit) || 0 }))}
-            />
-            <MiniLineChart
-              title="Estimated 1RM (Epley)"
-              unit={unit}
-              color="#30D158"
-              points={chartPoints
-                .filter((p) => (p.estimated1rmKg || 0) > 0)
-                .map((p) => ({ date: p.date, value: kgToDisplay(p.estimated1rmKg, unit) || 0 }))}
-            />
-            <MiniLineChart
-              title="Best Set Volume"
-              unit={unit}
-              color="#FF9F0A"
-              points={chartPoints
-                .filter((p) => (p.bestSetVolumeKg || 0) > 0)
-                .map((p) => ({ date: p.date, value: kgToDisplay(p.bestSetVolumeKg, unit) || 0 }))}
-            />
-          </>
-        ) : tab === 'history' ? (
-          history.length === 0 ? (
-            <div className="py-12 text-center space-y-2">
-              <Calendar className="w-8 h-8 mx-auto opacity-40" />
-              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-                No history recorded for this exercise yet.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {history.map((entry) => (
+      {/* Scrollable Body (supports horizontal swipe between tabs) */}
+      <div
+        onTouchStart={handleContentTouchStart}
+        onTouchEnd={handleContentTouchEnd}
+        className="flex-1 overflow-y-auto pb-12"
+      >
+        {tab === 'summary' ? (
+          <div className="animate-tab-enter">
+            {/* Full-Bleed Edge-to-Edge White Studio Hero Loop */}
+            <ExerciseHeroVideo exercise={exercise} heightClass="h-56" />
+
+            <div className="p-4 space-y-5">
+              {/* Primary / Secondary Muscle Identity */}
+              <div className="space-y-1">
+                <h1 className="text-lg font-bold leading-snug">{exercise.name}</h1>
+                <div className="text-xs space-y-0.5" style={{ color: 'var(--text-secondary)' }}>
+                  <div>Primary: {exercise.muscleGroup}</div>
+                  {exercise.secondaryMuscles && exercise.secondaryMuscles.length > 0 && (
+                    <div>Secondary: {exercise.secondaryMuscles.join(', ')}</div>
+                  )}
+                  <div>Equipment: {exercise.equipment}</div>
+                </div>
+              </div>
+
+              {/* Unified Interactive Progression Chart + 3 Metric Pills */}
+              <div className="space-y-2.5">
+                <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-base font-bold tabular-nums">
+                      {latestPoint ? `${latestPoint.value} ${unit}` : `— ${unit}`}
+                    </span>
+                    {latestPoint && (
+                      <span className="text-xs font-medium" style={{ color: 'var(--accent-primary)' }}>
+                        {new Date(latestPoint.date).toLocaleDateString(undefined, {
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
+                    {activeChartPoints.length > 0
+                      ? `${activeChartPoints.length} session${activeChartPoints.length === 1 ? '' : 's'}`
+                      : 'No data yet'}
+                  </span>
+                </div>
+
+                <UnifiedMetricChart points={activeChartPoints} unit={unit} />
+
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5">
+                  {(
+                    [
+                      { id: 'heaviest', label: 'Heaviest Weight' },
+                      { id: '1rm', label: 'One Rep Max' },
+                      { id: 'volume', label: 'Best Set Volume' },
+                    ] as { id: ChartMetric; label: string }[]
+                  ).map((pill) => {
+                    const active = metric === pill.id;
+                    return (
+                      <button
+                        key={pill.id}
+                        type="button"
+                        onClick={() => setMetric(pill.id)}
+                        className="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 pressable"
+                        style={{
+                          backgroundColor: active ? 'var(--accent-fill)' : 'var(--bg-input)',
+                          color: active ? '#ffffff' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {pill.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Personal Records right on Summary */}
+              <div className="space-y-2.5 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                <div className="flex items-center gap-1.5 text-sm font-bold">
+                  <Trophy className="w-4 h-4 text-[#D97706]" />
+                  <span>Personal Records</span>
+                </div>
                 <div
-                  key={entry.workoutId}
-                  className="rounded-2xl p-4 border space-y-2.5"
+                  className="rounded-2xl border divide-y"
                   style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
                 >
-                  <div>
-                    <div className="text-sm font-semibold">{entry.workoutTitle}</div>
-                    <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      {formatDateHeader(entry.startTime)}
+                  {[
+                    {
+                      label: 'Heaviest Weight',
+                      val: stats?.bestWeightKg
+                        ? `${formatWeight(stats.bestWeightKg, unit)}${stats.bestWeightReps ? ` × ${stats.bestWeightReps}` : ''}`
+                        : '—',
+                    },
+                    {
+                      label: 'Best 1RM (Est.)',
+                      val: stats?.best1rmKg ? formatWeight(stats.best1rmKg, unit) : '—',
+                    },
+                    {
+                      label: 'Best Set Volume',
+                      val: stats?.bestSetVolumeKg
+                        ? formatWeight(stats.bestSetVolumeKg, unit)
+                        : '—',
+                    },
+                    {
+                      label: 'Lifetime Volume',
+                      val:
+                        stats && stats.totalVolumeKg > 0
+                          ? formatWeight(stats.totalVolumeKg, unit)
+                          : '—',
+                    },
+                  ].map((pr, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between px-4 py-3 text-xs"
+                      style={{ borderColor: 'var(--border-subtle)' }}
+                    >
+                      <span style={{ color: 'var(--text-secondary)' }}>{pr.label}</span>
+                      <span className="font-bold tabular-nums">{pr.val}</span>
                     </div>
-                  </div>
-                  {entry.notes && (
-                    <div className="text-xs italic" style={{ color: 'var(--text-secondary)' }}>
-                      {entry.notes}
-                    </div>
-                  )}
-                  <div className="space-y-1.5">
-                    {entry.sets.map((s, idx) => (
-                      <div key={idx} className="flex items-center justify-between text-xs tabular-nums">
-                        <span className="font-semibold w-8" style={{ color: 'var(--text-secondary)' }}>
-                          {s.setType === 'warmup'
-                            ? 'W'
-                            : s.setType === 'failure'
-                              ? 'F'
-                              : s.setType === 'dropset'
-                                ? 'D'
-                                : idx + 1}
-                        </span>
-                        <span className="flex-1 font-medium">
-                          {s.weightKg !== null ? `${formatWeight(s.weightKg, unit)} × ` : ''}
-                          {s.reps !== null ? `${s.reps} reps` : s.durationSeconds ? `${s.durationSeconds}s` : '-'}
-                          {s.rpe ? ` @ RPE ${s.rpe}` : ''}
-                        </span>
-                        {(s.isPrWeight || s.isPr1rm || s.isPrVolume) && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#FF9F0A] bg-[#FF9F0A]/15 px-1.5 py-0.5 rounded">
-                            <Trophy className="w-3 h-3" /> PR
-                          </span>
-                        )}
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : tab === 'history' ? (
+          <div className="p-4 animate-tab-enter">
+            {history.length === 0 ? (
+              <div className="py-14 text-center space-y-2">
+                <Calendar className="w-8 h-8 mx-auto opacity-40" />
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  No history logged for this exercise yet.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {history.map((entry) => (
+                  <div
+                    key={entry.workoutId}
+                    className="rounded-2xl p-4 border space-y-2.5"
+                    style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+                  >
+                    <div>
+                      <div className="text-sm font-bold">{entry.workoutTitle}</div>
+                      <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                        {formatDateHeader(entry.startTime)}
                       </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )
-        ) : (
-          <div className="space-y-3">
-            <div
-              className="rounded-2xl p-4 border space-y-3"
-              style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-            >
-              <div className="flex items-center gap-2 text-sm font-semibold">
-                <Trophy className="w-4 h-4 text-[#FF9F0A]" />
-                <span>Personal Records</span>
-              </div>
-              <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-                <div className="py-2.5 flex items-center justify-between text-sm">
-                  <span style={{ color: 'var(--text-secondary)' }}>Heaviest Weight</span>
-                  <span className="font-bold tabular-nums text-[#FF5A1F]">
-                    {stats?.bestWeightKg ? formatWeight(stats.bestWeightKg, unit) : '—'}
-                  </span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between text-sm">
-                  <span style={{ color: 'var(--text-secondary)' }}>Best Estimated 1RM</span>
-                  <span className="font-bold tabular-nums text-[#30D158]">
-                    {stats?.best1rmKg ? formatWeight(stats.best1rmKg, unit) : '—'}
-                  </span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between text-sm">
-                  <span style={{ color: 'var(--text-secondary)' }}>Best Set Volume</span>
-                  <span className="font-bold tabular-nums text-[#FF9F0A]">
-                    {stats?.bestSetVolumeKg ? formatWeight(stats.bestSetVolumeKg, unit) : '—'}
-                  </span>
-                </div>
-              </div>
-            </div>
+                    </div>
 
-            <div
-              className="rounded-2xl p-4 border flex items-center justify-between"
-              style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-            >
-              <div className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                <TrendingUp className="w-4 h-4 text-[#FF5A1F]" />
-                <span>All-Time Logged</span>
+                    <div className="flex items-center gap-2.5 py-0.5">
+                      <ExerciseThumbnail
+                        exerciseName={exercise.name}
+                        muscleGroup={exercise.muscleGroup}
+                        size="sm"
+                      />
+                      <span className="text-xs font-semibold">{exercise.name}</span>
+                    </div>
+
+                    <div className="space-y-1.5 text-xs">
+                      <div
+                        className="grid grid-cols-12 text-[10px] font-semibold uppercase tracking-wider pb-0.5"
+                        style={{ color: 'var(--text-tertiary)' }}
+                      >
+                        <span className="col-span-2">SET</span>
+                        <span className="col-span-7">WEIGHT &amp; REPS</span>
+                        <span className="col-span-3 text-right">PR</span>
+                      </div>
+                      {entry.sets.map((s, i) => (
+                        <div key={s.id || i} className="grid grid-cols-12 items-center tabular-nums">
+                          <span
+                            className="col-span-2 font-bold"
+                            style={{
+                              color:
+                                s.setType === 'warmup'
+                                  ? '#D97706'
+                                  : s.setType === 'failure'
+                                    ? '#EF4444'
+                                    : s.setType === 'dropset'
+                                      ? '#A855F7'
+                                      : 'var(--text-secondary)',
+                            }}
+                          >
+                            {s.setType === 'warmup'
+                              ? 'W'
+                              : s.setType === 'failure'
+                                ? 'F'
+                                : s.setType === 'dropset'
+                                  ? 'D'
+                                  : i + 1}
+                          </span>
+                          <span className="col-span-7 font-medium">
+                            {s.weightKg != null
+                              ? `${formatWeight(s.weightKg, unit)} × ${s.reps ?? 0}`
+                              : s.reps != null
+                                ? `${s.reps} reps`
+                                : `${s.durationSeconds ?? 0}s`}
+                            {s.rpe != null ? ` @${s.rpe}` : ''}
+                          </span>
+                          <span className="col-span-3 text-right">
+                            {(s.isPrWeight || s.isPr1rm || s.isPrVolume) && (
+                              <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#D97706] bg-[#D97706]/15 px-1.5 py-0.5 rounded-full">
+                                <Trophy className="w-2.5 h-2.5" /> PR
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="text-xs font-semibold tabular-nums">
-                {stats?.totalSessions || 0} sessions · {stats?.totalSets || 0} sets
-              </div>
-            </div>
+            )}
+          </div>
+        ) : (
+          <div className="animate-tab-enter">
+            <ExerciseAnimation exercise={exercise} theme={settings.theme} />
           </div>
         )}
       </div>
-    </div>
+    </SlidePage>
   );
 };

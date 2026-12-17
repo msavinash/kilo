@@ -1155,3 +1155,25 @@ export function getBiomechanicsPosterUrl(
   const patternId = classifyBiomechPattern({ name: trimmed, muscleGroup });
   return BIOMECHANICS_PATTERNS[patternId].posterUrl;
 }
+
+const warmedVideoUrls = new Set<string>();
+
+/**
+ * Pre-warms an exercise's MP4 loop on pointer-down / hover so playback starts on Frame 0
+ * when ExerciseDetailModal slides open.
+ */
+export function warmExerciseVideo(exerciseName: string, muscleGroup?: string): void {
+  if (typeof document === 'undefined') return;
+  const { videoUrl } = getBiomechanicsForExercise({ name: exerciseName, muscleGroup });
+  if (!videoUrl || warmedVideoUrls.has(videoUrl)) return;
+  warmedVideoUrls.add(videoUrl);
+  try {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'video';
+    link.href = videoUrl;
+    document.head.appendChild(link);
+  } catch {
+    // ignore preload hint failures
+  }
+}

@@ -3,6 +3,7 @@ import { Search, Plus, X, ChevronRight, HelpCircle } from 'lucide-react';
 import { Exercise, ExerciseType } from '../types';
 import { EQUIPMENT_LIST, MUSCLE_GROUPS } from '../utils';
 import { ExerciseThumbnail } from '../components/ExerciseThumbnail';
+import { BottomDrawer } from '../components/MotionSheet';
 import { useBackHandler } from '../hooks/useBackHandler';
 
 interface ExercisesTabProps {
@@ -100,7 +101,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
           <button
             type="button"
             onClick={() => setShowCreate(true)}
-            className="px-3 py-1.5 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold flex items-center gap-1"
+            className="px-3 py-1.5 rounded-xl bg-[#C2410C] text-white text-xs font-semibold flex items-center gap-1"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Custom</span>
@@ -179,7 +180,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
             key={ex.id}
             type="button"
             onClick={() => onSelectExercise(ex)}
-            className="w-full flex items-center gap-3 px-3.5 py-3 text-left transition-colors"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors pressable"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
             <ExerciseThumbnail
@@ -204,81 +205,72 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
         )}
       </div>
 
-      {/* Create Custom Exercise Modal */}
-      {showCreate && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 flex items-end justify-center"
-          onClick={() => setShowCreate(false)}
-        >
-          <form
-            onSubmit={handleCreate}
-            className="w-full max-w-md rounded-t-2xl p-5 pb-safe space-y-4 border-t"
-            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold">Create Custom Exercise</h3>
-              <button type="button" onClick={() => setShowCreate(false)}>
-                <X className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
-              </button>
-            </div>
-            <input
-              type="text"
-              value={newName}
-              onChange={(e) => setNewName(e.target.value)}
-              placeholder="Exercise Name"
-              autoFocus
-              className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
-              style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <select
-                value={newMuscle}
-                onChange={(e) => setNewMuscle(e.target.value)}
-                className="px-3 py-2.5 rounded-xl text-sm outline-none"
-                style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
-              >
-                {MUSCLE_GROUPS.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={newEquipment}
-                onChange={(e) => setNewEquipment(e.target.value)}
-                className="px-3 py-2.5 rounded-xl text-sm outline-none"
-                style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
-              >
-                {EQUIPMENT_LIST.map((eq) => (
-                  <option key={eq} value={eq}>
-                    {eq}
-                  </option>
-                ))}
-              </select>
-            </div>
+      {/* Create Custom Exercise Drawer */}
+      <BottomDrawer open={showCreate} onClose={() => setShowCreate(false)}>
+        <form onSubmit={handleCreate} className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-semibold">Create Custom Exercise</h3>
+            <button type="button" onClick={() => setShowCreate(false)}>
+              <X className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
+            </button>
+          </div>
+          <input
+            type="text"
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            placeholder="Exercise Name"
+            autoFocus
+            className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
+            style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
+          />
+          <div className="grid grid-cols-2 gap-3">
             <select
-              value={newType}
-              onChange={(e) => setNewType(e.target.value as ExerciseType)}
-              className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
+              value={newMuscle}
+              onChange={(e) => setNewMuscle(e.target.value)}
+              className="px-3 py-2.5 rounded-xl text-sm outline-none"
               style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
             >
-              {EXERCISE_TYPES.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
+              {MUSCLE_GROUPS.map((m) => (
+                <option key={m} value={m}>
+                  {m}
                 </option>
               ))}
             </select>
-            <button
-              type="submit"
-              disabled={creating || !newName.trim()}
-              className="w-full py-3 rounded-xl bg-[#FF5A1F] text-white text-sm font-semibold disabled:opacity-50"
+            <select
+              value={newEquipment}
+              onChange={(e) => setNewEquipment(e.target.value)}
+              className="px-3 py-2.5 rounded-xl text-sm outline-none"
+              style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
             >
-              {creating ? 'Saving...' : 'Save Exercise'}
-            </button>
-          </form>
-        </div>
-      )}
+              {EQUIPMENT_LIST.map((eq) => (
+                <option key={eq} value={eq}>
+                  {eq}
+                </option>
+              ))}
+            </select>
+          </div>
+          <select
+            value={newType}
+            onChange={(e) => setNewType(e.target.value as ExerciseType)}
+            className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
+            style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
+          >
+            {EXERCISE_TYPES.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+          <button
+            type="submit"
+            disabled={creating || !newName.trim()}
+            className="w-full py-3 rounded-xl text-white text-sm font-semibold disabled:opacity-50 pressable"
+            style={{ backgroundColor: 'var(--accent-fill)' }}
+          >
+            {creating ? 'Saving...' : 'Save Exercise'}
+          </button>
+        </form>
+      </BottomDrawer>
     </div>
   );
 };

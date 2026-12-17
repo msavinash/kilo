@@ -43,6 +43,7 @@ import { api } from '../api';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExercisePickerModal } from './ExercisePickerModal';
 import { ExerciseDetailModal } from './ExerciseDetailModal';
+import { FullScreenSheet, useAnimatedPresence } from './MotionSheet';
 import { useBackHandler } from '../hooks/useBackHandler';
 
 interface ActiveWorkoutViewProps {
@@ -50,6 +51,7 @@ interface ActiveWorkoutViewProps {
   settings: Settings;
   exercises: Exercise[];
   elapsedSeconds: number;
+  isClosing?: boolean;
   restTimer: {
     remainingSeconds: number;
     totalSeconds: number;
@@ -81,6 +83,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
   settings,
   exercises,
   elapsedSeconds,
+  isClosing = false,
   restTimer,
   onUpdateWorkout,
   onStartRestTimer,
@@ -105,7 +108,14 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
   const [showFinishScreen, setShowFinishScreen] = useState(false);
 
-  useBackHandler(true, onMinimize);
+  const { renderedItem: renderedAddPicker, isClosing: isAddPickerClosing } =
+    useAnimatedPresence(showAddExercise ? true : null, 195);
+  const { renderedItem: renderedReplaceId, isClosing: isReplacePickerClosing } =
+    useAnimatedPresence(replaceTargetLocalId, 195);
+  const { renderedItem: renderedDetailEx, isClosing: isDetailExClosing } =
+    useAnimatedPresence(detailExercise, 190);
+
+  useBackHandler(!isClosing, onMinimize);
   useBackHandler(showFinishScreen, () => setShowFinishScreen(false));
   useBackHandler(showDiscardConfirm, () => setShowDiscardConfirm(false));
 
@@ -462,10 +472,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
   const activeMenuExercise = workout.exercises.find((e) => e.localId === exerciseMenuLocalId);
 
   return (
-    <div
-      className="fixed inset-0 z-40 flex flex-col max-w-md mx-auto"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
-    >
+    <FullScreenSheet isClosing={isClosing} zClass="z-40">
       {/* Sticky Top Bar */}
       <header
         className="flex items-center justify-between px-4 py-3 border-b pt-safe shrink-0"
@@ -483,7 +490,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
 
         <div className="text-center">
           <div className="text-sm font-semibold leading-tight">Log Workout</div>
-          <div className="text-xs font-medium tabular-nums text-[#FF5A1F]">
+          <div className="text-xs font-medium tabular-nums text-[#DC5A24]">
             {formatDurationClock(elapsedSeconds)}
           </div>
         </div>
@@ -492,7 +499,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
           type="button"
           data-tour="finish-workout-btn"
           onClick={openFinishScreen}
-          className="px-4 py-1.5 rounded-lg bg-[#FF5A1F] hover:bg-[#FF703B] text-white text-sm font-semibold transition-colors"
+          className="px-4 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#A9380A] text-white text-sm font-semibold transition-colors"
         >
           Finish
         </button>
@@ -508,7 +515,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
           <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
             Duration
           </div>
-          <div className="text-sm font-semibold tabular-nums text-[#FF5A1F]">
+          <div className="text-sm font-semibold tabular-nums text-[#DC5A24]">
             {formatDurationClock(elapsedSeconds)}
           </div>
         </div>
@@ -539,7 +546,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
       <div className={`flex-1 overflow-y-auto px-3 py-3 space-y-4 ${restTimer ? 'pb-36' : 'pb-16'}`}>
         {workout.exercises.length === 0 ? (
           <div className="py-12 px-4 text-center space-y-3">
-            <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-[#FF5A1F]/15 text-[#FF5A1F]">
+            <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-[#C2410C]/18 text-[#DC5A24]">
               <Dumbbell className="w-7 h-7" />
             </div>
             <h3 className="text-base font-semibold">Get Started</h3>
@@ -587,7 +594,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
                       onClick={() => {
                         if (fullEx) setDetailExercise(fullEx);
                       }}
-                      className="flex-1 text-left text-[15px] font-semibold text-[#FF5A1F] leading-snug truncate"
+                      className="flex-1 text-left text-[15px] font-semibold text-[#DC5A24] leading-snug truncate"
                     >
                       {ex.exerciseName}
                     </button>
@@ -624,7 +631,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setRestPickerForLocalId(ex.localId)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FF5A1F] py-1"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#DC5A24] py-1"
                     >
                       <Timer className="w-3.5 h-3.5" />
                       <span>Rest Timer: {formatRestTimer(ex.restTimerSeconds)}</span>
@@ -858,7 +865,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
             type="button"
             data-tour="add-exercise-btn"
             onClick={() => setShowAddExercise(true)}
-            className="w-full py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-3 rounded-xl bg-[#C2410C] hover:bg-[#A9380A] text-white font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Exercise</span>
@@ -884,7 +891,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
         >
           <div className="w-full h-1 rounded-full overflow-hidden mb-2.5" style={{ backgroundColor: 'var(--bg-input)' }}>
             <div
-              className="h-full bg-[#FF5A1F] transition-all duration-500"
+              className="h-full bg-[#C2410C] transition-all duration-500"
               style={{
                 width: `${Math.min(
                   100,
@@ -921,7 +928,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
             <button
               type="button"
               onClick={onSkipRestTimer}
-              className="px-3.5 py-1.5 rounded-lg bg-[#FF5A1F] text-white text-xs font-semibold"
+              className="px-3.5 py-1.5 rounded-lg bg-[#C2410C] text-white text-xs font-semibold"
             >
               Skip
             </button>
@@ -948,7 +955,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
               onClick={() => handleMoveExercise(activeMenuExercise.localId, -1)}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium hover:opacity-80"
             >
-              <ArrowUp className="w-4 h-4 text-[#FF5A1F]" />
+              <ArrowUp className="w-4 h-4 text-[#DC5A24]" />
               <span>Move Up</span>
             </button>
             <button
@@ -956,7 +963,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
               onClick={() => handleMoveExercise(activeMenuExercise.localId, 1)}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium hover:opacity-80"
             >
-              <ArrowDown className="w-4 h-4 text-[#FF5A1F]" />
+              <ArrowDown className="w-4 h-4 text-[#DC5A24]" />
               <span>Move Down</span>
             </button>
             <button
@@ -967,7 +974,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
               }}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium hover:opacity-80"
             >
-              <RefreshCw className="w-4 h-4 text-[#FF5A1F]" />
+              <RefreshCw className="w-4 h-4 text-[#DC5A24]" />
               <span>Replace Exercise</span>
             </button>
             {activeMenuExercise.supersetId ? (
@@ -1083,7 +1090,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
                     }}
                     className="py-2.5 rounded-xl text-sm font-semibold tabular-nums"
                     style={{
-                      backgroundColor: selected ? '#FF5A1F' : 'var(--bg-input)',
+                      backgroundColor: selected ? '#C84B16' : 'var(--bg-input)',
                       color: selected ? '#ffffff' : 'var(--text-primary)',
                     }}
                   >
@@ -1113,7 +1120,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
             {(
               [
                 { type: 'warmup', badge: 'W', label: 'Warm Up Set', color: '#FF9F0A' },
-                { type: 'normal', badge: '1', label: 'Normal Set', color: '#FF5A1F' },
+                { type: 'normal', badge: '1', label: 'Normal Set', color: '#C84B16' },
                 { type: 'failure', badge: 'F', label: 'Failure Set', color: '#FF453A' },
                 { type: 'dropset', badge: 'D', label: 'Drop Set', color: '#F59E0B' },
               ] as { type: SetType; badge: string; label: string; color: string }[]
@@ -1203,7 +1210,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
             <button
               type="button"
               onClick={() => setShowFinishScreen(false)}
-              className="text-sm font-medium text-[#FF5A1F]"
+              className="text-sm font-medium text-[#DC5A24]"
             >
               Back
             </button>
@@ -1212,7 +1219,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
               type="button"
               disabled={saving}
               onClick={handleSaveWorkout}
-              className="px-4 py-1.5 rounded-lg bg-[#FF5A1F] text-white text-sm font-semibold disabled:opacity-50"
+              className="px-4 py-1.5 rounded-lg bg-[#C2410C] text-white text-sm font-semibold disabled:opacity-50"
             >
               {saving ? 'Saving...' : 'Save'}
             </button>
@@ -1248,7 +1255,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
                 <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
                   Duration
                 </div>
-                <div className="text-xs font-bold tabular-nums mt-0.5 text-[#FF5A1F]">
+                <div className="text-xs font-bold tabular-nums mt-0.5 text-[#DC5A24]">
                   {formatDurationClock(elapsedSeconds)}
                 </div>
               </div>
@@ -1305,7 +1312,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
                   type="checkbox"
                   checked={updateRoutine}
                   onChange={(e) => setUpdateRoutine(e.target.checked)}
-                  className="w-5 h-5 accent-[#FF5A1F]"
+                  className="w-5 h-5 accent-[#C2410C]"
                 />
               </label>
             )}
@@ -1314,7 +1321,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
               type="button"
               disabled={saving}
               onClick={handleSaveWorkout}
-              className="w-full py-3.5 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white font-semibold text-sm disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-[#C2410C] hover:bg-[#A9380A] text-white font-semibold text-sm disabled:opacity-50"
             >
               {saving ? 'Saving Workout...' : 'Save Workout'}
             </button>
@@ -1323,11 +1330,13 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
       )}
 
       {/* Add Exercise Modal */}
-      {showAddExercise && (
+      {renderedAddPicker && (
         <ExercisePickerModal
           exercises={exercises}
+          settings={settings}
           mode="multi"
           title="Add Exercise"
+          isClosing={isAddPickerClosing}
           onClose={() => setShowAddExercise(false)}
           onConfirm={handleAddExercises}
           onCreateCustom={onCreateCustomExercise}
@@ -1335,11 +1344,13 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
       )}
 
       {/* Replace Exercise Modal */}
-      {replaceTargetLocalId && (
+      {renderedReplaceId && (
         <ExercisePickerModal
           exercises={exercises}
+          settings={settings}
           mode="single"
           title="Replace Exercise"
+          isClosing={isReplacePickerClosing}
           onClose={() => setReplaceTargetLocalId(null)}
           onConfirm={handleReplaceExercise}
           onCreateCustom={onCreateCustomExercise}
@@ -1347,13 +1358,14 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
       )}
 
       {/* Exercise Detail Modal */}
-      {detailExercise && (
+      {renderedDetailEx && (
         <ExerciseDetailModal
-          exercise={detailExercise}
+          exercise={renderedDetailEx}
           settings={settings}
+          isClosing={isDetailExClosing}
           onClose={() => setDetailExercise(null)}
         />
       )}
-    </div>
+    </FullScreenSheet>
   );
 };

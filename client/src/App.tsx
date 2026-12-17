@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
+import { localDb } from './localDb/store';
 import {
   ActiveExercise,
   ActiveWorkoutState,
@@ -16,8 +17,10 @@ import { displayToKg, displayToKm, kgToDisplay, kmToDisplay, playTimerChime, uid
 import { BottomNav, TabId } from './components/BottomNav';
 import { ActiveWorkoutView } from './components/ActiveWorkoutView';
 import { RoutineEditorModal } from './components/RoutineEditorModal';
+import { RoutineDetailModal } from './components/RoutineDetailModal';
 import { WorkoutDetailModal } from './components/WorkoutDetailModal';
 import { ExerciseDetailModal } from './components/ExerciseDetailModal';
+import { useAnimatedPresence } from './components/MotionSheet';
 import { WorkoutTab } from './tabs/WorkoutTab';
 import { HistoryTab } from './tabs/HistoryTab';
 import { ExercisesTab } from './tabs/ExercisesTab';
@@ -98,10 +101,26 @@ export const App: React.FC = () => {
   } | null>(null);
 
   // Modals
+  const [selectedRoutine, setSelectedRoutine] = useState<Routine | null>(null);
   const [editingRoutine, setEditingRoutine] = useState<{ mode: 'new' | 'edit'; routine: Routine | null } | null>(null);
   const [selectedWorkout, setSelectedWorkout] = useState<Workout | null>(null);
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null);
   const [showMigrationWizard, setShowMigrationWizard] = useState(false);
+
+  // Smooth 120fps enter/exit presence trackers
+  const expandedWorkout = activeWorkout && !activeWorkout.isMinimized ? activeWorkout : null;
+  const { renderedItem: renderedActiveWorkout, isClosing: isActiveWorkoutClosing } =
+    useAnimatedPresence(expandedWorkout, 195);
+  const { renderedItem: renderedRoutineDetail, isClosing: isRoutineDetailClosing } =
+    useAnimatedPresence(selectedRoutine, 190);
+  const { renderedItem: renderedEditingRoutine, isClosing: isEditingRoutineClosing } =
+    useAnimatedPresence(editingRoutine, 195);
+  const { renderedItem: renderedWorkoutDetail, isClosing: isWorkoutDetailClosing } =
+    useAnimatedPresence(selectedWorkout, 190);
+  const { renderedItem: renderedExerciseDetail, isClosing: isExerciseDetailClosing } =
+    useAnimatedPresence(selectedExercise, 190);
+  const { renderedItem: renderedCsvWizard, isClosing: isCsvWizardClosing } =
+    useAnimatedPresence(showMigrationWizard ? true : null, 195);
 
   // Interactive Spotlight Tutorial
   const [tourStep, setTourStep] = useState<number | null>(null);
@@ -691,6 +710,11 @@ export const App: React.FC = () => {
 
   const handleOpenWorkoutDetail = async (workoutId: string) => {
     try {
+      // Synchronous 0ms local lookup first so slide transition starts on Frame 0
+      const localFull = localDb.getWorkout(workoutId);
+      if (localFull) {
+        setSelectedWorkout(localFull);
+      }
       const full = await api.getWorkout(workoutId);
       setSelectedWorkout(full);
     } catch {
@@ -711,58 +735,63 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-[100dvh] max-w-md mx-auto relative">
       {/* Main Tabs */}
-      {activeTab === 'workout' && (
-        <WorkoutTab
-          routines={routines}
-          folders={folders}
-          exercises={exercises}
-          hasActiveWorkout={hasMinimizedWorkout}
-          onStartEmptyWorkout={handleStartEmptyWorkout}
-          onStartRoutine={handleStartRoutine}
-          onNewRoutine={() => setEditingRoutine({ mode: 'new', routine: null })}
-          onEditRoutine={(r) => setEditingRoutine({ mode: 'edit', routine: r })}
-          onDuplicateRoutine={handleDuplicateRoutine}
-          onDeleteRoutine={handleDeleteRoutine}
-          onCreateFolder={handleCreateFolder}
-          onDeleteFolder={handleDeleteFolder}
-          onStartTutorial={handleStartTutorial}
-          onOpenMigrationWizard={() => setShowMigrationWizard(true)}
-          showWelcomeBanner={!welcomeDismissed && tourStep === null}
-          onDismissWelcomeBanner={dismissWelcome}
-        />
-      )}
+      <div key={activeTab} className="animate-tab-enter">
+        {activeTab === 'workout' && (
+          <WorkoutTab
+            routines={routines}
+            folders={folders}
+            exercises={exercises}
+            hasActiveWorkout={hasMinimizedWorkout}
+            onStartEmptyWorkout={handleStartEmptyWorkout}
+            onStartRoutine={handleStartRoutine}
+            onSelectRoutine={(r) => setSelectedRoutine(r)}
+            onNewRoutine={() => setEditingRoutine({ mode: 'new', routine: null })}
+            onEditRoutine={(r) => setEditingRoutine({ mode: 'edit', routine: r })}
+            onDuplicateRoutine={handleDuplicateRoutine}
+            onDeleteRoutine={handleDeleteRoutine}
+            onCreateFolder={handleCreateFolder}
+            onDeleteFolder={handleDeleteFolder}
+            onStartTutorial={handleStartTutorial}
+            onOpenMigrationWizard={() => setShowMigrationWizard(true)}
+            showWelcomeBanner={!welcomeDismissed && tourStep === null}
+            onDismissWelcomeBanner={dismissWelcome}
+          />
+        )}
 
-      {activeTab === 'history' && (
-        <HistoryTab
-          workouts={workouts}
-          statsSummary={statsSummary}
-          settings={settings}
-          hasActiveWorkout={hasMinimizedWorkout}
-          onSelectWorkout={handleOpenWorkoutDetail}
-          onStartTutorial={handleStartTutorial}
-        />
-      )}
+        {activeTab === 'history' && (
+          <HistoryTab
+            workouts={workouts}
+            exercises={exercises}
+            statsSummary={statsSummary}
+            settings={settings}
+            hasActiveWorkout={hasMinimizedWorkout}
+            onSelectWorkout={handleOpenWorkoutDetail}
+            onSelectExercise={(ex) => setSelectedExercise(ex)}
+            onStartTutorial={handleStartTutorial}
+          />
+        )}
 
-      {activeTab === 'exercises' && (
-        <ExercisesTab
-          exercises={exercises}
-          hasActiveWorkout={hasMinimizedWorkout}
-          onSelectExercise={(ex) => setSelectedExercise(ex)}
-          onCreateCustom={handleCreateCustomExercise}
-          onStartTutorial={handleStartTutorial}
-        />
-      )}
+        {activeTab === 'exercises' && (
+          <ExercisesTab
+            exercises={exercises}
+            hasActiveWorkout={hasMinimizedWorkout}
+            onSelectExercise={(ex) => setSelectedExercise(ex)}
+            onCreateCustom={handleCreateCustomExercise}
+            onStartTutorial={handleStartTutorial}
+          />
+        )}
 
-      {activeTab === 'settings' && (
-        <SettingsTab
-          settings={settings}
-          hasActiveWorkout={hasMinimizedWorkout}
-          onUpdateSettings={handleUpdateSettings}
-          onDataImported={refreshAll}
-          onStartTutorial={handleStartTutorial}
-          onOpenMigrationWizard={() => setShowMigrationWizard(true)}
-        />
-      )}
+        {activeTab === 'settings' && (
+          <SettingsTab
+            settings={settings}
+            hasActiveWorkout={hasMinimizedWorkout}
+            onUpdateSettings={handleUpdateSettings}
+            onDataImported={refreshAll}
+            onStartTutorial={handleStartTutorial}
+            onOpenMigrationWizard={() => setShowMigrationWizard(true)}
+          />
+        )}
+      </div>
 
       {/* Bottom Navigation + Minimized Active Workout Banner */}
       <BottomNav
@@ -783,12 +812,13 @@ export const App: React.FC = () => {
       />
 
       {/* Full-Screen Active Workout Logger */}
-      {activeWorkout && !activeWorkout.isMinimized && (
+      {renderedActiveWorkout && (
         <ActiveWorkoutView
-          workout={activeWorkout}
+          workout={activeWorkout || renderedActiveWorkout}
           settings={settings}
           exercises={exercises}
           elapsedSeconds={elapsedSeconds}
+          isClosing={isActiveWorkoutClosing}
           restTimer={
             restTimer
               ? {
@@ -814,13 +844,33 @@ export const App: React.FC = () => {
         />
       )}
 
+      {/* Routine Detail Screen (Slide-Over) */}
+      {renderedRoutineDetail && (
+        <RoutineDetailModal
+          routine={
+            routines.find((r) => r.id === renderedRoutineDetail.id) || renderedRoutineDetail
+          }
+          exercises={exercises}
+          workouts={workouts}
+          settings={settings}
+          isClosing={isRoutineDetailClosing}
+          onClose={() => setSelectedRoutine(null)}
+          onStartRoutine={handleStartRoutine}
+          onEditRoutine={(r) => setEditingRoutine({ mode: 'edit', routine: r })}
+          onDuplicateRoutine={handleDuplicateRoutine}
+          onDeleteRoutine={handleDeleteRoutine}
+          onSelectExercise={(ex) => setSelectedExercise(ex)}
+        />
+      )}
+
       {/* Routine Editor Modal */}
-      {editingRoutine && (
+      {renderedEditingRoutine && (
         <RoutineEditorModal
-          routine={editingRoutine.routine}
+          routine={renderedEditingRoutine.routine}
           folders={folders}
           exercises={exercises}
           settings={settings}
+          isClosing={isEditingRoutineClosing}
           onClose={() => setEditingRoutine(null)}
           onSave={handleSaveRoutine}
           onCreateCustomExercise={handleCreateCustomExercise}
@@ -828,29 +878,34 @@ export const App: React.FC = () => {
       )}
 
       {/* Workout Detail Modal */}
-      {selectedWorkout && (
+      {renderedWorkoutDetail && (
         <WorkoutDetailModal
-          workout={selectedWorkout}
+          workout={renderedWorkoutDetail}
+          exercises={exercises}
           settings={settings}
+          isClosing={isWorkoutDetailClosing}
           onClose={() => setSelectedWorkout(null)}
           onDelete={handleDeleteWorkout}
           onSaveAsRoutine={handleSaveWorkoutAsRoutine}
           onUpdateMeta={handleUpdateWorkoutMeta}
+          onSelectExercise={(ex) => setSelectedExercise(ex)}
         />
       )}
 
-      {/* Exercise Detail Modal */}
-      {selectedExercise && (
+      {/* Exercise Detail Modal (renders at z-60 so it stacks seamlessly over RoutineDetail or WorkoutDetail!) */}
+      {renderedExerciseDetail && (
         <ExerciseDetailModal
-          exercise={selectedExercise}
+          exercise={renderedExerciseDetail}
           settings={settings}
+          isClosing={isExerciseDetailClosing}
           onClose={() => setSelectedExercise(null)}
         />
       )}
 
       {/* Workout CSV Import Wizard */}
-      {showMigrationWizard && (
+      {renderedCsvWizard && (
         <CsvImportWizard
+          isClosing={isCsvWizardClosing}
           onClose={() => setShowMigrationWizard(false)}
           onImported={refreshAll}
           onGoToHistory={() => handleSelectTab('history')}

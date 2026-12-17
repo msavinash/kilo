@@ -31,6 +31,7 @@ import {
 } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExercisePickerModal } from './ExercisePickerModal';
+import { FullScreenSheet, useAnimatedPresence } from './MotionSheet';
 import { useBackHandler } from '../hooks/useBackHandler';
 
 interface DraftSet {
@@ -61,6 +62,7 @@ interface RoutineEditorModalProps {
   folders: RoutineFolder[];
   exercises: Exercise[];
   settings: Settings;
+  isClosing?: boolean;
   onClose: () => void;
   onSave: (payload: Omit<Routine, 'id' | 'createdAt' | 'updatedAt'>, existingId?: string) => Promise<void>;
   onCreateCustomExercise: (payload: {
@@ -76,12 +78,13 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
   folders,
   exercises,
   settings,
+  isClosing = false,
   onClose,
   onSave,
   onCreateCustomExercise,
 }) => {
   const exerciseMap = useMemo(() => new Map(exercises.map((e) => [e.id, e])), [exercises]);
-  useBackHandler(true, onClose);
+  useBackHandler(!isClosing, onClose);
 
   const [title, setTitle] = useState(routine?.title || '');
   const [notes, setNotes] = useState(routine?.notes || '');
@@ -189,18 +192,17 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
   };
 
   const activeMenuItem = items.find((i) => i.localId === menuLocalId);
+  const { renderedItem: renderedAddPicker, isClosing: isAddPickerClosing } =
+    useAnimatedPresence(showAddExercise ? true : null, 195);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex flex-col max-w-md mx-auto"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
-    >
+    <FullScreenSheet isClosing={isClosing} zClass="z-50">
       {/* Header */}
       <header
         className="flex items-center justify-between px-4 py-3 border-b pt-safe shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        <button type="button" onClick={onClose} className="text-sm font-medium text-[#FF5A1F]">
+        <button type="button" onClick={onClose} className="text-sm font-medium text-[#DC5A24]">
           Cancel
         </button>
         <h2 className="text-base font-semibold">{routine ? 'Edit Routine' : 'Create Routine'}</h2>
@@ -208,7 +210,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
           type="button"
           disabled={saving}
           onClick={handleSave}
-          className="px-4 py-1.5 rounded-lg bg-[#FF5A1F] text-white text-sm font-semibold disabled:opacity-50"
+          className="px-4 py-1.5 rounded-lg bg-[#C2410C] text-white text-sm font-semibold disabled:opacity-50"
         >
           {saving ? 'Saving...' : 'Save'}
         </button>
@@ -248,7 +250,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
               <select
                 value={folderId || ''}
                 onChange={(e) => setFolderId(e.target.value || null)}
-                className="text-xs font-semibold bg-transparent outline-none text-[#FF5A1F]"
+                className="text-xs font-semibold bg-transparent outline-none text-[#DC5A24]"
               >
                 <option value="">No Folder</option>
                 {folders.map((f) => (
@@ -286,7 +288,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
                     muscleGroup={ex.muscleGroup}
                     size="sm"
                   />
-                  <div className="flex-1 text-[15px] font-semibold text-[#FF5A1F] truncate">
+                  <div className="flex-1 text-[15px] font-semibold text-[#DC5A24] truncate">
                     {ex.exerciseName}
                   </div>
                   <button
@@ -315,7 +317,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setRestPickerLocalId(ex.localId)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FF5A1F]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#DC5A24]"
                 >
                   <Timer className="w-3.5 h-3.5" />
                   <span>Rest Timer: {formatRestTimer(ex.restTimerSeconds)}</span>
@@ -519,7 +521,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
         <button
           type="button"
           onClick={() => setShowAddExercise(true)}
-          className="w-full py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white font-semibold text-sm flex items-center justify-center gap-1.5"
+          className="w-full py-3 rounded-xl bg-[#C2410C] hover:bg-[#A9380A] text-white font-semibold text-sm flex items-center justify-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
           <span>Add Exercise</span>
@@ -555,7 +557,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
               }}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
             >
-              <ArrowUp className="w-4 h-4 text-[#FF5A1F]" />
+              <ArrowUp className="w-4 h-4 text-[#DC5A24]" />
               <span>Move Up</span>
             </button>
             <button
@@ -573,7 +575,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
               }}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
             >
-              <ArrowDown className="w-4 h-4 text-[#FF5A1F]" />
+              <ArrowDown className="w-4 h-4 text-[#DC5A24]" />
               <span>Move Down</span>
             </button>
             {activeMenuItem.supersetId ? (
@@ -702,16 +704,18 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
         </div>
       )}
 
-      {showAddExercise && (
+      {renderedAddPicker && (
         <ExercisePickerModal
           exercises={exercises}
+          settings={settings}
           mode="multi"
           title="Add Exercise"
+          isClosing={isAddPickerClosing}
           onClose={() => setShowAddExercise(false)}
           onConfirm={handleAddExercises}
           onCreateCustom={onCreateCustomExercise}
         />
       )}
-    </div>
+    </FullScreenSheet>
   );
 };

@@ -90,7 +90,7 @@ function renderApprovalPage(params: {
       --border: #262a34;
       --text: #f3f6fc;
       --muted: #98a2b3;
-      --accent: #ff5a1f;
+      --accent: #c2410c;
       --accent-hover: #ea4c10;
       --danger: #ef4444;
     }
@@ -158,7 +158,7 @@ function renderApprovalPage(params: {
       font-size: 11px;
       font-weight: 600;
       color: #fdba74;
-      background: rgba(255, 90, 31, 0.16);
+      background: rgba(194, 65, 12, 0.16);
       border-radius: 6px;
       padding: 2px 6px;
       margin-right: 6px;

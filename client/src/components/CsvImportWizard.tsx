@@ -15,9 +15,11 @@ import {
 import { api } from '../api';
 import { CsvImportPreview, ImportResult } from '../types';
 import { formatDateHeader } from '../utils';
+import { FullScreenSheet } from './MotionSheet';
 import { useBackHandler } from '../hooks/useBackHandler';
 
 interface CsvImportWizardProps {
+  isClosing?: boolean;
   onClose: () => void;
   onImported: () => Promise<void>;
   onGoToHistory: () => void;
@@ -48,13 +50,14 @@ const SAMPLE_WORKOUT_CSV = [
 ].join('\n');
 
 export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
+  isClosing = false,
   onClose,
   onImported,
   onGoToHistory,
   onGoToWorkout,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  useBackHandler(true, () => {
+  useBackHandler(!isClosing, () => {
     if (step === 2) {
       setStep(1);
     } else {
@@ -124,17 +127,14 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
     : 0;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex flex-col max-w-md mx-auto"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
-    >
+    <FullScreenSheet isClosing={isClosing} zClass="z-50">
       {/* Header */}
       <header
         className="flex items-center justify-between px-4 py-3 border-b pt-safe shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="flex items-center gap-2">
-          <FileSpreadsheet className="w-5 h-5 text-[#FF5A1F]" />
+          <FileSpreadsheet className="w-5 h-5 text-[#DC5A24]" />
           <h2 className="text-base font-bold">Import Workout CSV</h2>
         </div>
         <button
@@ -162,10 +162,10 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
             key={s.num}
             className="text-[11px] font-semibold py-1 rounded-lg"
             style={{
-              backgroundColor: step === s.num ? 'rgba(255, 90, 31, 0.16)' : 'transparent',
+              backgroundColor: step === s.num ? 'rgba(194, 65, 12, 0.16)' : 'transparent',
               color:
                 step === s.num
-                  ? '#FF5A1F'
+                  ? '#C84B16'
                   : step > s.num
                     ? '#22C55E'
                     : 'var(--text-tertiary)',
@@ -192,12 +192,12 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
               className="rounded-2xl p-4 border space-y-3"
               style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
             >
-              <div className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#DC5A24]">
                 Bring your training log into KILO
               </div>
               <ol className="space-y-3 text-xs leading-relaxed">
                 <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#FF5A1F] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">
+                  <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">
                     1
                   </span>
                   <span>
@@ -205,7 +205,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#FF5A1F] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">
+                  <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">
                     2
                   </span>
                   <span>
@@ -213,7 +213,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#FF5A1F] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">
+                  <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">
                     3
                   </span>
                   <span>
@@ -235,7 +235,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full py-3.5 rounded-2xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3.5 rounded-2xl bg-[#C2410C] hover:bg-[#A9380A] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <Upload className="w-4 h-4" />
                 <span>Choose Workout CSV File</span>
@@ -244,10 +244,10 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
               <button
                 type="button"
                 onClick={() => runPreview(SAMPLE_WORKOUT_CSV, 'sample_kilo_workouts.csv')}
-                className="w-full py-3 rounded-2xl border font-semibold text-xs flex items-center justify-center gap-2 text-[#FF5A1F]"
+                className="w-full py-3 rounded-2xl border font-semibold text-xs flex items-center justify-center gap-2 text-[#DC5A24]"
                 style={{
-                  backgroundColor: 'rgba(255, 90, 31, 0.1)',
-                  borderColor: 'rgba(255, 90, 31, 0.3)',
+                  backgroundColor: 'rgba(194, 65, 12, 0.1)',
+                  borderColor: 'rgba(194, 65, 12, 0.3)',
                 }}
               >
                 <Sparkles className="w-4 h-4" />
@@ -283,7 +283,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                     type="button"
                     disabled={!csvText.trim()}
                     onClick={() => runPreview(csvText, 'pasted_workouts.csv')}
-                    className="w-full py-2.5 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold disabled:opacity-50"
+                    className="w-full py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-semibold disabled:opacity-50"
                   >
                     Preview Pasted CSV
                   </button>
@@ -301,7 +301,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
               style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#DC5A24]">
                   Ready to Import
                 </span>
                 <span className="text-[11px] font-mono truncate max-w-[180px]" style={{ color: 'var(--text-secondary)' }}>
@@ -311,7 +311,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
 
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-xl p-2.5" style={{ backgroundColor: 'var(--bg-elevated)' }}>
-                  <div className="text-lg font-bold tabular-nums text-[#FF5A1F]">
+                  <div className="text-lg font-bold tabular-nums text-[#DC5A24]">
                     {preview.workoutsCount}
                   </div>
                   <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
@@ -381,7 +381,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                 type="checkbox"
                 checked={autoCreateRoutines}
                 onChange={(e) => setAutoCreateRoutines(e.target.checked)}
-                className="w-5 h-5 mt-0.5 accent-[#FF5A1F] shrink-0"
+                className="w-5 h-5 mt-0.5 accent-[#C2410C] shrink-0"
               />
             </label>
 
@@ -400,7 +400,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                 type="checkbox"
                 checked={skipDuplicates}
                 onChange={(e) => setSkipDuplicates(e.target.checked)}
-                className="w-5 h-5 accent-[#FF5A1F] shrink-0"
+                className="w-5 h-5 accent-[#C2410C] shrink-0"
               />
             </label>
 
@@ -417,7 +417,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                 type="button"
                 disabled={importing}
                 onClick={handleConfirmImport}
-                className="flex-1 py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white text-sm font-semibold disabled:opacity-50"
+                className="flex-1 py-3 rounded-xl bg-[#C2410C] hover:bg-[#A9380A] text-white text-sm font-semibold disabled:opacity-50"
               >
                 {importing
                   ? 'Importing...'
@@ -446,7 +446,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
 
               <div className="grid grid-cols-2 gap-2.5 pt-2">
                 <div className="rounded-xl p-3" style={{ backgroundColor: 'var(--bg-elevated)' }}>
-                  <div className="text-xl font-bold tabular-nums text-[#FF5A1F]">
+                  <div className="text-xl font-bold tabular-nums text-[#DC5A24]">
                     {result.importedWorkouts}
                   </div>
                   <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -491,7 +491,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                   onClose();
                   onGoToHistory();
                 }}
-                className="w-full py-3.5 rounded-xl bg-[#FF5A1F] text-white font-semibold text-sm flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-[#C2410C] text-white font-semibold text-sm flex items-center justify-center gap-2"
               >
                 <History className="w-4 h-4" />
                 <span>View Imported History</span>
@@ -505,13 +505,13 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
                 className="w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2"
                 style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-primary)' }}
               >
-                <Dumbbell className="w-4 h-4 text-[#FF5A1F]" />
+                <Dumbbell className="w-4 h-4 text-[#DC5A24]" />
                 <span>Start a Routine</span>
               </button>
             </div>
           </div>
         )}
       </div>
-    </div>
+    </FullScreenSheet>
   );
 };

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { ChevronLeft, Trophy, Trash2, BookmarkPlus, Pencil, Check } from 'lucide-react';
-import { Settings, Workout } from '../types';
+import React, { useMemo, useState } from 'react';
+import { ArrowLeft, ChevronRight, Trophy, Trash2, BookmarkPlus, Pencil, Check } from 'lucide-react';
+import { Exercise, Settings, Workout } from '../types';
 import {
   formatDateHeader,
   formatDurationShort,
@@ -10,23 +10,30 @@ import {
 } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { useBackHandler } from '../hooks/useBackHandler';
+import { SlidePage } from './MotionSheet';
 
 interface WorkoutDetailModalProps {
   workout: Workout;
+  exercises?: Exercise[];
   settings: Settings;
+  isClosing?: boolean;
   onClose: () => void;
   onDelete: (id: string) => Promise<void>;
   onSaveAsRoutine: (workout: Workout) => Promise<void>;
   onUpdateMeta: (id: string, title: string, description: string) => Promise<void>;
+  onSelectExercise?: (exercise: Exercise) => void;
 }
 
 export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
   workout,
+  exercises = [],
   settings,
+  isClosing = false,
   onClose,
   onDelete,
   onSaveAsRoutine,
   onUpdateMeta,
+  onSelectExercise,
 }) => {
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(workout.title);
@@ -34,8 +41,10 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
   const [savingMeta, setSavingMeta] = useState(false);
   const [savedRoutineMsg, setSavedRoutineMsg] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  useBackHandler(true, onClose);
+  useBackHandler(!isClosing, onClose);
   useBackHandler(confirmDelete, () => setConfirmDelete(false));
+
+  const exerciseById = useMemo(() => new Map(exercises.map((e) => [e.id, e])), [exercises]);
 
   const unit = settings.weightUnit;
 
@@ -79,24 +88,28 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex flex-col max-w-md mx-auto"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
-    >
+    <SlidePage isClosing={isClosing} onClose={onClose} zClass="z-50">
       {/* Header */}
       <header
         className="flex items-center justify-between px-4 py-3 border-b pt-safe shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        <button type="button" onClick={onClose} className="p-1 -ml-1 text-[#FF5A1F]">
-          <ChevronLeft className="w-6 h-6" />
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Back"
+          className="p-1.5 -ml-1.5 rounded-xl pressable"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          <ArrowLeft className="w-5 h-5" />
         </button>
-        <h2 className="text-base font-semibold">Workout Detail</h2>
+        <h2 className="text-sm font-semibold">Workout</h2>
         <button
           type="button"
           onClick={() => (editing ? handleSaveMeta() : setEditing(true))}
           disabled={savingMeta}
-          className="text-sm font-semibold text-[#FF5A1F] flex items-center gap-1"
+          className="text-xs font-semibold flex items-center gap-1 pressable"
+          style={{ color: 'var(--accent-primary)' }}
         >
           {editing ? (
             <>
@@ -186,29 +199,54 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
         </div>
 
         {/* Exercises */}
-        {workout.exercises.map((ex, idx) => (
-          <div
-            key={ex.id || idx}
-            className="rounded-2xl p-4 border space-y-2.5"
-            style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-          >
-            <div className="flex items-center gap-2.5">
-              <ExerciseThumbnail
-                exerciseName={ex.exerciseName || ex.exerciseId}
-                muscleGroup={ex.muscleGroup}
-                size="sm"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold text-[#FF5A1F] truncate">
-                  {ex.exerciseName || ex.exerciseId}
-                </div>
-                {ex.notes && (
-                  <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
-                    {ex.notes}
+        {workout.exercises.map((ex, idx) => {
+          const exObj = exerciseById.get(ex.exerciseId);
+          const exName = ex.exerciseName || exObj?.name || ex.exerciseId;
+          const exMuscle = ex.muscleGroup || exObj?.muscleGroup || 'Other';
+          const targetExercise: Exercise = exObj || {
+            id: ex.exerciseId,
+            name: exName,
+            muscleGroup: exMuscle,
+            secondaryMuscles: [],
+            equipment: ex.equipment || 'Other',
+            exerciseType: ex.exerciseType || 'weight_reps',
+            isCustom: false,
+            notes: '',
+          };
+
+          return (
+            <div
+              key={ex.id || idx}
+              className="rounded-2xl p-4 border space-y-2.5"
+              style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+            >
+              <button
+                type="button"
+                onClick={() => onSelectExercise?.(targetExercise)}
+                className="w-full flex items-center gap-2.5 text-left pressable"
+              >
+                <ExerciseThumbnail
+                  exerciseName={exName}
+                  muscleGroup={exMuscle}
+                  size="sm"
+                />
+                <div className="min-w-0 flex-1">
+                  <div
+                    className="text-sm font-semibold truncate"
+                    style={{ color: 'var(--accent-primary)' }}
+                  >
+                    {exName}
                   </div>
+                  {ex.notes && (
+                    <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
+                      {ex.notes}
+                    </div>
+                  )}
+                </div>
+                {onSelectExercise && (
+                  <ChevronRight className="w-4 h-4 shrink-0" style={{ color: 'var(--text-tertiary)' }} />
                 )}
-              </div>
-            </div>
+              </button>
 
             <div className="space-y-1.5 pt-1">
               {ex.sets.map((s, sIdx) => {
@@ -259,15 +297,16 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
               })}
             </div>
           </div>
-        ))}
+          );
+        })}
 
         {/* Actions */}
         <div className="space-y-2 pt-2">
           <button
             type="button"
             onClick={handleSaveRoutine}
-            className="w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 text-[#FF5A1F]"
-            style={{ backgroundColor: 'rgba(255, 90, 31, 0.14)' }}
+            className="w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 pressable"
+            style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
           >
             <BookmarkPlus className="w-4 h-4" />
             <span>{savedRoutineMsg ? 'Saved as Routine!' : 'Save as Routine'}</span>
@@ -320,6 +359,6 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
           </div>
         </div>
       )}
-    </div>
+    </SlidePage>
   );
 };

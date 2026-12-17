@@ -15,6 +15,9 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import { Exercise, Routine, RoutineFolder } from '../types';
+import { ExerciseThumbnail } from '../components/ExerciseThumbnail';
+import { BottomDrawer } from '../components/MotionSheet';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface WorkoutTabProps {
   routines: Routine[];
@@ -23,6 +26,7 @@ interface WorkoutTabProps {
   hasActiveWorkout: boolean;
   onStartEmptyWorkout: () => void;
   onStartRoutine: (routine: Routine) => void;
+  onSelectRoutine: (routine: Routine) => void;
   onNewRoutine: () => void;
   onEditRoutine: (routine: Routine) => void;
   onDuplicateRoutine: (routine: Routine) => Promise<void>;
@@ -42,6 +46,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
   hasActiveWorkout,
   onStartEmptyWorkout,
   onStartRoutine,
+  onSelectRoutine,
   onNewRoutine,
   onEditRoutine,
   onDuplicateRoutine,
@@ -58,6 +63,9 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
   const [showNewFolder, setShowNewFolder] = useState(false);
   const [folderName, setFolderName] = useState('');
   const [creatingFolder, setCreatingFolder] = useState(false);
+
+  useBackHandler(Boolean(menuRoutine), () => setMenuRoutine(null));
+  useBackHandler(showNewFolder, () => setShowNewFolder(false));
 
   const exerciseMap = useMemo(() => new Map(exercises.map((e) => [e.id, e.name])), [exercises]);
 
@@ -90,39 +98,89 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
     }
   };
 
-  const renderRoutineCard = (r: Routine) => (
-    <div
-      key={r.id}
-      className="rounded-2xl p-4 border space-y-3"
-      style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-    >
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <h3 className="text-[15px] font-bold truncate">{r.title}</h3>
-          <p className="text-xs line-clamp-2 mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {getExercisePreview(r)}
-          </p>
+  const renderRoutineCard = (r: Routine) => {
+    const previewExercises = (r.exercises || []).slice(0, 4);
+    return (
+      <div
+        key={r.id}
+        role="button"
+        tabIndex={0}
+        onClick={() => onSelectRoutine(r)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectRoutine(r);
+          }
+        }}
+        className="rounded-2xl p-4 border space-y-3 cursor-pointer pressable"
+        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+      >
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-[15px] font-bold truncate">{r.title}</h3>
+            <p
+              className="text-xs line-clamp-2 mt-1 leading-relaxed"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {getExercisePreview(r)}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuRoutine(r);
+            }}
+            aria-label="Routine options"
+            className="p-1.5 -mr-1.5 rounded-lg"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            <MoreHorizontal className="w-5 h-5" />
+          </button>
         </div>
+
+        {/* Mini Circular Exercise Avatar Strip */}
+        {previewExercises.length > 0 && (
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center -space-x-1.5">
+              {previewExercises.map((re, idx) => (
+                <div key={re.id || idx} className="ring-2 ring-[var(--bg-card)] rounded-full">
+                  <ExerciseThumbnail
+                    exerciseName={re.exerciseName || exerciseMap.get(re.exerciseId) || 'Exercise'}
+                    muscleGroup={re.muscleGroup}
+                    size="sm"
+                  />
+                </div>
+              ))}
+              {(r.exercises?.length || 0) > 4 && (
+                <span
+                  className="w-8 h-8 rounded-full text-[10px] font-bold flex items-center justify-center ring-2 ring-[var(--bg-card)]"
+                  style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
+                >
+                  +{(r.exercises?.length || 0) - 4}
+                </span>
+              )}
+            </div>
+            <span className="text-[11px] font-medium" style={{ color: 'var(--text-tertiary)' }}>
+              Tap to inspect →
+            </span>
+          </div>
+        )}
+
         <button
           type="button"
-          onClick={() => setMenuRoutine(r)}
-          aria-label="Routine options"
-          className="p-1.5 -mr-1.5 rounded-lg"
-          style={{ color: 'var(--text-secondary)' }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onStartRoutine(r);
+          }}
+          className="w-full py-2.5 rounded-xl text-white text-sm font-semibold transition-colors pressable"
+          style={{ backgroundColor: 'var(--accent-fill)' }}
         >
-          <MoreHorizontal className="w-5 h-5" />
+          Start Routine
         </button>
       </div>
-
-      <button
-        type="button"
-        onClick={() => onStartRoutine(r)}
-        className="w-full py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white text-sm font-semibold transition-colors"
-      >
-        Start Routine
-      </button>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className={`px-4 pt-4 space-y-6 ${hasActiveWorkout ? 'pb-36' : 'pb-24'}`}>
@@ -131,7 +189,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-[#111318] border border-[#2A2E39] flex items-center justify-center shrink-0 shadow-xs">
             <svg viewBox="0 0 128 128" className="w-6 h-6" aria-hidden="true">
-              <circle cx="64" cy="64" r="46" fill="none" stroke="#FF5A1F" strokeWidth="11" />
+              <circle cx="64" cy="64" r="46" fill="none" stroke="#C84B16" strokeWidth="11" />
               <path
                 d="M50 42 V86 M50 65 L78 42 M58 59 L80 86"
                 stroke="#F4F5F8"
@@ -170,13 +228,13 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
         <div
           className="rounded-2xl p-4 border space-y-3"
           style={{
-            backgroundColor: 'rgba(255, 90, 31, 0.1)',
-            borderColor: 'rgba(255, 90, 31, 0.3)',
+            backgroundColor: 'var(--accent-tint)',
+            borderColor: 'var(--accent-border)',
           }}
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#FF5A1F] shrink-0" />
+              <Sparkles className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-primary)' }} />
               <div className="text-sm font-bold">New here? Take the 60-second tour</div>
             </div>
             <button
@@ -195,7 +253,8 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
             <button
               type="button"
               onClick={onStartTutorial}
-              className="px-3.5 py-2 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold"
+              className="px-3.5 py-2 rounded-xl text-white text-xs font-semibold pressable"
+              style={{ backgroundColor: 'var(--accent-fill)' }}
             >
               Start Interactive Tutorial
             </button>
@@ -227,14 +286,14 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
             color: 'var(--text-primary)',
           }}
         >
-          <Plus className="w-4 h-4 text-[#FF5A1F]" />
+          <Plus className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
           <span>Start Empty Workout</span>
         </button>
 
         <button
           type="button"
           onClick={onOpenMigrationWizard}
-          className="w-full py-2.5 px-4 rounded-xl border flex items-center justify-between text-xs font-semibold transition-colors"
+          className="w-full py-2.5 px-4 rounded-xl border flex items-center justify-between text-xs font-semibold transition-colors pressable"
           style={{
             backgroundColor: 'var(--bg-card)',
             borderColor: 'var(--border-subtle)',
@@ -242,10 +301,12 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
           }}
         >
           <span className="inline-flex items-center gap-2">
-            <FileSpreadsheet className="w-4 h-4 text-[#FF5A1F]" />
+            <FileSpreadsheet className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
             <span>Have a workout CSV? Import history &amp; routines</span>
           </span>
-          <span className="text-[#FF5A1F] shrink-0">Import →</span>
+          <span className="shrink-0" style={{ color: 'var(--accent-primary)' }}>
+            Import →
+          </span>
         </button>
       </section>
 
@@ -264,7 +325,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
                 color: 'var(--text-primary)',
               }}
             >
-              <ClipboardList className="w-3.5 h-3.5 text-[#FF5A1F]" />
+              <ClipboardList className="w-3.5 h-3.5 text-[#DC5A24]" />
               <span>New Routine</span>
             </button>
             <button
@@ -278,7 +339,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
                 color: 'var(--text-primary)',
               }}
             >
-              <FolderPlus className="w-4 h-4 text-[#FF5A1F]" />
+              <FolderPlus className="w-4 h-4 text-[#DC5A24]" />
             </button>
           </div>
         </div>
@@ -356,17 +417,10 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
       </section>
 
       {/* Routine Options Sheet */}
-      {menuRoutine && (
-        <div
-          className="fixed inset-0 z-50 bg-black/65 flex items-end justify-center"
-          onClick={() => setMenuRoutine(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-t-2xl p-4 pb-safe space-y-1 border-t"
-            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="text-xs font-semibold px-3 py-2 truncate" style={{ color: 'var(--text-secondary)' }}>
+      <BottomDrawer open={Boolean(menuRoutine)} onClose={() => setMenuRoutine(null)}>
+        {menuRoutine && (
+          <div className="space-y-1">
+            <div className="text-xs font-semibold px-3 pb-2 truncate" style={{ color: 'var(--text-secondary)' }}>
               {menuRoutine.title}
             </div>
             <button
@@ -374,11 +428,23 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
               onClick={() => {
                 const target = menuRoutine;
                 setMenuRoutine(null);
+                onSelectRoutine(target);
+              }}
+              className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium pressable"
+            >
+              <ClipboardList className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+              <span>View Routine &amp; Exercises</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const target = menuRoutine;
+                setMenuRoutine(null);
                 onEditRoutine(target);
               }}
-              className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
+              className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium pressable"
             >
-              <Pencil className="w-4 h-4 text-[#FF5A1F]" />
+              <Pencil className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
               <span>Edit Routine</span>
             </button>
             <button
@@ -388,9 +454,9 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
                 setMenuRoutine(null);
                 await onDuplicateRoutine(target);
               }}
-              className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
+              className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium pressable"
             >
-              <Copy className="w-4 h-4 text-[#FF5A1F]" />
+              <Copy className="w-4 h-4 text-[#22C55E]" />
               <span>Duplicate Routine</span>
             </button>
             <button
@@ -400,52 +466,43 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
                 setMenuRoutine(null);
                 await onDeleteRoutine(target.id);
               }}
-              className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-[#FF453A]"
+              className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium text-[#EF4444] pressable"
             >
               <Trash2 className="w-4 h-4" />
               <span>Delete Routine</span>
             </button>
           </div>
-        </div>
-      )}
+        )}
+      </BottomDrawer>
 
-      {/* New Folder Modal */}
-      {showNewFolder && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-6"
-          onClick={() => setShowNewFolder(false)}
-        >
-          <form
-            onSubmit={handleCreateFolderSubmit}
-            className="w-full max-w-xs rounded-2xl p-5 space-y-4 border"
-            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold">New Folder</h3>
-              <button type="button" onClick={() => setShowNewFolder(false)}>
-                <X className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
-              </button>
-            </div>
-            <input
-              type="text"
-              value={folderName}
-              onChange={(e) => setFolderName(e.target.value)}
-              placeholder="e.g. PPL Split"
-              autoFocus
-              className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
-              style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
-            />
-            <button
-              type="submit"
-              disabled={creatingFolder || !folderName.trim()}
-              className="w-full py-2.5 rounded-xl bg-[#FF5A1F] text-white text-sm font-semibold disabled:opacity-50"
-            >
-              {creatingFolder ? 'Creating...' : 'Create Folder'}
+      {/* New Folder Sheet */}
+      <BottomDrawer open={showNewFolder} onClose={() => setShowNewFolder(false)}>
+        <form onSubmit={handleCreateFolderSubmit} className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-semibold">New Folder</h3>
+            <button type="button" onClick={() => setShowNewFolder(false)}>
+              <X className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
             </button>
-          </form>
-        </div>
-      )}
+          </div>
+          <input
+            type="text"
+            value={folderName}
+            onChange={(e) => setFolderName(e.target.value)}
+            placeholder="e.g. PPL Split"
+            autoFocus
+            className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
+            style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
+          />
+          <button
+            type="submit"
+            disabled={creatingFolder || !folderName.trim()}
+            className="w-full py-3 rounded-xl text-white text-sm font-semibold disabled:opacity-50 pressable"
+            style={{ backgroundColor: 'var(--accent-fill)' }}
+          >
+            {creatingFolder ? 'Creating...' : 'Create Folder'}
+          </button>
+        </form>
+      </BottomDrawer>
     </div>
   );
 };

@@ -4,8 +4,6 @@ import {
   Play,
   Pause,
   ExternalLink,
-  Video,
-  User,
   Gauge,
   AlertTriangle,
   Bone,
@@ -49,7 +47,7 @@ interface AnatomicalMuscleMapProps {
 /**
  * Real anatomical Front (anterior) + Back (posterior) human muscle highlighter
  * powered by react-body-highlighter (MIT).
- * Primary muscles glow Calibrated Ember (#FF5A1F, freq 2); secondary muscles glow Warm Amber (#F59E0B, freq 1).
+ * Primary muscles glow Anodized Burnt Terracotta (#C84B16); secondary muscles glow Warm Amber (#D97706).
  */
 export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
   primaryMuscle,
@@ -77,7 +75,7 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
   }, [primaryMuscle, secondaryMuscles]);
 
   const bodyColor = theme === 'light' ? '#D1D5DB' : '#2A2E39';
-  const highlightedColors = ['#F59E0B', '#FF5A1F'];
+  const highlightedColors = ['#D97706', '#C84B16'];
 
   return (
     <div className="space-y-2.5">
@@ -88,7 +86,7 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
             data={modelData}
             bodyColor={bodyColor}
             highlightedColors={highlightedColors}
-            style={{ width: '100%', maxWidth: '140px' }}
+            style={{ width: '100%', maxWidth: '132px' }}
             svgStyle={{ width: '100%', height: 'auto' }}
           />
           <span
@@ -105,7 +103,7 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
             data={modelData}
             bodyColor={bodyColor}
             highlightedColors={highlightedColors}
-            style={{ width: '100%', maxWidth: '140px' }}
+            style={{ width: '100%', maxWidth: '132px' }}
             svgStyle={{ width: '100%', height: 'auto' }}
           />
           <span
@@ -117,15 +115,14 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
         </div>
       </div>
 
-      {/* Legend */}
       <div className="flex items-center justify-center flex-wrap gap-3 text-[11px]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#C84B16]" />
           <span style={{ color: 'var(--text-primary)' }}>Primary: {primaryMuscle}</span>
         </span>
         {secondaryMuscles.length > 0 && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D97706]" />
             <span style={{ color: 'var(--text-secondary)' }}>
               Secondary: {secondaryMuscles.slice(0, 3).join(', ')}
             </span>
@@ -138,29 +135,29 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
 
 type PhaseKey = 'eccentric' | 'stretchPeak' | 'concentric';
 
-interface ExerciseAnimationProps {
+interface ExerciseHeroVideoProps {
   exercise: Exercise;
-  theme?: 'dark' | 'light';
-  compact?: boolean;
+  showPhaseControls?: boolean;
+  heightClass?: string;
 }
 
-export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
+/**
+ * Full-bleed edge-to-edge white-studio ExerciseDB vector motion player.
+ * Used at the top of ExerciseDetailModal (Summary & How-To) for zero-clutter visual clarity.
+ */
+export const ExerciseHeroVideo: React.FC<ExerciseHeroVideoProps> = ({
   exercise,
-  theme = 'dark',
-  compact = false,
+  showPhaseControls = false,
+  heightClass = 'h-56',
 }) => {
   const biomech = useMemo(() => getBiomechanicsForExercise(exercise), [exercise]);
-  const media = useMemo(() => getVerifiedExerciseMedia(exercise), [exercise]);
-
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(true);
   const [slowMo, setSlowMo] = useState(false);
   const [duration, setDuration] = useState(3.0);
   const [currentTime, setCurrentTime] = useState(0);
   const [videoError, setVideoError] = useState(false);
-  const [viewMode, setViewMode] = useState<'video' | 'muscles'>('video');
 
-  // Reset player state on exercise change
   useEffect(() => {
     setPlaying(true);
     setSlowMo(false);
@@ -171,13 +168,10 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
       v.load();
       v.playbackRate = 1;
       v.currentTime = 0;
-      v.play().catch(() => {
-        // Autoplay might be blocked in rare environments
-      });
+      v.play().catch(() => {});
     }
   }, [exercise.id, biomech.videoUrl]);
 
-  // Sync playbackRate when slowMo toggles
   useEffect(() => {
     const v = videoRef.current;
     if (v) {
@@ -197,17 +191,15 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
     }
   };
 
-  const seekToFraction = (fraction: number, pauseAfter = true) => {
+  const seekToFraction = (fraction: number) => {
     const v = videoRef.current;
     if (!v) return;
     const dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : duration;
     const nextTime = Math.max(0, Math.min(dur, dur * fraction));
     v.currentTime = nextTime;
     setCurrentTime(nextTime);
-    if (pauseAfter) {
-      v.pause();
-      setPlaying(false);
-    }
+    v.pause();
+    setPlaying(false);
   };
 
   const handleScrub = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -233,214 +225,206 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
         ? biomech.phases.isometric
         : biomech.phases.concentric;
 
-  const renderVideoStage = (heightClass: string) => (
-    <div
-      className={`relative w-full ${heightClass} rounded-xl overflow-hidden bg-white border border-slate-200/90 shadow-xs flex items-center justify-center`}
-    >
-      {videoError ? (
-        <img
-          src={biomech.posterUrl}
-          alt={exercise.name}
-          className="w-full h-full object-contain bg-white p-2"
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          src={biomech.videoUrl}
-          poster={biomech.posterUrl}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          onLoadedMetadata={(e) => {
-            const v = e.currentTarget;
-            if (Number.isFinite(v.duration) && v.duration > 0) {
-              setDuration(v.duration);
-            }
-            v.playbackRate = slowMo ? 0.5 : 1;
-          }}
-          onTimeUpdate={(e) => {
-            setCurrentTime(e.currentTarget.currentTime);
-          }}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onError={() => setVideoError(true)}
-          className="w-full h-full object-contain bg-white p-2"
-        />
-      )}
+  return (
+    <div>
+      {/* Crisp Full-Bleed White Studio Stage */}
+      <div className={`relative w-full ${heightClass} bg-white flex items-center justify-center overflow-hidden select-none`}>
+        {videoError ? (
+          <img
+            src={biomech.posterUrl}
+            alt={exercise.name}
+            className="w-full h-full object-contain bg-white py-2 px-4"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            src={biomech.videoUrl}
+            poster={biomech.posterUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onClick={togglePlay}
+            onLoadedMetadata={(e) => {
+              const v = e.currentTarget;
+              if (Number.isFinite(v.duration) && v.duration > 0) {
+                setDuration(v.duration);
+              }
+              v.playbackRate = slowMo ? 0.5 : 1;
+            }}
+            onTimeUpdate={(e) => {
+              setCurrentTime(e.currentTarget.currentTime);
+            }}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setVideoError(true)}
+            className="w-full h-full object-contain bg-white py-2 px-4 cursor-pointer"
+          />
+        )}
 
-      {/* Top-left Phase Indicator */}
-      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-md border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-800 inline-flex items-center gap-1.5 pointer-events-none">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
-        <span>
-          {activePhase === 'eccentric'
-            ? 'Eccentric'
-            : activePhase === 'stretchPeak'
-              ? 'Stretch / Peak'
-              : 'Concentric'}
-        </span>
+        {/* Minimal Floating Studio Controls (Top-Right) */}
+        {!videoError && (
+          <div className="absolute top-3 right-3 flex items-center gap-1.5">
+            {showPhaseControls && (
+              <button
+                type="button"
+                onClick={() => setSlowMo((s) => !s)}
+                aria-label="Toggle slow motion"
+                className="h-7 px-2 rounded-full bg-slate-900/10 hover:bg-slate-900/18 backdrop-blur-sm text-slate-700 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+              >
+                <Gauge className="w-3 h-3" />
+                <span>{slowMo ? '0.5×' : '1×'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={playing ? 'Pause video' : 'Play video'}
+              className="w-7 h-7 rounded-full bg-slate-900/12 hover:bg-slate-900/20 backdrop-blur-sm text-slate-700 flex items-center justify-center transition-colors"
+            >
+              {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Top-right Play / Pause */}
-      {!videoError && (
-        <button
-          type="button"
-          onClick={togglePlay}
-          aria-label={playing ? 'Pause video' : 'Play video'}
-          className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/92 hover:bg-slate-100/95 backdrop-blur-md border border-slate-200/90 shadow-xs text-slate-800 text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
+      {/* Optional Biomechanics Phase Scrubber Strip (on How-To tab) */}
+      {showPhaseControls && (
+        <div
+          className="px-4 py-3 border-b space-y-2.5"
+          style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+          data-no-edge-swipe="true"
         >
-          {playing ? (
-            <Pause className="w-3 h-3 text-[#FF5A1F]" />
-          ) : (
-            <Play className="w-3 h-3 text-[#FF5A1F]" />
-          )}
-          <span>{playing ? 'Pause' : 'Play'}</span>
-        </button>
+          <input
+            type="range"
+            min={0}
+            max={duration || 3.0}
+            step={0.02}
+            value={Math.min(currentTime, duration || 3.0)}
+            onChange={handleScrub}
+            aria-label="Scrub movement timeline"
+            className="w-full h-1.5 rounded-lg accent-[#C2410C] cursor-pointer"
+          />
+
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {(
+              [
+                { key: 'eccentric', label: 'Eccentric', frac: biomech.phaseTimestamps.eccentric },
+                { key: 'stretchPeak', label: 'Stretch / Peak', frac: biomech.phaseTimestamps.stretchPeak },
+                { key: 'concentric', label: 'Concentric', frac: biomech.phaseTimestamps.concentric },
+              ] as const
+            ).map((p) => {
+              const isActive = activePhase === p.key;
+              return (
+                <button
+                  key={p.key}
+                  type="button"
+                  onClick={() => seekToFraction(p.frac)}
+                  className="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors"
+                  style={{
+                    backgroundColor: isActive ? 'var(--accent-fill)' : 'var(--bg-input)',
+                    color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                  }}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className="rounded-xl px-3 py-2 text-xs leading-relaxed"
+            style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
+          >
+            <span className="font-semibold" style={{ color: 'var(--accent-primary)' }}>
+              {activePhase === 'eccentric'
+                ? 'Eccentric: '
+                : activePhase === 'stretchPeak'
+                  ? 'Stretch / Peak: '
+                  : 'Concentric: '}
+            </span>
+            {activePhaseCue}
+          </div>
+        </div>
       )}
     </div>
   );
+};
+
+interface ExerciseAnimationProps {
+  exercise: Exercise;
+  theme?: 'dark' | 'light';
+  compact?: boolean;
+}
+
+/**
+ * Full Form Guide, Anatomical Muscle Map & Researched Biomechanics section
+ * rendered on the "How to" tab of ExerciseDetailModal.
+ */
+export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
+  exercise,
+  theme = 'dark',
+  compact = false,
+}) => {
+  const biomech = useMemo(() => getBiomechanicsForExercise(exercise), [exercise]);
+  const media = useMemo(() => getVerifiedExerciseMedia(exercise), [exercise]);
 
   if (compact) {
-    return (
-      <div
-        className="rounded-2xl border p-3 space-y-2"
-        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-      >
-        {renderVideoStage('h-48')}
-      </div>
-    );
+    return <ExerciseHeroVideo exercise={exercise} heightClass="h-52" />;
   }
 
   return (
     <div className="space-y-4">
-      {/* Mode Switcher Pills */}
-      <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setViewMode('video')}
-          className="flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
-          style={{
-            backgroundColor: viewMode === 'video' ? '#FF5A1F' : 'var(--bg-card)',
-            color: viewMode === 'video' ? '#ffffff' : 'var(--text-secondary)',
-          }}
-        >
-          <Video className="w-3.5 h-3.5" />
-          <span>Motion Video</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setViewMode('muscles')}
-          className="flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
-          style={{
-            backgroundColor: viewMode === 'muscles' ? '#FF5A1F' : 'var(--bg-card)',
-            color: viewMode === 'muscles' ? '#ffffff' : 'var(--text-secondary)',
-          }}
-        >
-          <User className="w-3.5 h-3.5" />
-          <span>Muscle Map</span>
-        </button>
-      </div>
+      <ExerciseHeroVideo exercise={exercise} showPhaseControls heightClass="h-56" />
 
-      {/* Main Stage Card */}
-      <div
-        className="rounded-2xl border p-3.5 space-y-3"
-        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-      >
-        {viewMode === 'video' ? (
-          <>
-            {renderVideoStage('h-64')}
-
-            {/* Interactive Scrub Bar */}
-            <div className="space-y-2">
-              <input
-                type="range"
-                min={0}
-                max={duration || 3.0}
-                step={0.02}
-                value={Math.min(currentTime, duration || 3.0)}
-                onChange={handleScrub}
-                aria-label="Scrub movement timeline"
-                className="w-full h-1.5 rounded-lg accent-[#FF5A1F] cursor-pointer"
-              />
-
-              {/* Phase Inspection Pills + Slow-Mo Toggle */}
-              <div className="flex items-center justify-between gap-1.5">
-                <div className="flex items-center gap-1 flex-wrap">
-                  {(
-                    [
-                      { key: 'eccentric', label: 'Eccentric', frac: biomech.phaseTimestamps.eccentric },
-                      { key: 'stretchPeak', label: 'Stretch / Peak', frac: biomech.phaseTimestamps.stretchPeak },
-                      { key: 'concentric', label: 'Concentric', frac: biomech.phaseTimestamps.concentric },
-                    ] as const
-                  ).map((p) => {
-                    const isActive = activePhase === p.key;
-                    return (
-                      <button
-                        key={p.key}
-                        type="button"
-                        onClick={() => seekToFraction(p.frac, true)}
-                        className="px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors"
-                        style={{
-                          backgroundColor: isActive ? '#FF5A1F' : 'var(--bg-input)',
-                          color: isActive ? '#ffffff' : 'var(--text-secondary)',
-                        }}
-                      >
-                        {p.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSlowMo((s) => !s)}
-                  aria-label="Toggle slow motion speed"
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 shrink-0"
-                  style={{
-                    backgroundColor: slowMo ? 'rgba(255, 90, 31, 0.2)' : 'var(--bg-input)',
-                    color: slowMo ? '#FF5A1F' : 'var(--text-primary)',
-                  }}
+      <div className="px-4 space-y-4">
+        {/* Step-by-Step Form Instructions (Clean numbered list right below video) */}
+        <div className="space-y-3">
+          <h3 className="text-base font-bold">{exercise.name}</h3>
+          <ol className="space-y-3 text-[13px] leading-relaxed">
+            {media.instructions.map((stepText, idx) => (
+              <li key={idx} className="flex gap-3">
+                <span
+                  className="font-bold tabular-nums shrink-0 w-4"
+                  style={{ color: 'var(--text-primary)' }}
                 >
-                  <Gauge className="w-3.5 h-3.5 text-[#FF5A1F]" />
-                  <span>{slowMo ? '0.5x' : '1x'}</span>
-                </button>
-              </div>
-
-              {/* Active Phase Biomechanical Cue */}
-              <div
-                className="rounded-xl px-3 py-2 text-xs leading-relaxed"
-                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
-              >
-                <span className="font-semibold text-[#FF5A1F]">
-                  {activePhase === 'eccentric'
-                    ? 'Eccentric: '
-                    : activePhase === 'stretchPeak'
-                      ? 'Stretch / Peak: '
-                      : 'Concentric: '}
+                  {idx + 1}.
                 </span>
-                {activePhaseCue}
-              </div>
-            </div>
-          </>
-        ) : (
+                <span style={{ color: 'var(--text-secondary)' }}>{stepText}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Anatomical Muscle Map Card */}
+        <div
+          className="rounded-2xl border p-4 space-y-2"
+          style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+        >
+          <div
+            className="text-xs font-bold uppercase tracking-wider"
+            style={{ color: 'var(--accent-primary)' }}
+          >
+            Target Muscle Anatomy
+          </div>
           <AnatomicalMuscleMap
             primaryMuscle={exercise.muscleGroup}
             secondaryMuscles={exercise.secondaryMuscles}
             theme={theme}
           />
-        )}
-      </div>
+        </div>
 
-      {/* Joint & Muscle Biomechanics Card */}
-      <div
-        className="rounded-2xl border p-4 space-y-4"
-        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-      >
-        {/* Pattern Metadata Header */}
-        <div className="flex items-start justify-between gap-2">
+        {/* Joint & Muscle Biomechanics Card */}
+        <div
+          className="rounded-2xl border p-4 space-y-4"
+          style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+        >
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F] inline-flex items-center gap-1.5">
+            <div
+              className="text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5"
+              style={{ color: 'var(--accent-primary)' }}
+            >
               <Bone className="w-3.5 h-3.5" />
               <span>Joint &amp; Muscle Biomechanics</span>
             </div>
@@ -448,168 +432,143 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
               {biomech.title} · {biomech.planeOfMotion} · {biomech.chainType}
             </div>
           </div>
-        </div>
 
-        {/* Joint Articulations */}
-        <div className="space-y-2">
-          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
-            Joint Articulations
-          </div>
+          {/* Joint Articulations */}
           <div className="space-y-2">
-            {biomech.joints.map((j, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl px-3 py-2.5 space-y-0.5"
-                style={{ backgroundColor: 'var(--bg-elevated)' }}
-              >
-                <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  {j.joint}{' '}
-                  <span className="font-normal text-[#F59E0B]">· {j.movement}</span>
-                </div>
-                <div className="text-[11px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
-                  {j.rangeCue}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Muscle Roles */}
-        <div className="space-y-2 pt-1 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
-            Muscle Roles
-          </div>
-          <div className="space-y-2 text-[11px]">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                Agonist
-              </span>
-              {biomech.muscles.agonist.map((m) => (
-                <span
-                  key={m}
-                  className="px-2 py-0.5 rounded-md font-semibold text-white bg-[#FF5A1F]"
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wider"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Joint Articulations
+            </div>
+            <div className="space-y-2">
+              {biomech.joints.map((j, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl px-3 py-2.5 space-y-0.5"
+                  style={{ backgroundColor: 'var(--bg-elevated)' }}
                 >
-                  {m}
-                </span>
+                  <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    {j.joint}{' '}
+                    <span className="font-normal text-[#D97706]">· {j.movement}</span>
+                  </div>
+                  <div className="text-[11px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                    {j.rangeCue}
+                  </div>
+                </div>
               ))}
             </div>
-            {biomech.muscles.synergist.length > 0 && (
+          </div>
+
+          {/* Muscle Roles */}
+          <div className="space-y-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div
+              className="text-[11px] font-semibold uppercase tracking-wider"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Muscle Roles
+            </div>
+            <div className="space-y-2 text-[11px]">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                  Synergist
+                  Agonist
                 </span>
-                {biomech.muscles.synergist.map((m) => (
+                {biomech.muscles.agonist.map((m) => (
                   <span
                     key={m}
-                    className="px-2 py-0.5 rounded-md font-semibold bg-[#F59E0B]/15 text-[#F59E0B]"
+                    className="px-2 py-0.5 rounded-md font-semibold text-white"
+                    style={{ backgroundColor: 'var(--accent-fill)' }}
                   >
                     {m}
                   </span>
                 ))}
               </div>
-            )}
-            {biomech.muscles.stabilizer.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                  Stabilizer
-                </span>
-                {biomech.muscles.stabilizer.map((m) => (
-                  <span
-                    key={m}
-                    className="px-2 py-0.5 rounded-md font-medium"
-                    style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-secondary)' }}
-                  >
-                    {m}
+              {biomech.muscles.synergist.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                    Synergist
                   </span>
-                ))}
-              </div>
-            )}
+                  {biomech.muscles.synergist.map((m) => (
+                    <span
+                      key={m}
+                      className="px-2 py-0.5 rounded-md font-semibold bg-[#D97706]/15 text-[#D97706]"
+                    >
+                      {m}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {biomech.muscles.stabilizer.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                    Stabilizer
+                  </span>
+                  {biomech.muscles.stabilizer.map((m) => (
+                    <span
+                      key={m}
+                      className="px-2 py-0.5 rounded-md font-medium"
+                      style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-secondary)' }}
+                    >
+                      {m}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* Avoid (Common Faults) */}
-        <div className="space-y-2 pt-1 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#FF9F0A] inline-flex items-center gap-1.5">
-            <AlertTriangle className="w-3.5 h-3.5" />
-            <span>Avoid (Common Faults)</span>
+          {/* Common Faults */}
+          <div className="space-y-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#D97706] inline-flex items-center gap-1.5">
+              <AlertTriangle className="w-3.5 h-3.5" />
+              <span>Avoid (Common Faults)</span>
+            </div>
+            <ul className="space-y-1.5 text-xs leading-relaxed">
+              {biomech.commonFaults.map((fault, i) => (
+                <li key={i} className="flex items-start gap-2" style={{ color: 'var(--text-secondary)' }}>
+                  <span className="text-[#D97706] font-bold">•</span>
+                  <span>{fault}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="space-y-1.5 text-xs leading-relaxed">
-            {biomech.commonFaults.map((fault, i) => (
-              <li key={i} className="flex items-start gap-2" style={{ color: 'var(--text-secondary)' }}>
-                <span className="text-[#FF9F0A] font-bold">•</span>
-                <span>{fault}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
 
-        {/* Source Attribution Pill */}
-        <div className="pt-2 border-t flex items-center gap-1.5 text-[10px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-tertiary)' }}>
-          <BookOpen className="w-3 h-3 shrink-0" />
-          <span>Sources: {biomech.sources.join(' · ')}</span>
-        </div>
-      </div>
-
-      {/* Anatomical Muscle Map Card (visible right below in Video mode too) */}
-      {viewMode === 'video' && (
-        <div
-          className="rounded-2xl border p-4 space-y-2"
-          style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-        >
-          <div className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
-            Anatomical Muscle Map
-          </div>
-          <AnatomicalMuscleMap
-            primaryMuscle={exercise.muscleGroup}
-            secondaryMuscles={exercise.secondaryMuscles}
-            theme={theme}
-          />
-        </div>
-      )}
-
-      {/* Exercise-Specific Step-by-Step Instructions + External Links */}
-      <div
-        className="rounded-2xl border p-4 space-y-3"
-        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-      >
-        <div className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
-          Step-by-Step Instructions
-        </div>
-        <ol className="space-y-2.5 text-xs leading-relaxed">
-          {media.instructions.map((stepText, idx) => (
-            <li key={idx} className="flex gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-[#FF5A1F]/15 text-[#FF5A1F] font-bold flex items-center justify-center shrink-0 text-[11px]">
-                {idx + 1}
-              </span>
-              <span style={{ color: 'var(--text-secondary)' }}>{stepText}</span>
-            </li>
-          ))}
-        </ol>
-
-        <div
-          className="grid grid-cols-2 gap-2 pt-2 border-t"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          <a
-            href={getMuscleWikiUrl(exercise)}
-            target="_blank"
-            rel="noreferrer"
-            className="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 text-[#FF5A1F]"
-            style={{ backgroundColor: 'rgba(255, 90, 31, 0.14)' }}
+          <div
+            className="pt-2 border-t flex items-center justify-between gap-2 text-[10px]"
+            style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-tertiary)' }}
           >
-            <span>MuscleWiki</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href={getYouTubeFormUrl(exercise)}
-            target="_blank"
-            rel="noreferrer"
-            className="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
-            style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen className="w-3 h-3 shrink-0" />
+              <span>Sources: {biomech.sources.join(' · ')}</span>
+            </span>
+          </div>
+
+          {/* External Form Video References */}
+          <div
+            className="grid grid-cols-2 gap-2 pt-2 border-t"
+            style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <span>YouTube Form</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+            <a
+              href={getMuscleWikiUrl(exercise)}
+              target="_blank"
+              rel="noreferrer"
+              className="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
+              style={{ backgroundColor: 'var(--accent-tint)', color: 'var(--accent-primary)' }}
+            >
+              <span>MuscleWiki</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={getYouTubeFormUrl(exercise)}
+              target="_blank"
+              rel="noreferrer"
+              className="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
+              style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
+            >
+              <span>YouTube Form</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

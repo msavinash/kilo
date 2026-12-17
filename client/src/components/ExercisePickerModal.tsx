@@ -1,14 +1,18 @@
 import React, { useMemo, useState } from 'react';
-import { Search, X, Plus, Check } from 'lucide-react';
-import { Exercise, ExerciseType } from '../types';
+import { Search, X, Plus, Check, Info } from 'lucide-react';
+import { Exercise, ExerciseType, Settings } from '../types';
 import { EQUIPMENT_LIST, MUSCLE_GROUPS } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
+import { ExerciseDetailModal } from './ExerciseDetailModal';
+import { BottomDrawer, FullScreenSheet, useAnimatedPresence } from './MotionSheet';
 import { useBackHandler } from '../hooks/useBackHandler';
 
 interface ExercisePickerModalProps {
   exercises: Exercise[];
+  settings?: Settings;
   mode?: 'multi' | 'single';
   title?: string;
+  isClosing?: boolean;
   onClose: () => void;
   onConfirm: (selected: Exercise[]) => void;
   onCreateCustom: (payload: {
@@ -28,10 +32,20 @@ const EXERCISE_TYPES: { value: ExerciseType; label: string }[] = [
   { value: 'distance_duration', label: 'Distance & Duration' },
 ];
 
+const FALLBACK_SETTINGS: Settings = {
+  weightUnit: 'kg',
+  distanceUnit: 'km',
+  defaultRestTimerSeconds: 90,
+  rpeTracking: false,
+  theme: 'dark',
+};
+
 export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
   exercises,
+  settings = FALLBACK_SETTINGS,
   mode = 'multi',
   title = 'Add Exercise',
+  isClosing = false,
   onClose,
   onConfirm,
   onCreateCustom,
@@ -40,10 +54,13 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
   const [selectedMuscle, setSelectedMuscle] = useState<string>('All');
   const [selectedEquipment, setSelectedEquipment] = useState<string>('All');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [previewExercise, setPreviewExercise] = useState<Exercise | null>(null);
+  const { renderedItem: renderedPreview, isClosing: isPreviewClosing } =
+    useAnimatedPresence(previewExercise);
 
   // Custom exercise form
   const [showCreate, setShowCreate] = useState(false);
-  useBackHandler(true, onClose);
+  useBackHandler(!isClosing, onClose);
   useBackHandler(showCreate, () => setShowCreate(false));
   const [newName, setNewName] = useState('');
   const [newMuscle, setNewMuscle] = useState('Chest');
@@ -111,10 +128,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex flex-col max-w-md mx-auto"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
-    >
+    <FullScreenSheet isClosing={isClosing} zClass="z-50">
       {/* Top Bar */}
       <div
         className="flex items-center justify-between px-4 py-3 border-b pt-safe shrink-0"
@@ -123,7 +137,8 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="text-sm font-medium text-[#FF5A1F] px-1 py-1"
+          className="text-sm font-medium px-1 py-1 pressable"
+          style={{ color: 'var(--accent-primary)' }}
         >
           Cancel
         </button>
@@ -131,7 +146,8 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="text-sm font-medium text-[#FF5A1F] flex items-center gap-1 px-1 py-1"
+          className="text-sm font-medium flex items-center gap-1 px-1 py-1 pressable"
+          style={{ color: 'var(--accent-primary)' }}
         >
           <Plus className="w-4 h-4" />
           <span>Create</span>
@@ -171,7 +187,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                 onClick={() => setSelectedEquipment(eq)}
                 className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors shrink-0"
                 style={{
-                  backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-elevated)',
+                  backgroundColor: active ? 'var(--accent-fill)' : 'var(--bg-elevated)',
                   color: active ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -192,7 +208,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                 onClick={() => setSelectedMuscle(mg)}
                 className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors shrink-0"
                 style={{
-                  backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-elevated)',
+                  backgroundColor: active ? 'var(--accent-fill)' : 'var(--bg-elevated)',
                   color: active ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -212,19 +228,26 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
           {filtered.map((ex) => {
             const isSelected = selectedIds.includes(ex.id);
             return (
-              <button
+              <div
                 key={ex.id}
-                type="button"
+                role="button"
+                tabIndex={0}
                 onClick={() => toggleSelect(ex)}
-                className="w-full flex items-center gap-3 py-3 text-left transition-colors"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleSelect(ex);
+                  }
+                }}
+                className="w-full flex items-center gap-3 py-2.5 text-left transition-colors cursor-pointer pressable"
                 style={{
                   borderColor: 'var(--border-subtle)',
-                  backgroundColor: isSelected ? 'rgba(255, 90, 31, 0.12)' : 'transparent',
+                  backgroundColor: isSelected ? 'var(--accent-tint)' : 'transparent',
                 }}
               >
                 <div
                   className="w-1 self-stretch rounded-full shrink-0"
-                  style={{ backgroundColor: isSelected ? '#FF5A1F' : 'transparent' }}
+                  style={{ backgroundColor: isSelected ? 'var(--accent-primary)' : 'transparent' }}
                 />
                 <ExerciseThumbnail
                   exerciseName={ex.name}
@@ -241,11 +264,26 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                   </div>
                 </div>
                 {mode === 'multi' && isSelected && (
-                  <div className="w-6 h-6 rounded-full bg-[#FF5A1F] flex items-center justify-center shrink-0 mr-1">
+                  <div
+                    className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: 'var(--accent-fill)' }}
+                  >
                     <Check className="w-3.5 h-3.5 text-white" />
                   </div>
                 )}
-              </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setPreviewExercise(ex);
+                  }}
+                  aria-label={`Inspect ${ex.name}`}
+                  className="p-2 rounded-full shrink-0 pressable"
+                  style={{ color: 'var(--text-tertiary)' }}
+                >
+                  <Info className="w-4 h-4" />
+                </button>
+              </div>
             );
           })}
           {filtered.length === 0 && (
@@ -259,7 +297,8 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                   setNewName(query);
                   setShowCreate(true);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#FF5A1F] text-white text-sm font-semibold"
+                className="px-4 py-2 rounded-xl text-white text-sm font-semibold pressable"
+                style={{ backgroundColor: 'var(--accent-fill)' }}
               >
                 + Create Custom Exercise
               </button>
@@ -277,7 +316,8 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
           <button
             type="button"
             onClick={handleConfirm}
-            className="w-full py-3.5 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white font-semibold text-sm transition-colors"
+            className="w-full py-3.5 rounded-xl text-white font-semibold text-sm pressable"
+            style={{ backgroundColor: 'var(--accent-fill)' }}
           >
             Add {selectedIds.length} {selectedIds.length === 1 ? 'Exercise' : 'Exercises'}
           </button>
@@ -285,19 +325,14 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
       )}
 
       {/* Create Custom Exercise Sheet */}
-      {showCreate && (
-        <div className="fixed inset-0 z-60 bg-black/70 flex items-end justify-center">
-          <form
-            onSubmit={handleCreateSubmit}
-            className="w-full max-w-md rounded-t-2xl p-5 pb-safe space-y-4 border-t"
-            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold">Create Custom Exercise</h3>
-              <button type="button" onClick={() => setShowCreate(false)}>
-                <X className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
-              </button>
-            </div>
+      <BottomDrawer open={showCreate} onClose={() => setShowCreate(false)} zClass="z-[65]">
+        <form onSubmit={handleCreateSubmit} className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-semibold">Create Custom Exercise</h3>
+            <button type="button" onClick={() => setShowCreate(false)}>
+              <X className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
+            </button>
+          </div>
 
             {createError && (
               <div className="text-xs text-[#FF453A] bg-[#FF453A]/15 px-3 py-2 rounded-lg">
@@ -378,13 +413,23 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
             <button
               type="submit"
               disabled={creating}
-              className="w-full py-3 rounded-xl bg-[#FF5A1F] text-white font-semibold text-sm disabled:opacity-50"
+              className="w-full py-3 rounded-xl text-white font-semibold text-sm disabled:opacity-50 pressable"
+              style={{ backgroundColor: 'var(--accent-fill)' }}
             >
               {creating ? 'Creating...' : 'Save Exercise'}
             </button>
           </form>
-        </div>
+      </BottomDrawer>
+
+      {/* Instant 1-Tap Exercise Video & Form Preview inside Picker */}
+      {renderedPreview && (
+        <ExerciseDetailModal
+          exercise={renderedPreview}
+          settings={settings}
+          isClosing={isPreviewClosing}
+          onClose={() => setPreviewExercise(null)}
+        />
       )}
-    </div>
+    </FullScreenSheet>
   );
 };
