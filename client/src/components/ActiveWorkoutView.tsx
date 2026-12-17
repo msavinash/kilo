@@ -543,7 +543,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
       </div>
 
       {/* Scrollable Exercise Cards */}
-      <div className={`flex-1 overflow-y-auto px-3 py-3 space-y-4 ${restTimer ? 'pb-36' : 'pb-16'}`}>
+      <div className={`flex-1 min-h-0 overscroll-y-contain overflow-y-auto px-3 py-3 space-y-4 ${restTimer ? 'pb-36' : 'pb-16'}`}>
         {workout.exercises.length === 0 ? (
           <div className="py-12 px-4 text-center space-y-3">
             <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-[#C2410C]/18 text-[#DC5A24]">
@@ -1225,7 +1225,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
             </button>
           </header>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 min-h-0 overscroll-y-contain overflow-y-auto p-4 space-y-4">
             {saveError && (
               <div className="p-3 rounded-xl text-xs text-[#FF453A] bg-[#FF453A]/15">
                 {saveError}

@@ -57,31 +57,43 @@ function loadSavedActiveWorkout(): ActiveWorkoutState | null {
 }
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<TabId>('workout');
-  const [tabStack, setTabStack] = useState<TabId[]>([]);
+  const [nav, setNav] = useState<{ activeTab: TabId; tabStack: TabId[] }>({
+    activeTab: 'workout',
+    tabStack: [],
+  });
+  const activeTab = nav.activeTab;
 
   const handleSelectTab = useCallback((nextTab: TabId) => {
-    setActiveTab((currentTab) => {
-      if (nextTab === currentTab) return currentTab;
+    setNav((prev) => {
+      if (nextTab === prev.activeTab) return prev;
       if (nextTab === 'workout') {
-        setTabStack([]);
-      } else {
-        setTabStack((prev) => [...prev.filter((t) => t !== nextTab), currentTab]);
+        return { activeTab: 'workout', tabStack: [] };
       }
-      return nextTab;
+      return {
+        activeTab: nextTab,
+        tabStack: [...prev.tabStack.filter((t) => t !== nextTab), prev.activeTab],
+      };
     });
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
   }, []);
 
   const handlePopTab = useCallback(() => {
-    setTabStack((prev) => {
-      if (prev.length === 0) return prev;
-      const previousTab = prev[prev.length - 1];
-      setActiveTab(previousTab);
-      return prev.slice(0, -1);
+    setNav((prev) => {
+      if (prev.tabStack.length === 0) return prev;
+      const previousTab = prev.tabStack[prev.tabStack.length - 1];
+      return {
+        activeTab: previousTab,
+        tabStack: prev.tabStack.slice(0, -1),
+      };
     });
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
   }, []);
 
-  useBackHandler(tabStack.length, handlePopTab);
+  useBackHandler(nav.tabStack.length, handlePopTab);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [folders, setFolders] = useState<RoutineFolder[]>([]);
@@ -415,9 +427,10 @@ export const App: React.FC = () => {
   const handleStartTutorial = useCallback(() => {
     dismissWelcome();
     setEditingRoutine(null);
+    setSelectedRoutine(null);
     setSelectedWorkout(null);
     setSelectedExercise(null);
-    setActiveTab('workout');
+    setNav({ activeTab: 'workout', tabStack: [] });
     setActiveWorkout((prev) => (prev ? { ...prev, isMinimized: true } : null));
     setTourStep(0);
   }, [dismissWelcome]);
@@ -459,7 +472,7 @@ export const App: React.FC = () => {
     const stepId = TOUR_STEPS[tourStep]?.id;
 
     if (stepId === 'welcome') {
-      setActiveTab('workout');
+      setNav({ activeTab: 'workout', tabStack: [] });
       setActiveWorkout((prev) => (prev ? { ...prev, isMinimized: true } : null));
       setTourStep(1);
       return;
@@ -574,29 +587,29 @@ export const App: React.FC = () => {
     }
 
     if (stepId === 'history-progress') {
-      setActiveTab('settings');
+      handleSelectTab('settings');
       setTourStep(7);
       return;
     }
 
     // Last step -> Done!
     handleExitTutorial();
-  }, [tourStep, activeWorkout, exercises, settings.defaultRestTimerSeconds, handleStartRestTimer, handleExitTutorial]);
+  }, [tourStep, activeWorkout, exercises, settings.defaultRestTimerSeconds, handleStartRestTimer, handleExitTutorial, handleSelectTab]);
 
   const handleTourBack = useCallback(() => {
     if (tourStep === null || tourStep <= 0) return;
     const prevIdx = tourStep - 1;
     const prevId = TOUR_STEPS[prevIdx]?.id;
     if (prevId === 'start-workout' || prevId === 'welcome') {
-      setActiveTab('workout');
+      handleSelectTab('workout');
       setActiveWorkout((prev) => (prev ? { ...prev, isMinimized: true } : null));
     } else if (prevId === 'finish-workout' && activeWorkout) {
       setActiveWorkout({ ...activeWorkout, isMinimized: false });
     } else if (prevId === 'history-progress') {
-      setActiveTab('workout');
+      handleSelectTab('workout');
     }
     setTourStep(prevIdx);
-  }, [tourStep, activeWorkout]);
+  }, [tourStep, activeWorkout, handleSelectTab]);
 
   const handleCreateCustomExercise = async (payload: {
     name: string;
@@ -731,11 +744,19 @@ export const App: React.FC = () => {
   };
 
   const hasMinimizedWorkout = Boolean(activeWorkout && activeWorkout.isMinimized);
+  const hasOpenModal = Boolean(
+    expandedWorkout ||
+      selectedRoutine ||
+      editingRoutine ||
+      selectedWorkout ||
+      selectedExercise ||
+      showMigrationWizard
+  );
 
   return (
     <div className="min-h-[100dvh] max-w-md mx-auto relative">
-      {/* Main Tabs */}
-      <div key={activeTab} className="animate-tab-enter">
+      {/* Main Tabs (marked inert while a full-screen sheet/modal is open above) */}
+      <div key={activeTab} inert={hasOpenModal} className="animate-tab-enter">
         {activeTab === 'workout' && (
           <WorkoutTab
             routines={routines}

@@ -30,10 +30,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Test coverage
+# Test coverage & E2E reports
 coverage/
 server/coverage/
 client/coverage/
+client/test-results/
+client/playwright-report/
 
 # OS & Editor files
 .DS_Store

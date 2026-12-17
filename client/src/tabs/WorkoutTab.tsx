@@ -112,7 +112,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
             onSelectRoutine(r);
           }
         }}
-        className="rounded-2xl p-4 border space-y-3 cursor-pointer pressable"
+        className="rounded-2xl p-4 border space-y-3 cursor-pointer active:opacity-90 transition-opacity"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="flex items-start justify-between gap-2">

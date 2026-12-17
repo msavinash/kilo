@@ -216,7 +216,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
         </button>
       </header>
 
-      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-4 pb-16">
+      <div className="flex-1 min-h-0 overscroll-y-contain overflow-y-auto px-3 py-3 space-y-4 pb-16">
         {error && (
           <div className="p-3 rounded-xl text-xs text-[#FF453A] bg-[#FF453A]/15">{error}</div>
         )}

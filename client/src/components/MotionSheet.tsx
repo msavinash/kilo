@@ -76,10 +76,10 @@ export const SlidePage: React.FC<SlidePageProps> = ({
     if (target?.closest('input[type="range"], [data-no-edge-swipe="true"]')) return;
 
     const touch = e.touches[0];
-    // Trigger from left 44px edge (standard iOS/Android interactive pop gesture zone)
+    // Trigger only from left 24px bezel edge so inner vertical touch-scrolling is never intercepted
     const rect = panelRef.current?.getBoundingClientRect();
     const relX = rect ? touch.clientX - rect.left : touch.clientX;
-    if (relX > 44) return;
+    if (relX > 24) return;
 
     dragRef.current = {
       active: true,
@@ -148,6 +148,12 @@ export const SlidePage: React.FC<SlidePageProps> = ({
       if (panel) {
         panel.style.transition = 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)';
         panel.style.transform = 'translate3d(0, 0, 0)';
+        window.setTimeout(() => {
+          if (panelRef.current) {
+            panelRef.current.style.transition = '';
+            panelRef.current.style.transform = '';
+          }
+        }, 185);
       }
       if (backdropRef.current) {
         backdropRef.current.style.transition = 'opacity 180ms ease-out';
@@ -157,7 +163,11 @@ export const SlidePage: React.FC<SlidePageProps> = ({
   };
 
   return (
-    <div className={`fixed inset-0 ${zClass} flex justify-center pointer-events-auto`}>
+    <div
+      className={`fixed inset-0 ${zClass} flex justify-center ${
+        isClosing ? 'pointer-events-none' : 'pointer-events-auto'
+      }`}
+    >
       <div
         ref={backdropRef}
         onClick={onClose}
@@ -165,11 +175,13 @@ export const SlidePage: React.FC<SlidePageProps> = ({
       />
       <div
         ref={panelRef}
+        role="dialog"
+        aria-modal="true"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
-        className={`relative w-full max-w-md h-full flex flex-col shadow-2xl ${
+        className={`relative w-full max-w-md h-full max-h-full overflow-hidden flex flex-col shadow-2xl ${
           isClosing ? 'animate-slide-out-right' : 'animate-slide-in-right'
         }`}
         style={{ backgroundColor: 'var(--bg-primary)' }}
@@ -195,12 +207,18 @@ export const FullScreenSheet: React.FC<FullScreenSheetProps> = ({
   children,
 }) => {
   return (
-    <div className={`fixed inset-0 ${zClass} flex justify-center pointer-events-auto`}>
+    <div
+      className={`fixed inset-0 ${zClass} flex justify-center ${
+        isClosing ? 'pointer-events-none' : 'pointer-events-auto'
+      }`}
+    >
       <div
         className={`fixed inset-0 bg-black/55 ${isClosing ? 'animate-backdrop-out' : 'animate-backdrop-in'}`}
       />
       <div
-        className={`relative w-full max-w-md h-full flex flex-col shadow-2xl ${
+        role="dialog"
+        aria-modal="true"
+        className={`relative w-full max-w-md h-full max-h-full overflow-hidden flex flex-col shadow-2xl ${
           isClosing ? 'animate-slide-out-down' : 'animate-slide-in-up'
         }`}
         style={{ backgroundColor: 'var(--bg-primary)' }}
@@ -232,7 +250,9 @@ export const BottomDrawer: React.FC<BottomDrawerProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 ${zClass} flex items-end justify-center`}
+      className={`fixed inset-0 ${zClass} flex items-end justify-center ${
+        isClosing ? 'pointer-events-none' : 'pointer-events-auto'
+      }`}
       onClick={onClose}
     >
       <div

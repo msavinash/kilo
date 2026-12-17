@@ -220,7 +220,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
       </div>
 
       {/* Exercise List */}
-      <div className="flex-1 overflow-y-auto px-4 pb-24">
+      <div className="flex-1 min-h-0 overscroll-y-contain overflow-y-auto px-4 pb-24">
         <div className="text-xs font-medium uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>
           {filtered.length} Exercises
         </div>
@@ -239,7 +239,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                     toggleSelect(ex);
                   }
                 }}
-                className="w-full flex items-center gap-3 py-2.5 text-left transition-colors cursor-pointer pressable"
+                className="w-full flex items-center gap-3 py-2.5 text-left active:bg-[var(--bg-hover)] transition-colors cursor-pointer"
                 style={{
                   borderColor: 'var(--border-subtle)',
                   backgroundColor: isSelected ? 'var(--accent-tint)' : 'transparent',

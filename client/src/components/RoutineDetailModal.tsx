@@ -219,7 +219,7 @@ export const RoutineDetailModal: React.FC<RoutineDetailModalProps> = ({
       </header>
 
       {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto pb-14">
+      <div className="flex-1 min-h-0 overscroll-y-contain overflow-y-auto pb-14">
         {/* Hero Block */}
         <div className="p-4 space-y-3.5">
           <div>

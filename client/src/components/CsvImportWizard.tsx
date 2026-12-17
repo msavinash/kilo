@@ -177,7 +177,7 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 pb-12">
+      <div className="flex-1 min-h-0 overscroll-y-contain overflow-y-auto p-4 space-y-4 pb-12">
         {error && (
           <div className="p-3 rounded-xl text-xs bg-[#EF4444]/15 text-[#EF4444] flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />

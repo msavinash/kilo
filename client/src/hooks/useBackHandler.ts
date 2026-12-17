@@ -10,7 +10,7 @@ let nextSlotId = 1;
 const activeSlots: BackSlot[] = [];
 let pushedBrowserDepth = 0;
 let ignoredPopEvents = 0;
-let reconcileScheduled = false;
+let reconcileTimer: number | null = null;
 let listenerAttached = false;
 
 function getDesiredDepth(): number {
@@ -22,10 +22,10 @@ function getDesiredDepth(): number {
 }
 
 function scheduleReconcile(): void {
-  if (typeof window === 'undefined' || reconcileScheduled) return;
-  reconcileScheduled = true;
-  queueMicrotask(() => {
-    reconcileScheduled = false;
+  if (typeof window === 'undefined' || reconcileTimer !== null) return;
+  // Run in macrotask after React commits all state updates & useEffect cleanups
+  reconcileTimer = window.setTimeout(() => {
+    reconcileTimer = null;
     const desired = getDesiredDepth();
 
     if (desired > pushedBrowserDepth) {
@@ -39,7 +39,7 @@ function scheduleReconcile(): void {
       ignoredPopEvents += 1;
       window.history.go(-delta);
     }
-  });
+  }, 0);
 }
 
 function ensurePopStateListener(): void {
@@ -60,9 +60,12 @@ function ensurePopStateListener(): void {
     pushedBrowserDepth = Math.max(0, pushedBrowserDepth - 1);
 
     // Pop the most recently opened active view/modal/tab (LIFO)
+    // Optimistically decrement slot.count so rapid back-to-back Back presses
+    // immediately cascade to the next layer without waiting for a React render cycle.
     for (let i = activeSlots.length - 1; i >= 0; i -= 1) {
       const slot = activeSlots[i];
       if (slot.count > 0) {
+        slot.count -= 1;
         slot.onBackRef.current();
         break;
       }

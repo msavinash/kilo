@@ -180,7 +180,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
             key={ex.id}
             type="button"
             onClick={() => onSelectExercise(ex)}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors pressable"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 text-left active:bg-[var(--bg-hover)] transition-colors"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
             <ExerciseThumbnail

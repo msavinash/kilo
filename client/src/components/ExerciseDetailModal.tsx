@@ -308,7 +308,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
       <div
         onTouchStart={handleContentTouchStart}
         onTouchEnd={handleContentTouchEnd}
-        className="flex-1 overflow-y-auto pb-12"
+        className="flex-1 min-h-0 overscroll-y-contain overflow-y-auto pb-12"
       >
         {tab === 'summary' ? (
           <div className="animate-tab-enter">
