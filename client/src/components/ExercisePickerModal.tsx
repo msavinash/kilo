@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, X, Plus, Check } from 'lucide-react';
 import { Exercise, ExerciseType } from '../types';
 import { EQUIPMENT_LIST, MUSCLE_GROUPS } from '../utils';
-import { MuscleBadge } from './MuscleBadge';
+import { ExerciseThumbnail } from './ExerciseThumbnail';
 
 interface ExercisePickerModalProps {
   exercises: Exercise[];
@@ -223,7 +223,11 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                   className="w-1 self-stretch rounded-full shrink-0"
                   style={{ backgroundColor: isSelected ? '#0A84FF' : 'transparent' }}
                 />
-                <MuscleBadge muscleGroup={ex.muscleGroup} />
+                <ExerciseThumbnail
+                  exerciseName={ex.name}
+                  muscleGroup={ex.muscleGroup}
+                  size="md"
+                />
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-medium truncate" style={{ color: 'var(--text-primary)' }}>
                     {ex.name}

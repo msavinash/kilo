@@ -3,7 +3,7 @@ import { ChevronLeft, Trophy, TrendingUp, Calendar } from 'lucide-react';
 import { api } from '../api';
 import { Exercise, ExerciseHistoryEntry, ExerciseStats, Settings } from '../types';
 import { formatDateHeader, formatWeight, kgToDisplay } from '../utils';
-import { MuscleBadge } from './MuscleBadge';
+import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExerciseAnimation } from './ExerciseAnimation';
 
 interface ExerciseDetailModalProps {
@@ -149,7 +149,11 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
         <button type="button" onClick={onClose} className="p-1 -ml-1 text-[#0A84FF]">
           <ChevronLeft className="w-6 h-6" />
         </button>
-        <MuscleBadge muscleGroup={exercise.muscleGroup} size="sm" />
+        <ExerciseThumbnail
+          exerciseName={exercise.name}
+          muscleGroup={exercise.muscleGroup}
+          size="sm"
+        />
         <div className="min-w-0 flex-1">
           <h2 className="text-base font-semibold truncate">{exercise.name}</h2>
           <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
@@ -189,14 +193,14 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
       {/* Content */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 pb-10">
         {tab === 'howto' ? (
-          <ExerciseAnimation exercise={exercise} />
+          <ExerciseAnimation exercise={exercise} theme={settings.theme} />
         ) : loading ? (
           <div className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
             Loading stats...
           </div>
         ) : tab === 'summary' ? (
           <>
-            <ExerciseAnimation exercise={exercise} compact />
+            <ExerciseAnimation exercise={exercise} theme={settings.theme} compact />
             <MiniLineChart
               title="Heaviest Weight"
               unit={unit}

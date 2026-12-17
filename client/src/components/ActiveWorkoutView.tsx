@@ -40,7 +40,7 @@ import {
   uid,
 } from '../utils';
 import { api } from '../api';
-import { MuscleBadge } from './MuscleBadge';
+import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExercisePickerModal } from './ExercisePickerModal';
 import { ExerciseDetailModal } from './ExerciseDetailModal';
 
@@ -572,7 +572,11 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
                 <div className={`p-3.5 space-y-2.5 ${supersetColor ? 'pl-4' : ''}`}>
                   {/* Card Header */}
                   <div className="flex items-center gap-2.5">
-                    <MuscleBadge muscleGroup={ex.muscleGroup} size="sm" />
+                    <ExerciseThumbnail
+                      exerciseName={ex.exerciseName}
+                      muscleGroup={ex.muscleGroup}
+                      size="sm"
+                    />
                     <button
                       type="button"
                       onClick={() => {
@@ -1024,7 +1028,11 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium"
                   style={{ backgroundColor: 'var(--bg-input)' }}
                 >
-                  <MuscleBadge muscleGroup={e.muscleGroup} size="sm" />
+                  <ExerciseThumbnail
+                    exerciseName={e.exerciseName}
+                    muscleGroup={e.muscleGroup}
+                    size="sm"
+                  />
                   <span className="truncate">{e.exerciseName}</span>
                 </button>
               ))}

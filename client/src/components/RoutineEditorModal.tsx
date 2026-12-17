@@ -29,7 +29,7 @@ import {
   kmToDisplay,
   uid,
 } from '../utils';
-import { MuscleBadge } from './MuscleBadge';
+import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExercisePickerModal } from './ExercisePickerModal';
 
 interface DraftSet {
@@ -279,7 +279,11 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
               )}
               <div className={`p-3.5 space-y-2.5 ${ssColor ? 'pl-4' : ''}`}>
                 <div className="flex items-center gap-2.5">
-                  <MuscleBadge muscleGroup={ex.muscleGroup} size="sm" />
+                  <ExerciseThumbnail
+                    exerciseName={ex.exerciseName}
+                    muscleGroup={ex.muscleGroup}
+                    size="sm"
+                  />
                   <div className="flex-1 text-[15px] font-semibold text-[#0A84FF] truncate">
                     {ex.exerciseName}
                   </div>
@@ -648,7 +652,11 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium"
                   style={{ backgroundColor: 'var(--bg-input)' }}
                 >
-                  <MuscleBadge muscleGroup={i.muscleGroup} size="sm" />
+                  <ExerciseThumbnail
+                    exerciseName={i.exerciseName}
+                    muscleGroup={i.muscleGroup}
+                    size="sm"
+                  />
                   <span className="truncate">{i.exerciseName}</span>
                 </button>
               ))}

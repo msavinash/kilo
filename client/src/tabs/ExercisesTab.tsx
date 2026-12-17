@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, Plus, X, ChevronRight, HelpCircle } from 'lucide-react';
 import { Exercise, ExerciseType } from '../types';
 import { EQUIPMENT_LIST, MUSCLE_GROUPS } from '../utils';
-import { MuscleBadge } from '../components/MuscleBadge';
+import { ExerciseThumbnail } from '../components/ExerciseThumbnail';
 
 interface ExercisesTabProps {
   exercises: Exercise[];
@@ -180,7 +180,11 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
             className="w-full flex items-center gap-3 px-3.5 py-3 text-left transition-colors"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <MuscleBadge muscleGroup={ex.muscleGroup} size="md" />
+            <ExerciseThumbnail
+              exerciseName={ex.name}
+              muscleGroup={ex.muscleGroup}
+              size="md"
+            />
             <div className="flex-1 min-w-0">
               <div className="text-sm font-medium truncate">{ex.name}</div>
               <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>

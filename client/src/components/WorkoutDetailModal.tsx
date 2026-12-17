@@ -8,7 +8,7 @@ import {
   formatVolume,
   formatWeight,
 } from '../utils';
-import { MuscleBadge } from './MuscleBadge';
+import { ExerciseThumbnail } from './ExerciseThumbnail';
 
 interface WorkoutDetailModalProps {
   workout: Workout;
@@ -190,7 +190,11 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
             style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
           >
             <div className="flex items-center gap-2.5">
-              <MuscleBadge muscleGroup={ex.muscleGroup} size="sm" />
+              <ExerciseThumbnail
+                exerciseName={ex.exerciseName || ex.exerciseId}
+                muscleGroup={ex.muscleGroup}
+                size="sm"
+              />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-[#0A84FF] truncate">
                   {ex.exerciseName || ex.exerciseId}
