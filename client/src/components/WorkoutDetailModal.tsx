@@ -88,7 +88,7 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
         className="flex items-center justify-between px-4 py-3 border-b pt-safe shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        <button type="button" onClick={onClose} className="p-1 -ml-1 text-[#0A84FF]">
+        <button type="button" onClick={onClose} className="p-1 -ml-1 text-[#FF5A1F]">
           <ChevronLeft className="w-6 h-6" />
         </button>
         <h2 className="text-base font-semibold">Workout Detail</h2>
@@ -96,7 +96,7 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
           type="button"
           onClick={() => (editing ? handleSaveMeta() : setEditing(true))}
           disabled={savingMeta}
-          className="text-sm font-semibold text-[#0A84FF] flex items-center gap-1"
+          className="text-sm font-semibold text-[#FF5A1F] flex items-center gap-1"
         >
           {editing ? (
             <>
@@ -199,7 +199,7 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
                 size="sm"
               />
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold text-[#0A84FF] truncate">
+                <div className="text-sm font-semibold text-[#FF5A1F] truncate">
                   {ex.exerciseName || ex.exerciseId}
                 </div>
                 {ex.notes && (
@@ -228,7 +228,7 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
                             : s.setType === 'failure'
                               ? '#FF453A'
                               : s.setType === 'dropset'
-                                ? '#64D2FF'
+                                ? '#F59E0B'
                                 : 'var(--text-secondary)',
                       }}
                     >
@@ -266,8 +266,8 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
           <button
             type="button"
             onClick={handleSaveRoutine}
-            className="w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 text-[#0A84FF]"
-            style={{ backgroundColor: 'rgba(10, 132, 255, 0.14)' }}
+            className="w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 text-[#FF5A1F]"
+            style={{ backgroundColor: 'rgba(255, 90, 31, 0.14)' }}
           >
             <BookmarkPlus className="w-4 h-4" />
             <span>{savedRoutineMsg ? 'Saved as Routine!' : 'Save as Routine'}</span>

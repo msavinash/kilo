@@ -15,7 +15,7 @@ export const TOUR_STEPS: TourStep[] = [
     target: null,
     title: 'Welcome to KILO',
     description:
-      'Your personal-only workout tracker — 100% offline on your phone with zero servers, zero social feeds, and instant AI sync. Take this 60-second interactive tour to try every feature.',
+      'Your precision personal strength ledger — 100% offline on your phone with zero servers, zero social feeds, and instant AI sync. Take this 60-second interactive tour to try every feature.',
     nextLabel: 'Start Tour',
   },
   {
@@ -33,7 +33,7 @@ export const TOUR_STEPS: TourStep[] = [
     target: 'add-exercise-btn',
     title: 'Add an Exercise',
     description:
-      'Browse 167 built-in exercises (or create custom ones) filtered by muscle group and equipment. Multi-select to build your workout fast.',
+      'Browse 171 built-in exercises with biomechanics & muscle maps (or create custom ones) filtered by muscle group and equipment. Multi-select to build your session fast.',
     actionPrompt: '👆 Tap "+ Add Exercise" and pick a movement (or tap Next)',
     waitForAction: true,
     nextLabel: 'Next',

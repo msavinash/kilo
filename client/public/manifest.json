@@ -1,12 +1,12 @@
 {
-  "name": "KILO — Personal Workout Tracker",
+  "name": "KILO — Precision Strength Ledger",
   "short_name": "KILO",
-  "description": "Local-first personal strength & biomechanics ledger with Google Gemini MCP support",
+  "description": "Local-first personal strength & biomechanics ledger with Google Drive AI Sync and Universal MCP",
   "start_url": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
   "icons": [
     {
       "src": "./icon.svg",

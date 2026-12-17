@@ -141,7 +141,7 @@ function errText(message: string) {
   };
 }
 
-export function createKILOMcpServer(): McpServer {
+export function createKiloMcpServer(): McpServer {
   const server = new McpServer({
     name: 'kilo',
     version: '1.0.0',

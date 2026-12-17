@@ -49,7 +49,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               <div className="flex items-center gap-2 text-[11px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
                 <span>{formatDurationClock(minimizedWorkout.elapsedSeconds)}</span>
                 {minimizedWorkout.restRemainingSeconds > 0 && (
-                  <span className="inline-flex items-center gap-1 text-[#0A84FF] font-semibold">
+                  <span className="inline-flex items-center gap-1 text-[#FF5A1F] font-semibold">
                     <Timer className="w-3 h-3" />
                     {formatDurationClock(minimizedWorkout.restRemainingSeconds)}
                   </span>
@@ -57,7 +57,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-1 text-xs font-semibold text-[#0A84FF] shrink-0">
+          <div className="flex items-center gap-1 text-xs font-semibold text-[#FF5A1F] shrink-0">
             <span>Resume</span>
             <ChevronUp className="w-4 h-4" />
           </div>
@@ -81,7 +81,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               onClick={() => onSelectTab(id)}
               className="flex flex-col items-center justify-center py-2 gap-0.5 transition-colors"
               style={{
-                color: isActive ? 'var(--accent-blue)' : 'var(--text-secondary)',
+                color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
               }}
             >
               <Icon className="w-5 h-5" />

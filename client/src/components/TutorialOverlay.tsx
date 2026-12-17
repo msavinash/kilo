@@ -198,7 +198,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               backgroundColor: 'rgba(0, 0, 0, 0.72)',
             }}
           />
-          {/* Pulsing KILO-orange highlight ring */}
+          {/* Pulsing KILO calibrated orange highlight ring */}
           <div
             className="fixed rounded-2xl pointer-events-none spotlight-ring transition-all duration-200"
             style={{
@@ -227,7 +227,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
       >
         {/* Top Row: Step counter + Exit button */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0A84FF]">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>
               Step {stepIndex + 1} of {TOUR_STEPS.length}
@@ -249,7 +249,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         {/* Progress Bar */}
         <div className="w-full h-1 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-input)' }}>
           <div
-            className="h-full bg-[#0A84FF] transition-all duration-300"
+            className="h-full bg-[#FF5A1F] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -266,7 +266,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
 
         {/* Action Prompt Pill */}
         {step.actionPrompt && (
-          <div className="px-3 py-2 rounded-xl bg-[#0A84FF]/15 text-[#0A84FF] text-xs font-semibold">
+          <div className="px-3 py-2 rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F] text-xs font-semibold">
             {step.actionPrompt}
           </div>
         )}
@@ -297,7 +297,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           <button
             type="button"
             onClick={onNext}
-            className="px-4 py-2 rounded-xl bg-[#0A84FF] hover:bg-[#1E90FF] text-white text-xs font-semibold inline-flex items-center gap-1 transition-colors"
+            className="px-4 py-2 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white text-xs font-semibold inline-flex items-center gap-1 transition-colors"
           >
             <span>{step.nextLabel || (isLast ? 'Done! Start Lifting' : 'Next')}</span>
             {!isLast && <ChevronRight className="w-3.5 h-3.5" />}

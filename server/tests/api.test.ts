@@ -218,7 +218,7 @@ describe('KILO Backend REST API', () => {
     expect(statsRes.body.historyPoints).toHaveLength(2);
   });
 
-  it('imports official workout CSV (kg & lbs) and exports valid workout CSV & JSON', async () => {
+  it('imports workout CSV (kg & lbs) and exports valid workout CSV & JSON', async () => {
     const csv = [
       'title,start_time,end_time,description,exercise_title,superset_id,exercise_notes,set_index,set_type,weight_kg,reps,distance_km,duration_seconds,rpe',
       '"Morning Push","12 May 2025, 08:00","12 May 2025, 09:00","Felt strong, great pump","Bench Press (Barbell)","","Paused reps",0,warmup,40,10,,,',

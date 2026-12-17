@@ -1,28 +1,29 @@
 # KILO
 
-**Open-source, zero-hosting, mobile-first personal workout tracker — built for precision personal strength logging, with zero-server Google Drive AI Sync (Gemini, Claude, ChatGPT), an interactive spotlight tutorial, and an optional self-hosted Universal MCP server.**
+**Precision local-first personal strength & biomechanics ledger — built for zero-hosting mobile performance, 171 1:1 anatomical motion demos with joint biomechanics, zero-server Google Drive AI Sync (Gemini, Claude, ChatGPT), and an optional self-hosted Universal MCP server.**
 
 > **Live Zero-Hosting Mobile PWA:** **[https://msavinash.github.io/kilo/](https://msavinash.github.io/kilo/)** — open on your phone and tap **Add to Home Screen** (runs 100% offline, $0 hosting).
 
-> **100% personal tracking. $0 hosting.** Zero social feeds, zero followers, zero public sharing, zero paywalls, and **zero backend server required** — fork the repo, enable GitHub Pages, and install KILO straight to your phone in 60 seconds.
+> **100% personal strength ledger. $0 hosting.** Zero social feeds, zero followers, zero public sharing, zero paywalls, and **zero backend server required** — fork the repo, enable GitHub Pages, and install KILO straight to your phone in 60 seconds.
 
 ---
 
 ## Highlights
 
 - **Zero-Hosting, 100% Local-First Mobile PWA (`390×844` phone-first)**
-  - Runs completely offline on your phone with on-device storage (`localStorage`), pre-seeded with **167 authentic KILO exercises** and starter Push / Pull / Legs routines — **no server, no cloud database, no subscription**
-  - Authentic KILO Dark Mode (`#000000` / `#1C1C1E` / `#0A84FF`) plus Light Mode toggle, installable as a home-screen PWA on iOS & Android with safe-area support
-  - **Active Workout Logger**: live duration timer, volume & set counters, tappable `PREVIOUS` quick-fill (`80kg × 8`), Warmup (`W`) / Normal / Failure (`F`) / Drop Set (`D`) badges, optional RPE (`6–10`), supersets with color-coded bars, auto-starting floating Rest Timer (`-15s` / `+15s` / `Skip` + audio chime), live PR detection (Heaviest Weight, Estimated 1RM via Epley formula, Best Set Volume), minimized active workout banner, and automatic crash recovery
+  - Runs completely offline on your phone with on-device storage (`localStorage`), pre-seeded with **171 calibrated strength & conditioning exercises** and starter Push / Pull / Legs routines — **no server, no cloud database, no subscription**
+  - Industrial **Warm Obsidian & Calibrated International Orange** (`#0B0C0F` / `#14161B` / `#FF5A1F`) plus Brushed Light Mode toggle, installable as a home-screen PWA on iOS & Android with safe-area support and native mobile swipe-back history navigation
+  - **1:1 Anatomical Motion Videos & Joint Biomechanics**: every built-in movement includes a dedicated loopable vector video (`0.5×` slow-motion + phase scrubbing across Eccentric, Stretch/Peak, and Concentric), joint articulations, agonist/synergist/stabilizer roles, common faults, and anterior/posterior anatomical muscle maps
+  - **Active Session Logger**: live duration timer, volume & set counters, tappable `PREVIOUS` quick-fill (`80kg × 8`), Warmup (`W`) / Normal / Failure (`F`) / Drop Set (`D`) badges, optional RPE (`6–10`), supersets with color-coded bars, auto-starting floating Rest Timer (`-15s` / `+15s` / `Skip` + audio chime), live PR detection (Heaviest Weight, Estimated 1RM via Epley formula, Best Set Volume), minimized active session banner, and automatic crash recovery
   - **Routines, Folders, History & Charts**: collapsible routine folders, in-place routine updates, full workout history, and responsive SVG progression charts
-  - **workout CSV Import & Export**: migrate directly from official workout CSV exports (`weight_kg` or `weight_lbs`) and export your full history as standard CSV or JSON anytime
+  - **Workout CSV & JSON Portability**: guided 3-step CSV importer (`weight_kg` or `weight_lbs`) with duplicate protection and smart routine generation, plus 1-tap CSV and full JSON backups
 - **Built-In Interactive Step-by-Step Spotlight Tutorial**
-  - Launch anytime from the header **`?`** button or **Settings → Start Interactive Tutorial** (plus a dismissible first-visit welcome card)
-  - Highlights exact buttons with a spotlight cutout and pulsing ring, waits for you to perform real actions (`+ Start Empty Workout`, adding an exercise, checking off a set `✓`), walks through History/Charts and AI Sync, and always keeps an **Exit Tutorial (`✕`)** button visible
+  - Launch anytime from the header **Tutorial** button or **Settings → Start Interactive Tutorial** (plus a dismissible first-visit welcome card)
+  - Highlights exact controls with a calibrated orange spotlight ring, waits for real actions (`+ Start Empty Workout`, adding an exercise, completing a set `✓`), walks through History/Charts and AI Sync, and always keeps an **Exit (`✕`)** button visible
 - **Zero-Server AI Integration (Google Drive → Gemini, Claude, ChatGPT)**
   - Auto-syncs your workouts, sets, routines, and PRs directly from the browser into your own **Google Drive / Google Sheet** (`KILO — Workouts` with `Workouts`, `Sets`, `Routines`, and `PRs` tabs) using client-side Google Identity Services — **$0 hosting and no MCP server required**
   - Ask **Google Gemini** directly: *`"@Google Drive analyze my KILO — Workouts sheet — what's my Bench Press 1RM trend and what should I lift today?"`*
-  - Includes a **1-Tap "Copy AI Summary"** button (clean Markdown report of recent workouts, routines, and PRs) that works instantly with Gemini, Claude, ChatGPT, or any AI chat before you even link Google Drive
+  - Includes a **1-Tap "Copy AI Summary"** button (clean Markdown report of recent sessions, routines, and PRs) that works instantly with Gemini, Claude, ChatGPT, or any AI chat
 - **Optional Self-Hosted Universal MCP Server (`server/`)**
   - Want full **two-way** AI tool calling (letting Gemini, Claude, ChatGPT, Cursor, or VS Code log workouts and update routines directly)? Self-host the included Express + SQLite backend with Streamable HTTP MCP (`/mcp`), OAuth 2.1 + PKCE + Dynamic Client Registration, and Personal API Keys (`kilo_...`).
 
@@ -30,7 +31,7 @@
 
 ## Quick Start: Free Zero-Hosting Mobile App (60 Seconds)
 
-Anyone can get a private, live, zero-cost mobile PWA on **GitHub Pages**:
+Anyone can run a private, live, zero-cost mobile PWA on **GitHub Pages**:
 
 1. **Fork** [msavinash/kilo](https://github.com/msavinash/kilo) on GitHub.
 2. Either deploy `client/dist` to a `gh-pages` branch, or copy `docs/deploy-pages.yml` to `.github/workflows/deploy-pages.yml` and set **Settings → Pages → Source** to **GitHub Actions**.
@@ -38,7 +39,7 @@ Anyone can get a private, live, zero-cost mobile PWA on **GitHub Pages**:
    - *(Optional)* Add a `VITE_GOOGLE_CLIENT_ID` repository variable under **Settings → Secrets and variables → Actions → Variables** if you want Google Drive Auto-Sync pre-filled for your deployment (you can also paste your Client ID directly in the app's Settings tab).
 4. Open your `https://<your-username>.github.io/kilo/` URL on your phone and tap **Add to Home Screen** (iOS Safari / Android Chrome).
 
-Everything runs 100% locally on your device — even in airplane mode at the gym.
+Everything runs 100% locally on your device — even in airplane mode on the gym floor.
 
 ### Run the Zero-Server App Locally
 
@@ -88,7 +89,7 @@ npm --prefix client install
 # Run Express API/MCP server (port 3001) + Vite PWA dev server concurrently
 npm run dev
 
-# Run backend REST API, PR calculation, workout CSV, OAuth 2.1, API key, and MCP tests
+# Run backend REST API, PR calculation, CSV portability, OAuth 2.1, API key, and MCP tests
 npm test
 
 # Build both client/ and server/ for production
@@ -116,7 +117,7 @@ npm start
 | Layer | Technology |
 | --- | --- |
 | **Frontend (Standalone PWA)** | React 19, Vite 6, TypeScript, Tailwind CSS v4, Lucide Icons, Local-First `localDb`, Google Identity Services (Drive/Sheets Sync) |
-| **Static Hosting (Default)** | GitHub Pages (`.github/workflows/deploy-pages.yml`), Cloudflare Pages, or Capacitor APK |
+| **Static Hosting (Default)** | GitHub Pages (`gh-pages` / `.github/workflows/deploy-pages.yml`), Cloudflare Pages, or Capacitor APK |
 | **Optional Backend (`server/`)** | Node.js 22, Express 5, TypeScript, Zod, SQLite (`better-sqlite3`), `@modelcontextprotocol/sdk` (Streamable HTTP + OAuth 2.1 + API Keys) |
 | **Optional Container** | Multi-stage Docker (`node:22-slim`) + Docker Compose |
 
@@ -127,14 +128,16 @@ npm start
 ```text
 kilo/
 ├── client/                  # Standalone mobile-first React + Vite + Tailwind PWA
+│   ├── public/videos/       # 171 1:1 ExerciseDB MP4 motion loops & studio posters
 │   └── src/
-│       ├── localDb/         # 100% client-side offline store + 167 exercises & starter routines
-│       ├── services/        # Zero-server Google Drive / Sheets sync
+│       ├── localDb/         # 100% client-side offline store + 171 exercises & starter routines
+│       ├── services/        # Biomechanics engine & zero-server Google Drive / Sheets sync
+│       ├── hooks/           # Mobile PWA History API back-navigation stack
 │       ├── tour/            # 8-step interactive spotlight tutorial definition
-│       └── components/      # Active Workout Logger, Spotlight Overlay, Charts, Modals
+│       └── components/      # Active Session Logger, Biomechanics Player, Charts, Modals
 ├── server/                  # Optional self-hosted Express + SQLite + Universal MCP server
-│   ├── src/db/              # Schema, SQLite connection, 167 exercise & starter routine seed
-│   ├── src/services/        # Shared workoutService (REST + MCP + workout CSV import/export)
+│   ├── src/db/              # Schema, SQLite connection, exercise & starter routine seed
+│   ├── src/services/        # Shared workoutService (REST + MCP + CSV/JSON portability)
 │   ├── src/routes/          # REST API (/api/*)
 │   ├── src/oauth/           # Universal OAuth 2.1 + PKCE + DCR + Personal API Keys
 │   ├── src/mcp/             # Streamable HTTP MCP server (/mcp)

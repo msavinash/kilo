@@ -116,7 +116,7 @@ export function uid(): string {
 }
 
 export const SUPERSET_COLORS = [
-  '#0A84FF',
+  '#FF5A1F',
   '#BF5AF2',
   '#FF9F0A',
   '#30D158',

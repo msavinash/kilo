@@ -49,7 +49,7 @@ interface AnatomicalMuscleMapProps {
 /**
  * Real anatomical Front (anterior) + Back (posterior) human muscle highlighter
  * powered by react-body-highlighter (MIT).
- * Primary muscles glow Calibrated Orange (#0A84FF, freq 2); secondary muscles glow Cyan (#64D2FF, freq 1).
+ * Primary muscles glow Calibrated Ember (#FF5A1F, freq 2); secondary muscles glow Warm Amber (#F59E0B, freq 1).
  */
 export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
   primaryMuscle,
@@ -76,8 +76,8 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
     return items;
   }, [primaryMuscle, secondaryMuscles]);
 
-  const bodyColor = theme === 'light' ? '#D1D5DB' : '#2C2C2E';
-  const highlightedColors = ['#64D2FF', '#0A84FF'];
+  const bodyColor = theme === 'light' ? '#D1D5DB' : '#2A2E39';
+  const highlightedColors = ['#F59E0B', '#FF5A1F'];
 
   return (
     <div className="space-y-2.5">
@@ -120,12 +120,12 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
       {/* Legend */}
       <div className="flex items-center justify-center flex-wrap gap-3 text-[11px]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#0A84FF]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F]" />
           <span style={{ color: 'var(--text-primary)' }}>Primary: {primaryMuscle}</span>
         </span>
         {secondaryMuscles.length > 0 && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#64D2FF]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
             <span style={{ color: 'var(--text-secondary)' }}>
               Secondary: {secondaryMuscles.slice(0, 3).join(', ')}
             </span>
@@ -272,7 +272,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
 
       {/* Top-left Phase Indicator */}
       <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-md border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-800 inline-flex items-center gap-1.5 pointer-events-none">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#0A84FF]" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
         <span>
           {activePhase === 'eccentric'
             ? 'Eccentric'
@@ -291,9 +291,9 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/92 hover:bg-slate-100/95 backdrop-blur-md border border-slate-200/90 shadow-xs text-slate-800 text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
         >
           {playing ? (
-            <Pause className="w-3 h-3 text-[#0A84FF]" />
+            <Pause className="w-3 h-3 text-[#FF5A1F]" />
           ) : (
-            <Play className="w-3 h-3 text-[#0A84FF]" />
+            <Play className="w-3 h-3 text-[#FF5A1F]" />
           )}
           <span>{playing ? 'Pause' : 'Play'}</span>
         </button>
@@ -321,7 +321,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           onClick={() => setViewMode('video')}
           className="flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
           style={{
-            backgroundColor: viewMode === 'video' ? '#0A84FF' : 'var(--bg-card)',
+            backgroundColor: viewMode === 'video' ? '#FF5A1F' : 'var(--bg-card)',
             color: viewMode === 'video' ? '#ffffff' : 'var(--text-secondary)',
           }}
         >
@@ -333,7 +333,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           onClick={() => setViewMode('muscles')}
           className="flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
           style={{
-            backgroundColor: viewMode === 'muscles' ? '#0A84FF' : 'var(--bg-card)',
+            backgroundColor: viewMode === 'muscles' ? '#FF5A1F' : 'var(--bg-card)',
             color: viewMode === 'muscles' ? '#ffffff' : 'var(--text-secondary)',
           }}
         >
@@ -361,7 +361,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
                 value={Math.min(currentTime, duration || 3.0)}
                 onChange={handleScrub}
                 aria-label="Scrub movement timeline"
-                className="w-full h-1.5 rounded-lg accent-[#0A84FF] cursor-pointer"
+                className="w-full h-1.5 rounded-lg accent-[#FF5A1F] cursor-pointer"
               />
 
               {/* Phase Inspection Pills + Slow-Mo Toggle */}
@@ -382,7 +382,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
                         onClick={() => seekToFraction(p.frac, true)}
                         className="px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors"
                         style={{
-                          backgroundColor: isActive ? '#0A84FF' : 'var(--bg-input)',
+                          backgroundColor: isActive ? '#FF5A1F' : 'var(--bg-input)',
                           color: isActive ? '#ffffff' : 'var(--text-secondary)',
                         }}
                       >
@@ -398,11 +398,11 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
                   aria-label="Toggle slow motion speed"
                   className="px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 shrink-0"
                   style={{
-                    backgroundColor: slowMo ? 'rgba(10, 132, 255, 0.2)' : 'var(--bg-input)',
-                    color: slowMo ? '#0A84FF' : 'var(--text-primary)',
+                    backgroundColor: slowMo ? 'rgba(255, 90, 31, 0.2)' : 'var(--bg-input)',
+                    color: slowMo ? '#FF5A1F' : 'var(--text-primary)',
                   }}
                 >
-                  <Gauge className="w-3.5 h-3.5 text-[#0A84FF]" />
+                  <Gauge className="w-3.5 h-3.5 text-[#FF5A1F]" />
                   <span>{slowMo ? '0.5x' : '1x'}</span>
                 </button>
               </div>
@@ -412,7 +412,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
                 className="rounded-xl px-3 py-2 text-xs leading-relaxed"
                 style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
               >
-                <span className="font-semibold text-[#0A84FF]">
+                <span className="font-semibold text-[#FF5A1F]">
                   {activePhase === 'eccentric'
                     ? 'Eccentric: '
                     : activePhase === 'stretchPeak'
@@ -440,7 +440,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
         {/* Pattern Metadata Header */}
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#0A84FF] inline-flex items-center gap-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F] inline-flex items-center gap-1.5">
               <Bone className="w-3.5 h-3.5" />
               <span>Joint &amp; Muscle Biomechanics</span>
             </div>
@@ -464,7 +464,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
               >
                 <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
                   {j.joint}{' '}
-                  <span className="font-normal text-[#64D2FF]">· {j.movement}</span>
+                  <span className="font-normal text-[#F59E0B]">· {j.movement}</span>
                 </div>
                 <div className="text-[11px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
                   {j.rangeCue}
@@ -487,7 +487,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
               {biomech.muscles.agonist.map((m) => (
                 <span
                   key={m}
-                  className="px-2 py-0.5 rounded-md font-semibold text-white bg-[#0A84FF]"
+                  className="px-2 py-0.5 rounded-md font-semibold text-white bg-[#FF5A1F]"
                 >
                   {m}
                 </span>
@@ -501,7 +501,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
                 {biomech.muscles.synergist.map((m) => (
                   <span
                     key={m}
-                    className="px-2 py-0.5 rounded-md font-semibold bg-[#64D2FF]/15 text-[#64D2FF]"
+                    className="px-2 py-0.5 rounded-md font-semibold bg-[#F59E0B]/15 text-[#F59E0B]"
                   >
                     {m}
                   </span>
@@ -556,7 +556,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           className="rounded-2xl border p-4 space-y-2"
           style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
         >
-          <div className="text-xs font-bold uppercase tracking-wider text-[#0A84FF]">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
             Anatomical Muscle Map
           </div>
           <AnatomicalMuscleMap
@@ -572,13 +572,13 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
         className="rounded-2xl border p-4 space-y-3"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        <div className="text-xs font-bold uppercase tracking-wider text-[#0A84FF]">
+        <div className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
           Step-by-Step Instructions
         </div>
         <ol className="space-y-2.5 text-xs leading-relaxed">
           {media.instructions.map((stepText, idx) => (
             <li key={idx} className="flex gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-[#0A84FF]/15 text-[#0A84FF] font-bold flex items-center justify-center shrink-0 text-[11px]">
+              <span className="w-5 h-5 rounded-full bg-[#FF5A1F]/15 text-[#FF5A1F] font-bold flex items-center justify-center shrink-0 text-[11px]">
                 {idx + 1}
               </span>
               <span style={{ color: 'var(--text-secondary)' }}>{stepText}</span>
@@ -594,8 +594,8 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
             href={getMuscleWikiUrl(exercise)}
             target="_blank"
             rel="noreferrer"
-            className="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 text-[#0A84FF]"
-            style={{ backgroundColor: 'rgba(10, 132, 255, 0.14)' }}
+            className="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 text-[#FF5A1F]"
+            style={{ backgroundColor: 'rgba(255, 90, 31, 0.14)' }}
           >
             <span>MuscleWiki</span>
             <ExternalLink className="w-3.5 h-3.5" />

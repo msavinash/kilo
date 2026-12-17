@@ -91,7 +91,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
             style={{
               backgroundColor: 'var(--bg-card)',
               borderColor: 'var(--border-subtle)',
-              color: 'var(--accent-blue)',
+              color: 'var(--accent-primary)',
             }}
           >
             <HelpCircle className="w-4 h-4" />
@@ -100,7 +100,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
           <button
             type="button"
             onClick={() => setShowCreate(true)}
-            className="px-3 py-1.5 rounded-xl bg-[#0A84FF] text-white text-xs font-semibold flex items-center gap-1"
+            className="px-3 py-1.5 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold flex items-center gap-1"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Custom</span>
@@ -138,7 +138,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
             onClick={() => setEquipment(eq)}
             className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0"
             style={{
-              backgroundColor: equipment === eq ? 'var(--accent-blue)' : 'var(--bg-card)',
+              backgroundColor: equipment === eq ? 'var(--accent-primary)' : 'var(--bg-card)',
               color: equipment === eq ? '#ffffff' : 'var(--text-secondary)',
             }}
           >
@@ -156,7 +156,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
             onClick={() => setMuscle(mg)}
             className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0"
             style={{
-              backgroundColor: muscle === mg ? 'var(--accent-blue)' : 'var(--bg-card)',
+              backgroundColor: muscle === mg ? 'var(--accent-primary)' : 'var(--bg-card)',
               color: muscle === mg ? '#ffffff' : 'var(--text-secondary)',
             }}
           >
@@ -272,7 +272,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
             <button
               type="submit"
               disabled={creating || !newName.trim()}
-              className="w-full py-3 rounded-xl bg-[#0A84FF] text-white text-sm font-semibold disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-[#FF5A1F] text-white text-sm font-semibold disabled:opacity-50"
             >
               {creating ? 'Saving...' : 'Save Exercise'}
             </button>

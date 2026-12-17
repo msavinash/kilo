@@ -515,7 +515,7 @@ export function createApiKey(name: string): { key: McpApiKeySummary; token: stri
   const id = `key_${crypto.randomBytes(12).toString('hex')}`;
   const cleanName = (name || 'Personal API Key').trim().slice(0, 100) || 'Personal API Key';
   const token = `kilo_${crypto.randomBytes(16).toString('hex')}`;
-  const keyPrefix = `${token.slice(0, 8)}...`;
+  const keyPrefix = `${token.slice(0, 9)}...`;
   const keyHash = hashApiKey(token);
   const createdAt = new Date().toISOString();
 

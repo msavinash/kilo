@@ -123,7 +123,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="text-sm font-medium text-[#0A84FF] px-1 py-1"
+          className="text-sm font-medium text-[#FF5A1F] px-1 py-1"
         >
           Cancel
         </button>
@@ -131,7 +131,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="text-sm font-medium text-[#0A84FF] flex items-center gap-1 px-1 py-1"
+          className="text-sm font-medium text-[#FF5A1F] flex items-center gap-1 px-1 py-1"
         >
           <Plus className="w-4 h-4" />
           <span>Create</span>
@@ -171,7 +171,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                 onClick={() => setSelectedEquipment(eq)}
                 className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors shrink-0"
                 style={{
-                  backgroundColor: active ? 'var(--accent-blue)' : 'var(--bg-elevated)',
+                  backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-elevated)',
                   color: active ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -192,7 +192,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                 onClick={() => setSelectedMuscle(mg)}
                 className="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors shrink-0"
                 style={{
-                  backgroundColor: active ? 'var(--accent-blue)' : 'var(--bg-elevated)',
+                  backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-elevated)',
                   color: active ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -219,12 +219,12 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                 className="w-full flex items-center gap-3 py-3 text-left transition-colors"
                 style={{
                   borderColor: 'var(--border-subtle)',
-                  backgroundColor: isSelected ? 'rgba(10, 132, 255, 0.12)' : 'transparent',
+                  backgroundColor: isSelected ? 'rgba(255, 90, 31, 0.12)' : 'transparent',
                 }}
               >
                 <div
                   className="w-1 self-stretch rounded-full shrink-0"
-                  style={{ backgroundColor: isSelected ? '#0A84FF' : 'transparent' }}
+                  style={{ backgroundColor: isSelected ? '#FF5A1F' : 'transparent' }}
                 />
                 <ExerciseThumbnail
                   exerciseName={ex.name}
@@ -241,7 +241,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                   </div>
                 </div>
                 {mode === 'multi' && isSelected && (
-                  <div className="w-6 h-6 rounded-full bg-[#0A84FF] flex items-center justify-center shrink-0 mr-1">
+                  <div className="w-6 h-6 rounded-full bg-[#FF5A1F] flex items-center justify-center shrink-0 mr-1">
                     <Check className="w-3.5 h-3.5 text-white" />
                   </div>
                 )}
@@ -259,7 +259,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                   setNewName(query);
                   setShowCreate(true);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#0A84FF] text-white text-sm font-semibold"
+                className="px-4 py-2 rounded-xl bg-[#FF5A1F] text-white text-sm font-semibold"
               >
                 + Create Custom Exercise
               </button>
@@ -277,7 +277,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
           <button
             type="button"
             onClick={handleConfirm}
-            className="w-full py-3.5 rounded-xl bg-[#0A84FF] hover:bg-[#1E90FF] text-white font-semibold text-sm transition-colors"
+            className="w-full py-3.5 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white font-semibold text-sm transition-colors"
           >
             Add {selectedIds.length} {selectedIds.length === 1 ? 'Exercise' : 'Exercises'}
           </button>
@@ -378,7 +378,7 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
             <button
               type="submit"
               disabled={creating}
-              className="w-full py-3 rounded-xl bg-[#0A84FF] text-white font-semibold text-sm disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-[#FF5A1F] text-white font-semibold text-sm disabled:opacity-50"
             >
               {creating ? 'Creating...' : 'Save Exercise'}
             </button>

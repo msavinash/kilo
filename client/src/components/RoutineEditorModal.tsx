@@ -200,7 +200,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
         className="flex items-center justify-between px-4 py-3 border-b pt-safe shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        <button type="button" onClick={onClose} className="text-sm font-medium text-[#0A84FF]">
+        <button type="button" onClick={onClose} className="text-sm font-medium text-[#FF5A1F]">
           Cancel
         </button>
         <h2 className="text-base font-semibold">{routine ? 'Edit Routine' : 'Create Routine'}</h2>
@@ -208,7 +208,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
           type="button"
           disabled={saving}
           onClick={handleSave}
-          className="px-4 py-1.5 rounded-lg bg-[#0A84FF] text-white text-sm font-semibold disabled:opacity-50"
+          className="px-4 py-1.5 rounded-lg bg-[#FF5A1F] text-white text-sm font-semibold disabled:opacity-50"
         >
           {saving ? 'Saving...' : 'Save'}
         </button>
@@ -248,7 +248,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
               <select
                 value={folderId || ''}
                 onChange={(e) => setFolderId(e.target.value || null)}
-                className="text-xs font-semibold bg-transparent outline-none text-[#0A84FF]"
+                className="text-xs font-semibold bg-transparent outline-none text-[#FF5A1F]"
               >
                 <option value="">No Folder</option>
                 {folders.map((f) => (
@@ -286,7 +286,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
                     muscleGroup={ex.muscleGroup}
                     size="sm"
                   />
-                  <div className="flex-1 text-[15px] font-semibold text-[#0A84FF] truncate">
+                  <div className="flex-1 text-[15px] font-semibold text-[#FF5A1F] truncate">
                     {ex.exerciseName}
                   </div>
                   <button
@@ -315,7 +315,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setRestPickerLocalId(ex.localId)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0A84FF]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FF5A1F]"
                 >
                   <Timer className="w-3.5 h-3.5" />
                   <span>Rest Timer: {formatRestTimer(ex.restTimerSeconds)}</span>
@@ -371,7 +371,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
                               : s.setType === 'failure'
                                 ? '#FF453A'
                                 : s.setType === 'dropset'
-                                  ? '#64D2FF'
+                                  ? '#F59E0B'
                                   : 'var(--text-primary)',
                         }}
                       >
@@ -519,7 +519,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
         <button
           type="button"
           onClick={() => setShowAddExercise(true)}
-          className="w-full py-3 rounded-xl bg-[#0A84FF] hover:bg-[#1E90FF] text-white font-semibold text-sm flex items-center justify-center gap-1.5"
+          className="w-full py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white font-semibold text-sm flex items-center justify-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
           <span>Add Exercise</span>
@@ -555,7 +555,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
               }}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
             >
-              <ArrowUp className="w-4 h-4 text-[#0A84FF]" />
+              <ArrowUp className="w-4 h-4 text-[#FF5A1F]" />
               <span>Move Up</span>
             </button>
             <button
@@ -573,7 +573,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
               }}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
             >
-              <ArrowDown className="w-4 h-4 text-[#0A84FF]" />
+              <ArrowDown className="w-4 h-4 text-[#FF5A1F]" />
               <span>Move Down</span>
             </button>
             {activeMenuItem.supersetId ? (

@@ -2,7 +2,7 @@ import express, { type NextFunction, type Request, type Response, type Router } 
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import type { AuthInfo } from '@modelcontextprotocol/sdk/server/auth/types.js';
 import { SUPPORTED_SCOPES, getBaseUrl, verifyAccessToken, verifyApiKey } from '../oauth/store.js';
-import { createKILOMcpServer } from './tools.js';
+import { createKiloMcpServer } from './tools.js';
 
 interface AuthenticatedRequest extends Request {
   auth?: AuthInfo;
@@ -71,7 +71,7 @@ export function createMcpRouter(): Router {
   });
 
   router.post('/mcp', mcpAuthMiddleware, async (req: AuthenticatedRequest, res: Response) => {
-    const server = createKILOMcpServer();
+    const server = createKiloMcpServer();
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,

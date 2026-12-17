@@ -85,13 +85,13 @@ function renderApprovalPage(params: {
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0e14;
-      --surface: #141923;
-      --border: #242c3c;
+      --bg: #0b0c0f;
+      --surface: #14161b;
+      --border: #262a34;
       --text: #f3f6fc;
       --muted: #98a2b3;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --accent: #ff5a1f;
+      --accent-hover: #ea4c10;
       --danger: #ef4444;
     }
     * { box-sizing: border-box; }
@@ -157,8 +157,8 @@ function renderApprovalPage(params: {
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.16);
+      color: #fdba74;
+      background: rgba(255, 90, 31, 0.16);
       border-radius: 6px;
       padding: 2px 6px;
       margin-right: 6px;

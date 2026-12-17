@@ -2,9 +2,9 @@ import React from 'react';
 import { Dumbbell } from 'lucide-react';
 
 const MUSCLE_COLORS: Record<string, string> = {
-  Chest: '#0A84FF',
+  Chest: '#FF5A1F',
   Back: '#5E5CE6',
-  Shoulders: '#64D2FF',
+  Shoulders: '#F59E0B',
   Biceps: '#FF9F0A',
   Triceps: '#FF375F',
   Quadriceps: '#30D158',
@@ -14,7 +14,7 @@ const MUSCLE_COLORS: Record<string, string> = {
   Abs: '#FF6B6B',
   Forearms: '#AC8E68',
   Traps: '#5AC8FA',
-  'Full Body': '#0A84FF',
+  'Full Body': '#FF5A1F',
   Cardio: '#FF453A',
 };
 
@@ -24,7 +24,7 @@ interface MuscleBadgeProps {
 }
 
 export const MuscleBadge: React.FC<MuscleBadgeProps> = ({ muscleGroup = 'Other', size = 'md' }) => {
-  const color = MUSCLE_COLORS[muscleGroup] || '#0A84FF';
+  const color = MUSCLE_COLORS[muscleGroup] || '#FF5A1F';
   const dim =
     size === 'sm' ? 'w-8 h-8 text-[11px]' : size === 'lg' ? 'w-12 h-12 text-sm' : 'w-10 h-10 text-xs';
 

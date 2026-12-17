@@ -696,7 +696,7 @@ export const localDb = {
     };
   },
 
-  // workout CSV Preview (100% local, non-mutating)
+  // Workout CSV Preview (100% local, non-mutating)
   previewWorkoutCsv(csvText: string): CsvImportPreview {
     const db = readDb();
     const lines = csvText
@@ -786,7 +786,7 @@ export const localDb = {
     };
   },
 
-  // workout CSV Import (with duplicate-skip & optional smart routine builder)
+  // Workout CSV Import (with duplicate-skip & optional smart routine builder)
   importWorkoutCsv(
     csvText: string,
     options?: { autoCreateRoutines?: boolean; skipDuplicates?: boolean }
@@ -1013,7 +1013,7 @@ export const localDb = {
           id: `routine-${uid()}`,
           folderId: null,
           title: w.title,
-          notes: `Imported from KILO (${w.exercises.length} exercises)`,
+          notes: `Imported from CSV (${w.exercises.length} exercises)`,
           createdAt: now,
           updatedAt: now,
           exercises: w.exercises.map((ex, idx) => ({
@@ -1120,7 +1120,7 @@ export const localDb = {
     const db = readDb();
     const unit = db.settings.weightUnit;
     const lines: string[] = [
-      '# KILO Personal Workout Summary',
+      '# KILO Personal Strength Summary',
       `Exported: ${new Date().toLocaleString()} | Unit: ${unit}`,
       '',
       '## Recent Workouts (Last 10)',

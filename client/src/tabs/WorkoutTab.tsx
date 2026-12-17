@@ -117,7 +117,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
       <button
         type="button"
         onClick={() => onStartRoutine(r)}
-        className="w-full py-2.5 rounded-xl bg-[#0A84FF] hover:bg-[#1E90FF] text-white text-sm font-semibold transition-colors"
+        className="w-full py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white text-sm font-semibold transition-colors"
       >
         Start Routine
       </button>
@@ -128,7 +128,27 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
     <div className={`px-4 pt-4 space-y-6 ${hasActiveWorkout ? 'pb-36' : 'pb-24'}`}>
       {/* Top Header */}
       <header className="flex items-center justify-between pt-safe">
-        <h1 className="text-2xl font-bold tracking-tight">Workout</h1>
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-[#111318] border border-[#2A2E39] flex items-center justify-center shrink-0 shadow-xs">
+            <svg viewBox="0 0 128 128" className="w-6 h-6" aria-hidden="true">
+              <circle cx="64" cy="64" r="46" fill="none" stroke="#FF5A1F" strokeWidth="11" />
+              <path
+                d="M50 42 V86 M50 65 L78 42 M58 59 L80 86"
+                stroke="#F4F5F8"
+                strokeWidth="10"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
+            </svg>
+          </div>
+          <div className="flex items-baseline gap-2">
+            <h1 className="text-2xl font-extrabold tracking-tight">KILO</h1>
+            <span className="text-[11px] font-mono uppercase tracking-widest" style={{ color: 'var(--text-tertiary)' }}>
+              Ledger
+            </span>
+          </div>
+        </div>
         <button
           type="button"
           onClick={onStartTutorial}
@@ -137,7 +157,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
           style={{
             backgroundColor: 'var(--bg-card)',
             borderColor: 'var(--border-subtle)',
-            color: 'var(--accent-blue)',
+            color: 'var(--accent-primary)',
           }}
         >
           <HelpCircle className="w-4 h-4" />
@@ -150,13 +170,13 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
         <div
           className="rounded-2xl p-4 border space-y-3"
           style={{
-            backgroundColor: 'rgba(10, 132, 255, 0.1)',
-            borderColor: 'rgba(10, 132, 255, 0.3)',
+            backgroundColor: 'rgba(255, 90, 31, 0.1)',
+            borderColor: 'rgba(255, 90, 31, 0.3)',
           }}
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#0A84FF] shrink-0" />
+              <Sparkles className="w-4 h-4 text-[#FF5A1F] shrink-0" />
               <div className="text-sm font-bold">New here? Take the 60-second tour</div>
             </div>
             <button
@@ -175,7 +195,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
             <button
               type="button"
               onClick={onStartTutorial}
-              className="px-3.5 py-2 rounded-xl bg-[#0A84FF] text-white text-xs font-semibold"
+              className="px-3.5 py-2 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold"
             >
               Start Interactive Tutorial
             </button>
@@ -207,7 +227,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
             color: 'var(--text-primary)',
           }}
         >
-          <Plus className="w-4 h-4 text-[#0A84FF]" />
+          <Plus className="w-4 h-4 text-[#FF5A1F]" />
           <span>Start Empty Workout</span>
         </button>
 
@@ -222,10 +242,10 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
           }}
         >
           <span className="inline-flex items-center gap-2">
-            <FileSpreadsheet className="w-4 h-4 text-[#0A84FF]" />
-            <span>Coming from KILO? Migrate your history &amp; routines</span>
+            <FileSpreadsheet className="w-4 h-4 text-[#FF5A1F]" />
+            <span>Have a workout CSV? Import history &amp; routines</span>
           </span>
-          <span className="text-[#0A84FF] shrink-0">Import →</span>
+          <span className="text-[#FF5A1F] shrink-0">Import →</span>
         </button>
       </section>
 
@@ -244,7 +264,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
                 color: 'var(--text-primary)',
               }}
             >
-              <ClipboardList className="w-3.5 h-3.5 text-[#0A84FF]" />
+              <ClipboardList className="w-3.5 h-3.5 text-[#FF5A1F]" />
               <span>New Routine</span>
             </button>
             <button
@@ -258,7 +278,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
                 color: 'var(--text-primary)',
               }}
             >
-              <FolderPlus className="w-4 h-4 text-[#0A84FF]" />
+              <FolderPlus className="w-4 h-4 text-[#FF5A1F]" />
             </button>
           </div>
         </div>
@@ -358,7 +378,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
               }}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
             >
-              <Pencil className="w-4 h-4 text-[#0A84FF]" />
+              <Pencil className="w-4 h-4 text-[#FF5A1F]" />
               <span>Edit Routine</span>
             </button>
             <button
@@ -370,7 +390,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
               }}
               className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium"
             >
-              <Copy className="w-4 h-4 text-[#0A84FF]" />
+              <Copy className="w-4 h-4 text-[#FF5A1F]" />
               <span>Duplicate Routine</span>
             </button>
             <button
@@ -419,7 +439,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
             <button
               type="submit"
               disabled={creatingFolder || !folderName.trim()}
-              className="w-full py-2.5 rounded-xl bg-[#0A84FF] text-white text-sm font-semibold disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-[#FF5A1F] text-white text-sm font-semibold disabled:opacity-50"
             >
               {creatingFolder ? 'Creating...' : 'Create Folder'}
             </button>

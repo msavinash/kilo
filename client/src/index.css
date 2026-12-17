@@ -1,43 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #000000;
-  --bg-card: #121212;
-  --bg-elevated: #1c1c1e;
-  --bg-input: #2c2c2e;
-  --bg-hover: #252528;
-  --border-subtle: #262629;
-  --text-primary: #ffffff;
-  --text-secondary: #8e8e93;
-  --text-tertiary: #636366;
-  --accent-blue: #0a84ff;
-  --accent-blue-hover: #1e90ff;
-  --accent-green: #30d158;
-  --accent-green-tint: rgba(48, 209, 88, 0.16);
-  --accent-yellow: #ff9f0a;
-  --accent-red: #ff453a;
-  --accent-cyan: #64d2ff;
+  --bg-primary: #0b0c0f;
+  --bg-card: #14161b;
+  --bg-elevated: #1c1f26;
+  --bg-input: #252932;
+  --bg-hover: #21252e;
+  --border-subtle: #262a34;
+  --text-primary: #f4f5f8;
+  --text-secondary: #9499a6;
+  --text-tertiary: #666b78;
+  --accent-primary: #ff5a1f;
+  --accent-primary-hover: #ff703b;
+  --accent-blue: #ff5a1f;
+  --accent-blue-hover: #ff703b;
+  --accent-green: #22c55e;
+  --accent-green-tint: rgba(34, 197, 94, 0.16);
+  --accent-yellow: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-cyan: #f59e0b;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 html.light {
-  --bg-primary: #f2f2f7;
+  --bg-primary: #f3f4f6;
   --bg-card: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-input: #e5e5ea;
-  --bg-hover: #ebebf0;
-  --border-subtle: #d1d1d6;
-  --text-primary: #000000;
-  --text-secondary: #6c6c70;
-  --text-tertiary: #8e8e93;
-  --accent-blue: #007aff;
-  --accent-blue-hover: #0a84ff;
-  --accent-green: #28cd41;
-  --accent-green-tint: rgba(40, 205, 65, 0.15);
-  --accent-yellow: #ff9500;
-  --accent-red: #ff3b30;
-  --accent-cyan: #32ade6;
+  --bg-input: #e6e8ec;
+  --bg-hover: #eceef2;
+  --border-subtle: #d5d8e0;
+  --text-primary: #111318;
+  --text-secondary: #5e6370;
+  --text-tertiary: #8a909e;
+  --accent-primary: #ea4c10;
+  --accent-primary-hover: #ff5a1f;
+  --accent-blue: #ea4c10;
+  --accent-blue-hover: #ff5a1f;
+  --accent-green: #16a34a;
+  --accent-green-tint: rgba(22, 163, 74, 0.15);
+  --accent-yellow: #d97706;
+  --accent-red: #dc2626;
+  --accent-cyan: #d97706;
 }
 
 * {
@@ -100,10 +104,10 @@ input[type="number"] {
 
 @keyframes spotlight-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.7), 0 0 0 3px #0a84ff;
+    box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.7), 0 0 0 3px #ff5a1f;
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(10, 132, 255, 0), 0 0 0 3px #1e90ff;
+    box-shadow: 0 0 0 8px rgba(255, 90, 31, 0), 0 0 0 3px #ff703b;
   }
 }
 

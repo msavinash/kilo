@@ -146,7 +146,7 @@ export const App: React.FC = () => {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', settings.theme === 'light' ? '#f2f2f7' : '#000000');
+      metaTheme.setAttribute('content', settings.theme === 'light' ? '#f3f4f6' : '#0b0c0f');
     }
   }, [settings.theme]);
 
@@ -848,7 +848,7 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* KILO Migration Wizard */}
+      {/* Workout CSV Import Wizard */}
       {showMigrationWizard && (
         <CsvImportWizard
           onClose={() => setShowMigrationWizard(false)}

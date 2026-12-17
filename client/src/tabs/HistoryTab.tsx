@@ -39,7 +39,7 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
           style={{
             backgroundColor: 'var(--bg-card)',
             borderColor: 'var(--border-subtle)',
-            color: 'var(--accent-blue)',
+            color: 'var(--accent-primary)',
           }}
         >
           <HelpCircle className="w-4 h-4" />
@@ -89,7 +89,7 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
           <Calendar className="w-8 h-8 mx-auto opacity-40" />
           <div className="text-sm font-semibold">No workouts logged yet</div>
           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-            Complete a workout or import your workout CSV in Settings to see your personal training history.
+            Complete a workout or import a workout CSV in Settings to see your personal training history.
           </p>
         </div>
       ) : (

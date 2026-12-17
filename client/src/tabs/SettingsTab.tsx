@@ -269,7 +269,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
           style={{
             backgroundColor: 'var(--bg-card)',
             borderColor: 'var(--border-subtle)',
-            color: 'var(--accent-blue)',
+            color: 'var(--accent-primary)',
           }}
         >
           <HelpCircle className="w-4 h-4" />
@@ -288,7 +288,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
         >
           {/* Header */}
           <div className="flex items-start gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#0A84FF]/15 text-[#0A84FF] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-9 h-9 rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center shrink-0 mt-0.5">
               <Cloud className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -296,7 +296,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 Zero-Server AI Sync (Google Drive → Gemini, Claude, ChatGPT)
               </div>
               <div className="text-[11px] leading-snug mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                Auto-syncs an <strong style={{ color: 'var(--text-primary)' }}>KILO — Workouts</strong> Google Sheet in your Drive with zero backend hosting.
+                Auto-syncs a <strong style={{ color: 'var(--text-primary)' }}>KILO — Workouts</strong> Google Sheet in your Drive with zero backend hosting.
               </div>
             </div>
           </div>
@@ -305,7 +305,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
           <button
             type="button"
             onClick={handleCopyAiSummary}
-            className="w-full py-2.5 px-3 rounded-xl bg-[#0A84FF] hover:bg-[#1E90FF] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 px-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
           >
             {copiedSummary ? <Check className="w-4 h-4" /> : <FileText className="w-4 h-4" />}
             <span>
@@ -321,7 +321,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             style={{ backgroundColor: 'var(--bg-elevated)' }}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-[#0A84FF] inline-flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-[#FF5A1F] inline-flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> Ask Gemini Directly
               </span>
               <button
@@ -332,7 +332,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                     setTimeout(() => setCopiedPrompt(false), 2000);
                   })
                 }
-                className="text-[11px] font-semibold text-[#0A84FF] inline-flex items-center gap-1"
+                className="text-[11px] font-semibold text-[#FF5A1F] inline-flex items-center gap-1"
               >
                 {copiedPrompt ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedPrompt ? 'Copied' : 'Copy'}</span>
@@ -350,7 +350,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
               <button
                 type="button"
                 onClick={() => setShowClientIdConfig((v) => !v)}
-                className="text-[11px] font-semibold text-[#0A84FF]"
+                className="text-[11px] font-semibold text-[#FF5A1F]"
               >
                 {showClientIdConfig ? 'Hide Client ID' : 'Configure Client ID'}
               </button>
@@ -383,7 +383,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 className="flex-1 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
                 style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
               >
-                <RefreshCw className={`w-3.5 h-3.5 text-[#0A84FF] ${syncingDrive ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 text-[#FF5A1F] ${syncingDrive ? 'animate-spin' : ''}`} />
                 <span>
                   {syncingDrive
                     ? 'Syncing...'
@@ -397,8 +397,8 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                   href={driveState.spreadsheetUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1 text-[#0A84FF]"
-                  style={{ backgroundColor: 'rgba(10, 132, 255, 0.14)' }}
+                  className="px-3 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1 text-[#FF5A1F]"
+                  style={{ backgroundColor: 'rgba(255, 90, 31, 0.14)' }}
                 >
                   <span>Sheet</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -428,7 +428,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                     onChange={(e) =>
                       setDriveState(saveGoogleDriveSyncState({ autoSyncEnabled: e.target.checked }))
                     }
-                    className="accent-[#0A84FF]"
+                    className="accent-[#FF5A1F]"
                   />
                 </label>
               </div>
@@ -468,7 +468,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                   onClick={() => onUpdateSettings({ weightUnit: u })}
                   className="px-3 py-1 rounded-md text-xs font-semibold uppercase"
                   style={{
-                    backgroundColor: settings.weightUnit === u ? '#0A84FF' : 'transparent',
+                    backgroundColor: settings.weightUnit === u ? '#FF5A1F' : 'transparent',
                     color: settings.weightUnit === u ? '#ffffff' : 'var(--text-secondary)',
                   }}
                 >
@@ -489,7 +489,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                   onClick={() => onUpdateSettings({ distanceUnit: u })}
                   className="px-3 py-1 rounded-md text-xs font-semibold"
                   style={{
-                    backgroundColor: settings.distanceUnit === u ? '#0A84FF' : 'transparent',
+                    backgroundColor: settings.distanceUnit === u ? '#FF5A1F' : 'transparent',
                     color: settings.distanceUnit === u ? '#ffffff' : 'var(--text-secondary)',
                   }}
                 >
@@ -507,7 +507,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
               onChange={(e) =>
                 onUpdateSettings({ defaultRestTimerSeconds: parseInt(e.target.value, 10) })
               }
-              className="text-sm font-semibold bg-transparent outline-none text-[#0A84FF]"
+              className="text-sm font-semibold bg-transparent outline-none text-[#FF5A1F]"
             >
               {REST_TIMER_PRESETS.map((p) => (
                 <option key={p.seconds} value={p.seconds}>
@@ -532,7 +532,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
               type="checkbox"
               checked={settings.rpeTracking}
               onChange={(e) => onUpdateSettings({ rpeTracking: e.target.checked })}
-              className="w-5 h-5 accent-[#0A84FF]"
+              className="w-5 h-5 accent-[#FF5A1F]"
             />
           </label>
 
@@ -545,7 +545,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 onClick={() => onUpdateSettings({ theme: 'dark' })}
                 className="px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1"
                 style={{
-                  backgroundColor: settings.theme === 'dark' ? '#0A84FF' : 'transparent',
+                  backgroundColor: settings.theme === 'dark' ? '#FF5A1F' : 'transparent',
                   color: settings.theme === 'dark' ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -556,7 +556,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 onClick={() => onUpdateSettings({ theme: 'light' })}
                 className="px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1"
                 style={{
-                  backgroundColor: settings.theme === 'light' ? '#0A84FF' : 'transparent',
+                  backgroundColor: settings.theme === 'light' ? '#FF5A1F' : 'transparent',
                   color: settings.theme === 'light' ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -578,7 +578,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 60-second spotlight walkthrough of logging &amp; AI sync
               </div>
             </div>
-            <span className="text-xs font-semibold text-[#0A84FF]">Start</span>
+            <span className="text-xs font-semibold text-[#FF5A1F]">Start</span>
           </button>
         </div>
       </section>
@@ -602,10 +602,10 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
           <button
             type="button"
             onClick={onOpenMigrationWizard}
-            className="w-full py-3 rounded-xl bg-[#0A84FF] hover:bg-[#1E90FF] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#FF703B] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
           >
             <FileSpreadsheet className="w-4 h-4" />
-            <span>Migrate from KILO (Guided Wizard)</span>
+            <span>Import Workout CSV (Guided Wizard)</span>
           </button>
 
           <button
@@ -615,8 +615,8 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             className="w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
             style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
           >
-            <Upload className="w-3.5 h-3.5 text-[#0A84FF]" />
-            <span>{importing ? 'Importing workout CSV...' : 'Quick Upload CSV File'}</span>
+            <Upload className="w-3.5 h-3.5 text-[#FF5A1F]" />
+            <span>{importing ? 'Importing Workout CSV...' : 'Quick Upload CSV File'}</span>
           </button>
 
           {importResult && (
@@ -639,12 +639,12 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             <button
               type="button"
               onClick={() =>
-                triggerDownload(api.exportWorkoutCsv(), 'kilo-export.csv', 'text/csv;charset=utf-8')
+                triggerDownload(api.exportWorkoutCsv(), 'kilo-workouts.csv', 'text/csv;charset=utf-8')
               }
               className="py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
               style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
             >
-              <Download className="w-3.5 h-3.5 text-[#0A84FF]" />
+              <Download className="w-3.5 h-3.5 text-[#FF5A1F]" />
               <span>Export CSV</span>
             </button>
             <button
@@ -652,14 +652,14 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
               onClick={() =>
                 triggerDownload(
                   api.exportAllJson(),
-                  'kilo-export.json',
+                  'kilo-backup.json',
                   'application/json;charset=utf-8'
                 )
               }
               className="py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
               style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
             >
-              <Download className="w-3.5 h-3.5 text-[#0A84FF]" />
+              <Download className="w-3.5 h-3.5 text-[#FF5A1F]" />
               <span>Export JSON</span>
             </button>
           </div>
@@ -709,7 +709,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveCustomServer}
-                  className="px-3 py-2 rounded-xl bg-[#0A84FF] text-white text-xs font-semibold shrink-0"
+                  className="px-3 py-2 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold shrink-0"
                 >
                   Save
                 </button>
@@ -725,7 +725,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl"
                 style={{ backgroundColor: 'var(--bg-input)' }}
               >
-                <code className="text-xs font-mono truncate text-[#0A84FF]">{mcpEndpoint}</code>
+                <code className="text-xs font-mono truncate text-[#FF5A1F]">{mcpEndpoint}</code>
                 <button
                   type="button"
                   onClick={() =>
@@ -734,7 +734,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                       setTimeout(() => setCopiedUrl(false), 2000);
                     })
                   }
-                  className="px-2.5 py-1 rounded-lg bg-[#0A84FF] text-white text-xs font-semibold flex items-center gap-1 shrink-0"
+                  className="px-2.5 py-1 rounded-lg bg-[#FF5A1F] text-white text-xs font-semibold flex items-center gap-1 shrink-0"
                 >
                   {copiedUrl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedUrl ? 'Copied' : 'Copy'}</span>
@@ -754,7 +754,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                       onClick={() => setSetupTab(t.id)}
                       className="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                       style={{
-                        backgroundColor: active ? '#0A84FF' : 'var(--bg-input)',
+                        backgroundColor: active ? '#FF5A1F' : 'var(--bg-input)',
                         color: active ? '#ffffff' : 'var(--text-secondary)',
                       }}
                     >
@@ -772,7 +772,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                   <ol className="space-y-1.5 list-decimal list-inside leading-relaxed">
                     <li>Open Google Gemini → Settings → Connected Apps → Add Custom App.</li>
                     <li>Paste the MCP URL above (leave Client ID &amp; Secret blank for OAuth 2.1 DCR).</li>
-                    <li>Approve access on your KILO screen.</li>
+                    <li>Approve access on your KILO authorization screen.</li>
                   </ol>
                 )}
                 {setupTab === 'claude' && (
@@ -803,7 +803,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                           setTimeout(() => setCopiedJson(false), 2000);
                         })
                       }
-                      className="w-full py-1.5 rounded-lg bg-[#0A84FF]/15 text-[#0A84FF] text-xs font-semibold flex items-center justify-center gap-1.5"
+                      className="w-full py-1.5 rounded-lg bg-[#FF5A1F]/15 text-[#FF5A1F] text-xs font-semibold flex items-center justify-center gap-1.5"
                     >
                       {copiedJson ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedJson ? 'Copied JSON Config' : 'Copy JSON Config'}</span>
@@ -816,7 +816,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             {/* Personal API Keys */}
             <div className="pt-3 border-t space-y-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-[#0A84FF]" />
+                <KeyRound className="w-3.5 h-3.5 text-[#FF5A1F]" />
                 <span className="text-xs font-semibold">Personal API Keys ({mcpKeys.length})</span>
               </div>
               <form onSubmit={handleGenerateKey} className="flex items-center gap-2">
@@ -831,7 +831,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 <button
                   type="submit"
                   disabled={generatingKey || !newKeyName.trim()}
-                  className="px-3 py-2 rounded-xl bg-[#0A84FF] text-white text-xs font-semibold flex items-center gap-1 shrink-0 disabled:opacity-50"
+                  className="px-3 py-2 rounded-xl bg-[#FF5A1F] text-white text-xs font-semibold flex items-center gap-1 shrink-0 disabled:opacity-50"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{generatingKey ? '...' : 'Generate'}</span>

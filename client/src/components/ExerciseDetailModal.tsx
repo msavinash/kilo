@@ -22,7 +22,7 @@ interface LineChartProps {
   color?: string;
 }
 
-const MiniLineChart: React.FC<LineChartProps> = ({ title, unit, points, color = '#0A84FF' }) => {
+const MiniLineChart: React.FC<LineChartProps> = ({ title, unit, points, color = '#FF5A1F' }) => {
   if (points.length === 0) {
     return (
       <div
@@ -148,7 +148,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
         className="flex items-center gap-3 px-4 py-3 border-b pt-safe shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        <button type="button" onClick={onClose} className="p-1 -ml-1 text-[#0A84FF]">
+        <button type="button" onClick={onClose} className="p-1 -ml-1 text-[#FF5A1F]">
           <ChevronLeft className="w-6 h-6" />
         </button>
         <ExerciseThumbnail
@@ -183,8 +183,8 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
             onClick={() => setTab(t.id)}
             className="py-2.5 text-xs font-semibold border-b-2 transition-colors"
             style={{
-              borderColor: tab === t.id ? 'var(--accent-blue)' : 'transparent',
-              color: tab === t.id ? 'var(--accent-blue)' : 'var(--text-secondary)',
+              borderColor: tab === t.id ? 'var(--accent-primary)' : 'transparent',
+              color: tab === t.id ? 'var(--accent-primary)' : 'var(--text-secondary)',
             }}
           >
             {t.label}
@@ -206,7 +206,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
             <MiniLineChart
               title="Heaviest Weight"
               unit={unit}
-              color="#0A84FF"
+              color="#FF5A1F"
               points={chartPoints
                 .filter((p) => (p.heaviestWeightKg || 0) > 0)
                 .map((p) => ({ date: p.date, value: kgToDisplay(p.heaviestWeightKg, unit) || 0 }))}
@@ -297,7 +297,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
               <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                 <div className="py-2.5 flex items-center justify-between text-sm">
                   <span style={{ color: 'var(--text-secondary)' }}>Heaviest Weight</span>
-                  <span className="font-bold tabular-nums text-[#0A84FF]">
+                  <span className="font-bold tabular-nums text-[#FF5A1F]">
                     {stats?.bestWeightKg ? formatWeight(stats.bestWeightKg, unit) : '—'}
                   </span>
                 </div>
@@ -321,7 +321,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
               style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
             >
               <div className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                <TrendingUp className="w-4 h-4 text-[#0A84FF]" />
+                <TrendingUp className="w-4 h-4 text-[#FF5A1F]" />
                 <span>All-Time Logged</span>
               </div>
               <div className="text-xs font-semibold tabular-nums">

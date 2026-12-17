@@ -1192,7 +1192,7 @@ export function getWorkoutStatsSummary(days = 30): WorkoutStatsSummary {
 }
 
 // ============================================================
-// kilo CSV IMPORT & EXPORT
+// WORKOUT CSV IMPORT & EXPORT
 // ============================================================
 
 function parseCsvRows(csvText: string): string[][] {
@@ -1254,7 +1254,7 @@ function parseWorkoutTimestamp(raw: string): string {
   if (!Number.isNaN(parsed.getTime())) {
     return parsed.toISOString();
   }
-  // KILO format example: "12 May 2024, 10:30"
+  // Human-readable timestamp example: "12 May 2024, 10:30"
   const normalized = trimmed.replace(',', '');
   const parsed2 = new Date(normalized);
   if (!Number.isNaN(parsed2.getTime())) {
@@ -1366,7 +1366,7 @@ export function importWorkoutCsv(csvText: string): CsvImportResult {
       workoutMap.set(workoutKey, wGroup);
     }
 
-    // Group consecutive sets of the same exercise (matching workout CSV export ordering)
+    // Group consecutive sets of the same exercise (grouping consecutive sets per exercise)
     const lastEx = wGroup.exercises[wGroup.exercises.length - 1];
     const exKey = `${exerciseName}||${supersetId ?? ''}||${notes}`;
     let targetEx = lastEx && lastEx.key === exKey ? lastEx : undefined;

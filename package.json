@@ -2,7 +2,7 @@
   "name": "kilo",
   "version": "1.0.0",
   "private": true,
-  "description": "Open-source 1:1 personal KILO workout tracker with Google Gemini MCP support",
+  "description": "KILO — Local-first personal strength & biomechanics ledger with Google Drive AI Sync and Universal MCP",
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix client run build && npm --prefix server run build",
