@@ -1,10 +1,19 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Model, { IExerciseData, Muscle } from 'react-body-highlighter';
-import { Play, Pause, ExternalLink, Activity, Image as ImageIcon, User, Gauge } from 'lucide-react';
-import { Exercise } from '../types';
 import {
-  WgerMediaResult,
-  fetchWgerExerciseMedia,
+  Play,
+  Pause,
+  ExternalLink,
+  Video,
+  User,
+  Gauge,
+  AlertTriangle,
+  Bone,
+  BookOpen,
+} from 'lucide-react';
+import { Exercise } from '../types';
+import { getBiomechanicsForExercise } from '../services/biomechanicsData';
+import {
   getMuscleWikiUrl,
   getVerifiedExerciseMedia,
   getYouTubeFormUrl,
@@ -127,6 +136,8 @@ export const AnatomicalMuscleMap: React.FC<AnatomicalMuscleMapProps> = ({
   );
 };
 
+type PhaseKey = 'eccentric' | 'stretchPeak' | 'concentric';
+
 interface ExerciseAnimationProps {
   exercise: Exercise;
   theme?: 'dark' | 'light';
@@ -138,108 +149,137 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
   theme = 'dark',
   compact = false,
 }) => {
+  const biomech = useMemo(() => getBiomechanicsForExercise(exercise), [exercise]);
   const media = useMemo(() => getVerifiedExerciseMedia(exercise), [exercise]);
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(true);
   const [slowMo, setSlowMo] = useState(false);
-  const [frameIdx, setFrameIdx] = useState(0);
-  const [loadedFrames, setLoadedFrames] = useState<Record<number, boolean>>({});
-  const [imgError, setImgError] = useState(false);
-  const [viewMode, setViewMode] = useState<'demo' | 'muscles' | 'wger'>('demo');
-  const [wgerMedia, setWgerMedia] = useState<WgerMediaResult | null>(null);
+  const [duration, setDuration] = useState(3.6);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [viewMode, setViewMode] = useState<'video' | 'muscles'>('video');
 
-  // Reset frame state when exercise changes
+  // Reset player state on exercise change
   useEffect(() => {
-    setFrameIdx(0);
-    setLoadedFrames({});
-    setImgError(false);
     setPlaying(true);
-  }, [exercise.id]);
-
-  // Animate between Start (0.jpg) and Peak Contraction (1.jpg)
-  useEffect(() => {
-    if (!playing || media.frames.length < 2) return;
-    const intervalMs = slowMo ? 1700 : 950;
-    const id = window.setInterval(() => {
-      setFrameIdx((prev) => (prev + 1) % media.frames.length);
-    }, intervalMs);
-    return () => window.clearInterval(id);
-  }, [playing, slowMo, media.frames.length]);
-
-  // Lazily fetch Wger community photos when online
-  useEffect(() => {
-    if (compact) return;
-    let active = true;
-    fetchWgerExerciseMedia(exercise.name).then((res) => {
-      if (active && res) setWgerMedia(res);
-    });
-    return () => {
-      active = false;
-    };
-  }, [exercise.name, compact]);
-
-  const hasPhotos = media.frames.length > 0 && !imgError;
-
-  const renderDemoViewport = (heightClass: string) => {
-    if (!hasPhotos) {
-      return (
-        <div
-          className="rounded-xl p-4 border"
-          style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
-        >
-          <AnatomicalMuscleMap
-            primaryMuscle={exercise.muscleGroup}
-            secondaryMuscles={exercise.secondaryMuscles}
-            theme={theme}
-          />
-        </div>
-      );
+    setSlowMo(false);
+    setCurrentTime(0);
+    const v = videoRef.current;
+    if (v) {
+      v.playbackRate = 1;
+      v.currentTime = 0;
+      v.play().catch(() => {
+        // Autoplay might be blocked in rare environments
+      });
     }
+  }, [exercise.id, biomech.videoUrl]);
 
-    return (
-      <div
-        className={`relative w-full ${heightClass} rounded-xl overflow-hidden bg-[#111114] border`}
-        style={{ borderColor: 'var(--border-subtle)' }}
-      >
-        {/* Loading shimmer skeleton */}
-        {!loadedFrames[frameIdx] && (
-          <div className="absolute inset-0 animate-pulse bg-[#1C1C1E]" />
-        )}
+  // Sync playbackRate when slowMo toggles
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v) {
+      v.playbackRate = slowMo ? 0.5 : 1;
+    }
+  }, [slowMo]);
 
-        {/* Stacked frames for instant zero-flicker crossfade */}
-        {media.frames.map((src, idx) => (
-          <img
-            key={src}
-            src={src}
-            alt={`${exercise.name} — ${idx === 0 ? 'Start Position' : 'Peak Contraction'}`}
-            onLoad={() => setLoadedFrames((prev) => ({ ...prev, [idx]: true }))}
-            onError={() => {
-              if (idx === 0) setImgError(true);
-            }}
-            className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300"
-            style={{ opacity: frameIdx === idx ? 1 : 0 }}
-          />
-        ))}
-
-        {/* Top-left phase badge */}
-        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[11px] font-semibold text-white">
-          {frameIdx === 0 ? 'Start Position' : 'Peak Contraction'}
-        </div>
-
-        {/* Top-right Play/Pause button */}
-        {media.frames.length > 1 && (
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? 'Pause animation' : 'Play animation'}
-            className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-[11px] font-semibold inline-flex items-center gap-1"
-          >
-            {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-            <span>{playing ? 'Pause' : 'Play'}</span>
-          </button>
-        )}
-      </div>
-    );
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().catch(() => {});
+      setPlaying(true);
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
   };
+
+  const seekToFraction = (fraction: number, pauseAfter = true) => {
+    const v = videoRef.current;
+    if (!v) return;
+    const dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : duration;
+    const nextTime = Math.max(0, Math.min(dur, dur * fraction));
+    v.currentTime = nextTime;
+    setCurrentTime(nextTime);
+    if (pauseAfter) {
+      v.pause();
+      setPlaying(false);
+    }
+  };
+
+  const handleScrub = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = parseFloat(e.target.value);
+    const v = videoRef.current;
+    if (v && Number.isFinite(val)) {
+      v.currentTime = val;
+      setCurrentTime(val);
+    }
+  };
+
+  const activePhase: PhaseKey = useMemo(() => {
+    const frac = duration > 0 ? currentTime / duration : 0;
+    if (frac < 0.38) return 'eccentric';
+    if (frac < 0.62) return 'stretchPeak';
+    return 'concentric';
+  }, [currentTime, duration]);
+
+  const activePhaseCue =
+    activePhase === 'eccentric'
+      ? biomech.phases.eccentric
+      : activePhase === 'stretchPeak'
+        ? biomech.phases.isometric
+        : biomech.phases.concentric;
+
+  const renderVideoStage = (heightClass: string) => (
+    <div
+      className={`relative w-full ${heightClass} rounded-xl overflow-hidden bg-[#0D1117] border flex items-center justify-center`}
+      style={{ borderColor: 'var(--border-subtle)' }}
+    >
+      <video
+        ref={videoRef}
+        src={biomech.videoUrl}
+        poster={biomech.posterUrl}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        onLoadedMetadata={(e) => {
+          const v = e.currentTarget;
+          if (Number.isFinite(v.duration) && v.duration > 0) {
+            setDuration(v.duration);
+          }
+          v.playbackRate = slowMo ? 0.5 : 1;
+        }}
+        onTimeUpdate={(e) => {
+          setCurrentTime(e.currentTarget.currentTime);
+        }}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="w-full h-full object-contain bg-[#0D1117]"
+      />
+
+      {/* Top-left Phase Indicator */}
+      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[11px] font-semibold text-[#64D2FF] pointer-events-none">
+        {activePhase === 'eccentric'
+          ? 'Eccentric'
+          : activePhase === 'stretchPeak'
+            ? 'Stretch / Peak'
+            : 'Concentric'}
+      </div>
+
+      {/* Top-right Play / Pause */}
+      <button
+        type="button"
+        onClick={togglePlay}
+        aria-label={playing ? 'Pause video' : 'Play video'}
+        className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-[11px] font-semibold inline-flex items-center gap-1"
+      >
+        {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+        <span>{playing ? 'Pause' : 'Play'}</span>
+      </button>
+    </div>
+  );
 
   if (compact) {
     return (
@@ -247,7 +287,7 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
         className="rounded-2xl border p-3 space-y-2"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        {renderDemoViewport('h-44')}
+        {renderVideoStage('h-48')}
       </div>
     );
   }
@@ -258,15 +298,15 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
       <div className="flex items-center gap-1.5">
         <button
           type="button"
-          onClick={() => setViewMode('demo')}
+          onClick={() => setViewMode('video')}
           className="flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
           style={{
-            backgroundColor: viewMode === 'demo' ? '#0A84FF' : 'var(--bg-card)',
-            color: viewMode === 'demo' ? '#ffffff' : 'var(--text-secondary)',
+            backgroundColor: viewMode === 'video' ? '#0A84FF' : 'var(--bg-card)',
+            color: viewMode === 'video' ? '#ffffff' : 'var(--text-secondary)',
           }}
         >
-          <Activity className="w-3.5 h-3.5" />
-          <span>Demo</span>
+          <Video className="w-3.5 h-3.5" />
+          <span>Motion Video</span>
         </button>
         <button
           type="button"
@@ -280,20 +320,6 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           <User className="w-3.5 h-3.5" />
           <span>Muscle Map</span>
         </button>
-        {wgerMedia && wgerMedia.images.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setViewMode('wger')}
-            className="flex-1 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
-            style={{
-              backgroundColor: viewMode === 'wger' ? '#0A84FF' : 'var(--bg-card)',
-              color: viewMode === 'wger' ? '#ffffff' : 'var(--text-secondary)',
-            }}
-          >
-            <ImageIcon className="w-3.5 h-3.5" />
-            <span>Wger Photos</span>
-          </button>
-        )}
       </div>
 
       {/* Main Stage Card */}
@@ -301,108 +327,233 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
         className="rounded-2xl border p-3.5 space-y-3"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
-        {viewMode === 'demo' && (
+        {viewMode === 'video' ? (
           <>
-            {renderDemoViewport('h-56')}
+            {renderVideoStage('h-64')}
 
-            {/* Frame & Speed Controls */}
-            {hasPhotos && media.frames.length > 1 && (
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPlaying(false);
-                      setFrameIdx(0);
-                    }}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors"
-                    style={{
-                      backgroundColor: frameIdx === 0 ? '#0A84FF' : 'var(--bg-input)',
-                      color: frameIdx === 0 ? '#ffffff' : 'var(--text-secondary)',
-                    }}
-                  >
-                    Start
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPlaying(false);
-                      setFrameIdx(1);
-                    }}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors"
-                    style={{
-                      backgroundColor: frameIdx === 1 ? '#0A84FF' : 'var(--bg-input)',
-                      color: frameIdx === 1 ? '#ffffff' : 'var(--text-secondary)',
-                    }}
-                  >
-                    End
-                  </button>
+            {/* Interactive Scrub Bar */}
+            <div className="space-y-2">
+              <input
+                type="range"
+                min={0}
+                max={duration || 3.6}
+                step={0.05}
+                value={Math.min(currentTime, duration || 3.6)}
+                onChange={handleScrub}
+                aria-label="Scrub movement timeline"
+                className="w-full h-1.5 rounded-lg accent-[#0A84FF] cursor-pointer"
+              />
+
+              {/* Phase Inspection Pills + Slow-Mo Toggle */}
+              <div className="flex items-center justify-between gap-1.5">
+                <div className="flex items-center gap-1 flex-wrap">
+                  {(
+                    [
+                      { key: 'eccentric', label: 'Eccentric', frac: biomech.phaseTimestamps.eccentric },
+                      { key: 'stretchPeak', label: 'Stretch / Peak', frac: biomech.phaseTimestamps.stretchPeak },
+                      { key: 'concentric', label: 'Concentric', frac: biomech.phaseTimestamps.concentric },
+                    ] as const
+                  ).map((p) => {
+                    const isActive = activePhase === p.key;
+                    return (
+                      <button
+                        key={p.key}
+                        type="button"
+                        onClick={() => seekToFraction(p.frac, true)}
+                        className="px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors"
+                        style={{
+                          backgroundColor: isActive ? '#0A84FF' : 'var(--bg-input)',
+                          color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {p.label}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setSlowMo((s) => !s)}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1"
-                  style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
+                  aria-label="Toggle slow motion speed"
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 shrink-0"
+                  style={{
+                    backgroundColor: slowMo ? 'rgba(10, 132, 255, 0.2)' : 'var(--bg-input)',
+                    color: slowMo ? '#0A84FF' : 'var(--text-primary)',
+                  }}
                 >
                   <Gauge className="w-3.5 h-3.5 text-[#0A84FF]" />
                   <span>{slowMo ? '0.5x' : '1x'}</span>
                 </button>
               </div>
-            )}
 
-            {/* Real Anatomical Muscle Map directly below Demo */}
-            <div className="pt-3 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+              {/* Active Phase Biomechanical Cue */}
               <div
-                className="text-xs font-semibold mb-2"
-                style={{ color: 'var(--text-secondary)' }}
+                className="rounded-xl px-3 py-2 text-xs leading-relaxed"
+                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
               >
-                Target Muscles
+                <span className="font-semibold text-[#0A84FF]">
+                  {activePhase === 'eccentric'
+                    ? 'Eccentric: '
+                    : activePhase === 'stretchPeak'
+                      ? 'Stretch / Peak: '
+                      : 'Concentric: '}
+                </span>
+                {activePhaseCue}
               </div>
-              <AnatomicalMuscleMap
-                primaryMuscle={exercise.muscleGroup}
-                secondaryMuscles={exercise.secondaryMuscles}
-                theme={theme}
-              />
             </div>
           </>
-        )}
-
-        {viewMode === 'muscles' && (
+        ) : (
           <AnatomicalMuscleMap
             primaryMuscle={exercise.muscleGroup}
             secondaryMuscles={exercise.secondaryMuscles}
             theme={theme}
           />
         )}
-
-        {viewMode === 'wger' && wgerMedia && (
-          <div className="space-y-2.5">
-            <div className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-              Community photos via open-source Wger ({wgerMedia.matchedName})
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {wgerMedia.images.map((src, i) => (
-                <img
-                  key={i}
-                  src={src}
-                  alt={`${exercise.name} photo ${i + 1}`}
-                  className="w-full h-36 object-contain rounded-xl bg-white p-1.5"
-                  loading="lazy"
-                />
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Exercise-Specific Step-by-Step Instructions */}
+      {/* Joint & Muscle Biomechanics Card */}
+      <div
+        className="rounded-2xl border p-4 space-y-4"
+        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+      >
+        {/* Pattern Metadata Header */}
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-[#0A84FF] inline-flex items-center gap-1.5">
+              <Bone className="w-3.5 h-3.5" />
+              <span>Joint &amp; Muscle Biomechanics</span>
+            </div>
+            <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+              {biomech.title} · {biomech.planeOfMotion} · {biomech.chainType}
+            </div>
+          </div>
+        </div>
+
+        {/* Joint Articulations */}
+        <div className="space-y-2">
+          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+            Joint Articulations
+          </div>
+          <div className="space-y-2">
+            {biomech.joints.map((j, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl px-3 py-2.5 space-y-0.5"
+                style={{ backgroundColor: 'var(--bg-elevated)' }}
+              >
+                <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  {j.joint}{' '}
+                  <span className="font-normal text-[#64D2FF]">· {j.movement}</span>
+                </div>
+                <div className="text-[11px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                  {j.rangeCue}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Muscle Roles */}
+        <div className="space-y-2 pt-1 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+            Muscle Roles
+          </div>
+          <div className="space-y-2 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                Agonist
+              </span>
+              {biomech.muscles.agonist.map((m) => (
+                <span
+                  key={m}
+                  className="px-2 py-0.5 rounded-md font-semibold text-white bg-[#0A84FF]"
+                >
+                  {m}
+                </span>
+              ))}
+            </div>
+            {biomech.muscles.synergist.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                  Synergist
+                </span>
+                {biomech.muscles.synergist.map((m) => (
+                  <span
+                    key={m}
+                    className="px-2 py-0.5 rounded-md font-semibold bg-[#64D2FF]/15 text-[#64D2FF]"
+                  >
+                    {m}
+                  </span>
+                ))}
+              </div>
+            )}
+            {biomech.muscles.stabilizer.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-semibold w-16 shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                  Stabilizer
+                </span>
+                {biomech.muscles.stabilizer.map((m) => (
+                  <span
+                    key={m}
+                    className="px-2 py-0.5 rounded-md font-medium"
+                    style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-secondary)' }}
+                  >
+                    {m}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Avoid (Common Faults) */}
+        <div className="space-y-2 pt-1 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#FF9F0A] inline-flex items-center gap-1.5">
+            <AlertTriangle className="w-3.5 h-3.5" />
+            <span>Avoid (Common Faults)</span>
+          </div>
+          <ul className="space-y-1.5 text-xs leading-relaxed">
+            {biomech.commonFaults.map((fault, i) => (
+              <li key={i} className="flex items-start gap-2" style={{ color: 'var(--text-secondary)' }}>
+                <span className="text-[#FF9F0A] font-bold">•</span>
+                <span>{fault}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Source Attribution Pill */}
+        <div className="pt-2 border-t flex items-center gap-1.5 text-[10px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-tertiary)' }}>
+          <BookOpen className="w-3 h-3 shrink-0" />
+          <span>Sources: {biomech.sources.join(' · ')}</span>
+        </div>
+      </div>
+
+      {/* Anatomical Muscle Map Card (visible right below in Video mode too) */}
+      {viewMode === 'video' && (
+        <div
+          className="rounded-2xl border p-4 space-y-2"
+          style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
+        >
+          <div className="text-xs font-bold uppercase tracking-wider text-[#0A84FF]">
+            Anatomical Muscle Map
+          </div>
+          <AnatomicalMuscleMap
+            primaryMuscle={exercise.muscleGroup}
+            secondaryMuscles={exercise.secondaryMuscles}
+            theme={theme}
+          />
+        </div>
+      )}
+
+      {/* Exercise-Specific Step-by-Step Instructions + External Links */}
       <div
         className="rounded-2xl border p-4 space-y-3"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="text-xs font-bold uppercase tracking-wider text-[#0A84FF]">
-          Instructions
+          Step-by-Step Instructions
         </div>
         <ol className="space-y-2.5 text-xs leading-relaxed">
           {media.instructions.map((stepText, idx) => (
@@ -415,7 +566,6 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
           ))}
         </ol>
 
-        {/* External Reference Links */}
         <div
           className="grid grid-cols-2 gap-2 pt-2 border-t"
           style={{ borderColor: 'var(--border-subtle)' }}

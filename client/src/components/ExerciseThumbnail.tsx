@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
-import { getVerifiedExerciseThumbnail } from '../services/exerciseMedia';
+import { getBiomechanicsPosterUrl } from '../services/biomechanicsData';
 import { MuscleBadge } from './MuscleBadge';
 
 interface ExerciseThumbnailProps {
   exerciseName: string;
   muscleGroup?: string;
+  isCustom?: boolean;
   size?: 'sm' | 'md' | 'lg';
 }
 
 export const ExerciseThumbnail: React.FC<ExerciseThumbnailProps> = ({
   exerciseName,
   muscleGroup = 'Other',
+  isCustom = false,
   size = 'md',
 }) => {
-  const src = getVerifiedExerciseThumbnail(exerciseName);
+  const src = getBiomechanicsPosterUrl(exerciseName, muscleGroup, isCustom);
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -25,7 +27,7 @@ export const ExerciseThumbnail: React.FC<ExerciseThumbnailProps> = ({
 
   return (
     <div
-      className={`${dim} shrink-0 overflow-hidden border bg-[#1C1C1E] flex items-center justify-center`}
+      className={`${dim} shrink-0 overflow-hidden border bg-[#0D1117] flex items-center justify-center`}
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <img
