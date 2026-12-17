@@ -15,6 +15,7 @@ import {
 import { api } from '../api';
 import { CsvImportPreview, ImportResult } from '../types';
 import { formatDateHeader } from '../utils';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface CsvImportWizardProps {
   onClose: () => void;
@@ -53,6 +54,13 @@ export const CsvImportWizard: React.FC<CsvImportWizardProps> = ({
   onGoToWorkout,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  useBackHandler(true, () => {
+    if (step === 2) {
+      setStep(1);
+    } else {
+      onClose();
+    }
+  });
   const [csvText, setCsvText] = useState('');
   const [fileName, setFileName] = useState('');
   const [showPaste, setShowPaste] = useState(false);

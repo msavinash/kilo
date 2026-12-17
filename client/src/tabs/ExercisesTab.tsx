@@ -3,6 +3,7 @@ import { Search, Plus, X, ChevronRight, HelpCircle } from 'lucide-react';
 import { Exercise, ExerciseType } from '../types';
 import { EQUIPMENT_LIST, MUSCLE_GROUPS } from '../utils';
 import { ExerciseThumbnail } from '../components/ExerciseThumbnail';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface ExercisesTabProps {
   exercises: Exercise[];
@@ -37,6 +38,7 @@ export const ExercisesTab: React.FC<ExercisesTabProps> = ({
   const [muscle, setMuscle] = useState('All');
   const [equipment, setEquipment] = useState('All');
   const [showCreate, setShowCreate] = useState(false);
+  useBackHandler(showCreate, () => setShowCreate(false));
 
   const [newName, setNewName] = useState('');
   const [newMuscle, setNewMuscle] = useState('Chest');

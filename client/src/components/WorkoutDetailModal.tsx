@@ -9,6 +9,7 @@ import {
   formatWeight,
 } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface WorkoutDetailModalProps {
   workout: Workout;
@@ -33,6 +34,8 @@ export const WorkoutDetailModal: React.FC<WorkoutDetailModalProps> = ({
   const [savingMeta, setSavingMeta] = useState(false);
   const [savedRoutineMsg, setSavedRoutineMsg] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  useBackHandler(true, onClose);
+  useBackHandler(confirmDelete, () => setConfirmDelete(false));
 
   const unit = settings.weightUnit;
 

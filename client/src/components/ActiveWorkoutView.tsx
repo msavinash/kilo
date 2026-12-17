@@ -43,6 +43,7 @@ import { api } from '../api';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExercisePickerModal } from './ExercisePickerModal';
 import { ExerciseDetailModal } from './ExerciseDetailModal';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface ActiveWorkoutViewProps {
   workout: ActiveWorkoutState;
@@ -103,6 +104,10 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
   } | null>(null);
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
   const [showFinishScreen, setShowFinishScreen] = useState(false);
+
+  useBackHandler(true, onMinimize);
+  useBackHandler(showFinishScreen, () => setShowFinishScreen(false));
+  useBackHandler(showDiscardConfirm, () => setShowDiscardConfirm(false));
 
   // Finish screen fields
   const [finishTitle, setFinishTitle] = useState(workout.title);

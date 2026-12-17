@@ -26,6 +26,7 @@ import { TutorialOverlay } from './components/TutorialOverlay';
 import { CsvImportWizard } from './components/CsvImportWizard';
 import { TOUR_STEPS } from './tour/steps';
 import { autoSyncToGoogleDriveIfConnected } from './services/googleDriveSync';
+import { useBackHandler } from './hooks/useBackHandler';
 
 const ACTIVE_WORKOUT_STORAGE_KEY = 'kilo_active_workout_v1';
 const TOUR_DISMISSED_KEY = 'kilo_tour_dismissed_v1';
@@ -54,6 +55,30 @@ function loadSavedActiveWorkout(): ActiveWorkoutState | null {
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('workout');
+  const [tabStack, setTabStack] = useState<TabId[]>([]);
+
+  const handleSelectTab = useCallback((nextTab: TabId) => {
+    setActiveTab((currentTab) => {
+      if (nextTab === currentTab) return currentTab;
+      if (nextTab === 'workout') {
+        setTabStack([]);
+      } else {
+        setTabStack((prev) => [...prev.filter((t) => t !== nextTab), currentTab]);
+      }
+      return nextTab;
+    });
+  }, []);
+
+  const handlePopTab = useCallback(() => {
+    setTabStack((prev) => {
+      if (prev.length === 0) return prev;
+      const previousTab = prev[prev.length - 1];
+      setActiveTab(previousTab);
+      return prev.slice(0, -1);
+    });
+  }, []);
+
+  useBackHandler(tabStack.length, handlePopTab);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [folders, setFolders] = useState<RoutineFolder[]>([]);
@@ -354,7 +379,7 @@ export const App: React.FC = () => {
     setActiveWorkout(null);
     setRestTimer(null);
     await refreshAll();
-    setActiveTab('history');
+    handleSelectTab('history');
     void autoSyncToGoogleDriveIfConnected();
   };
 
@@ -382,6 +407,8 @@ export const App: React.FC = () => {
     dismissWelcome();
     setTourStep(null);
   }, [dismissWelcome]);
+
+  useBackHandler(tourStep !== null, handleExitTutorial);
 
   // Auto-advance interactive tutorial steps on real user actions
   useEffect(() => {
@@ -740,7 +767,7 @@ export const App: React.FC = () => {
       {/* Bottom Navigation + Minimized Active Workout Banner */}
       <BottomNav
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         minimizedWorkout={
           hasMinimizedWorkout && activeWorkout
             ? {
@@ -826,8 +853,8 @@ export const App: React.FC = () => {
         <CsvImportWizard
           onClose={() => setShowMigrationWizard(false)}
           onImported={refreshAll}
-          onGoToHistory={() => setActiveTab('history')}
-          onGoToWorkout={() => setActiveTab('workout')}
+          onGoToHistory={() => handleSelectTab('history')}
+          onGoToWorkout={() => handleSelectTab('workout')}
         />
       )}
 

@@ -3,6 +3,7 @@ import { Search, X, Plus, Check } from 'lucide-react';
 import { Exercise, ExerciseType } from '../types';
 import { EQUIPMENT_LIST, MUSCLE_GROUPS } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface ExercisePickerModalProps {
   exercises: Exercise[];
@@ -42,6 +43,8 @@ export const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
 
   // Custom exercise form
   const [showCreate, setShowCreate] = useState(false);
+  useBackHandler(true, onClose);
+  useBackHandler(showCreate, () => setShowCreate(false));
   const [newName, setNewName] = useState('');
   const [newMuscle, setNewMuscle] = useState('Chest');
   const [newEquipment, setNewEquipment] = useState('Barbell');

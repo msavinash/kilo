@@ -31,6 +31,7 @@ import {
 } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExercisePickerModal } from './ExercisePickerModal';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface DraftSet {
   localId: string;
@@ -80,6 +81,7 @@ export const RoutineEditorModal: React.FC<RoutineEditorModalProps> = ({
   onCreateCustomExercise,
 }) => {
   const exerciseMap = useMemo(() => new Map(exercises.map((e) => [e.id, e])), [exercises]);
+  useBackHandler(true, onClose);
 
   const [title, setTitle] = useState(routine?.title || '');
   const [notes, setNotes] = useState(routine?.notes || '');

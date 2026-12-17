@@ -5,6 +5,7 @@ import { Exercise, ExerciseHistoryEntry, ExerciseStats, Settings } from '../type
 import { formatDateHeader, formatWeight, kgToDisplay } from '../utils';
 import { ExerciseThumbnail } from './ExerciseThumbnail';
 import { ExerciseAnimation } from './ExerciseAnimation';
+import { useBackHandler } from '../hooks/useBackHandler';
 
 interface ExerciseDetailModalProps {
   exercise: Exercise;
@@ -111,6 +112,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
   settings,
   onClose,
 }) => {
+  useBackHandler(true, onClose);
   const [tab, setTab] = useState<DetailTab>('howto');
   const [stats, setStats] = useState<ExerciseStats | null>(null);
   const [history, setHistory] = useState<ExerciseHistoryEntry[]>([]);
