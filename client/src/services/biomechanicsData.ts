@@ -75,8 +75,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Horizontal Press',
     planeOfMotion: 'Transverse & Sagittal Planes',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/bench_press.mp4',
-    posterUrl: './videos/posters/bench_press.jpg',
+    videoUrl: './videos/ex/bench-press-barbell.mp4',
+    posterUrl: './videos/posters/bench-press-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -118,8 +118,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Incline Upper-Chest Press',
     planeOfMotion: 'Oblique Sagittal-Transverse Plane',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/incline_press.mp4',
-    posterUrl: './videos/posters/incline_press.jpg',
+    videoUrl: './videos/ex/incline-bench-press-barbell.mp4',
+    posterUrl: './videos/posters/incline-bench-press-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -161,8 +161,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Horizontal Adduction Fly',
     planeOfMotion: 'Transverse Plane',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/chest_fly.mp4',
-    posterUrl: './videos/posters/chest_fly.jpg',
+    videoUrl: './videos/ex/chest-fly-dumbbell.mp4',
+    posterUrl: './videos/posters/chest-fly-dumbbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -204,8 +204,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Vertical Overhead Press',
     planeOfMotion: 'Scapular & Frontal-Sagittal Planes',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/overhead_press.mp4',
-    posterUrl: './videos/posters/overhead_press.jpg',
+    videoUrl: './videos/ex/overhead-press-barbell.mp4',
+    posterUrl: './videos/posters/overhead-press-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -247,8 +247,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Scapular-Plane Shoulder Abduction',
     planeOfMotion: 'Scapular Plane (~30° Anterior to Frontal)',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/lateral_raise.mp4',
-    posterUrl: './videos/posters/lateral_raise.jpg',
+    videoUrl: './videos/ex/lateral-raise-dumbbell.mp4',
+    posterUrl: './videos/posters/lateral-raise-dumbbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -290,8 +290,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Closed-Chain Push-Up & Dip',
     planeOfMotion: 'Sagittal & Transverse Planes',
     chainType: 'Closed Kinetic Chain',
-    videoUrl: './videos/dip_pushup.mp4',
-    posterUrl: './videos/posters/dip_pushup.jpg',
+    videoUrl: './videos/ex/push-up.mp4',
+    posterUrl: './videos/posters/push-up.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -333,8 +333,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Vertical Pull (Pull-Up & Pulldown)',
     planeOfMotion: 'Frontal & Sagittal Planes',
     chainType: 'Closed Kinetic Chain',
-    videoUrl: './videos/vertical_pull.mp4',
-    posterUrl: './videos/posters/vertical_pull.jpg',
+    videoUrl: './videos/ex/pull-up.mp4',
+    posterUrl: './videos/posters/pull-up.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -376,8 +376,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Horizontal Row',
     planeOfMotion: 'Sagittal & Transverse Planes',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/horizontal_row.mp4',
-    posterUrl: './videos/posters/horizontal_row.jpg',
+    videoUrl: './videos/ex/bent-over-row-barbell.mp4',
+    posterUrl: './videos/posters/bent-over-row-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -419,8 +419,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Elbow Flexion Curl',
     planeOfMotion: 'Sagittal Plane',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/bicep_curl.mp4',
-    posterUrl: './videos/posters/bicep_curl.jpg',
+    videoUrl: './videos/ex/bicep-curl-barbell.mp4',
+    posterUrl: './videos/posters/bicep-curl-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -462,8 +462,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Elbow Extension (Triceps)',
     planeOfMotion: 'Sagittal Plane',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/tricep_extension.mp4',
-    posterUrl: './videos/posters/tricep_extension.jpg',
+    videoUrl: './videos/ex/triceps-pushdown-cable.mp4',
+    posterUrl: './videos/posters/triceps-pushdown-cable.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -505,8 +505,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Posterior Deltoid & External Rotation',
     planeOfMotion: 'Transverse & Scapular Planes',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/rear_delt_facepull.mp4',
-    posterUrl: './videos/posters/rear_delt_facepull.jpg',
+    videoUrl: './videos/ex/face-pull.mp4',
+    posterUrl: './videos/posters/face-pull.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -548,8 +548,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Scapular Elevation & Forearm/Grip',
     planeOfMotion: 'Frontal & Sagittal Planes',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/shrug_upright.mp4',
-    posterUrl: './videos/posters/shrug_upright.jpg',
+    videoUrl: './videos/ex/shrug-barbell.mp4',
+    posterUrl: './videos/posters/shrug-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -591,8 +591,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Bilateral Squat & Leg Press',
     planeOfMotion: 'Sagittal Plane',
     chainType: 'Closed Kinetic Chain',
-    videoUrl: './videos/squat.mp4',
-    posterUrl: './videos/posters/squat.jpg',
+    videoUrl: './videos/ex/squat-barbell.mp4',
+    posterUrl: './videos/posters/squat-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -634,8 +634,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Posterior-Chain Hip Hinge & Deadlift',
     planeOfMotion: 'Sagittal Plane',
     chainType: 'Closed Kinetic Chain',
-    videoUrl: './videos/hip_hinge_deadlift.mp4',
-    posterUrl: './videos/posters/hip_hinge_deadlift.jpg',
+    videoUrl: './videos/ex/deadlift-barbell.mp4',
+    posterUrl: './videos/posters/deadlift-barbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -677,8 +677,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Unilateral Lunge & Split Squat',
     planeOfMotion: 'Sagittal Plane (Frontal Anti-Rotation)',
     chainType: 'Closed Kinetic Chain',
-    videoUrl: './videos/lunge_split_squat.mp4',
-    posterUrl: './videos/posters/lunge_split_squat.jpg',
+    videoUrl: './videos/ex/lunge-dumbbell.mp4',
+    posterUrl: './videos/posters/lunge-dumbbell.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -720,8 +720,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Single-Joint Knee & Ankle Isolation',
     planeOfMotion: 'Sagittal Plane',
     chainType: 'Open Kinetic Chain',
-    videoUrl: './videos/leg_isolation.mp4',
-    posterUrl: './videos/posters/leg_isolation.jpg',
+    videoUrl: './videos/ex/leg-extension-machine.mp4',
+    posterUrl: './videos/posters/leg-extension-machine.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -763,8 +763,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Spinal Flexion & Anti-Extension Core',
     planeOfMotion: 'Sagittal & Transverse Planes',
     chainType: 'Closed Kinetic Chain',
-    videoUrl: './videos/core_flexion_plank.mp4',
-    posterUrl: './videos/posters/core_flexion_plank.jpg',
+    videoUrl: './videos/ex/crunch.mp4',
+    posterUrl: './videos/posters/crunch.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -806,8 +806,8 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
     title: 'Cyclic Gait, Ergometer & Conditioning',
     planeOfMotion: 'Sagittal Multi-Joint Kinetic Chain',
     chainType: 'Closed Kinetic Chain',
-    videoUrl: './videos/cardio_conditioning.mp4',
-    posterUrl: './videos/posters/cardio_conditioning.jpg',
+    videoUrl: './videos/ex/running-treadmill.mp4',
+    posterUrl: './videos/posters/running-treadmill.jpg',
     phaseTimestamps: DEFAULT_PHASE_TIMESTAMPS,
     joints: [
       {
@@ -845,10 +845,44 @@ export const BIOMECHANICS_PATTERNS: Record<BiomechPatternId, BiomechanicsPattern
   },
 };
 
+export function exerciseToSlug(exerciseName: string): string {
+  return exerciseName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 const SEED_NAME_SET = new Set(SEED_EXERCISES.map((ex) => ex.name.trim().toLowerCase()));
+const SEED_SLUG_SET = new Set<string>();
+const SEED_TOKEN_KEY_TO_SLUG = new Map<string, string>();
+
+for (const ex of SEED_EXERCISES) {
+  const slug = exerciseToSlug(ex.name);
+  if (!slug) continue;
+  SEED_SLUG_SET.add(slug);
+  const tokenKey = slug.split('-').filter(Boolean).sort().join('-');
+  if (!SEED_TOKEN_KEY_TO_SLUG.has(tokenKey)) {
+    SEED_TOKEN_KEY_TO_SLUG.set(tokenKey, slug);
+  }
+}
 
 export function isKnownSeedExercise(exerciseName: string): boolean {
-  return SEED_NAME_SET.has(exerciseName.trim().toLowerCase());
+  const trimmed = exerciseName.trim();
+  if (!trimmed) return false;
+  return SEED_NAME_SET.has(trimmed.toLowerCase()) || SEED_SLUG_SET.has(exerciseToSlug(trimmed));
+}
+
+/**
+ * Resolves an exercise name to its 1:1 ExerciseDB asset slug (covering all 171 seed exercises
+ * plus punctuation/word-order variants such as "Barbell Bench Press" -> "bench-press-barbell").
+ */
+export function resolveExerciseMediaSlug(exerciseName: string): string | null {
+  const slug = exerciseToSlug(exerciseName);
+  if (!slug) return null;
+  if (SEED_SLUG_SET.has(slug)) return slug;
+  const tokenKey = slug.split('-').filter(Boolean).sort().join('-');
+  return SEED_TOKEN_KEY_TO_SLUG.get(tokenKey) ?? null;
 }
 
 /**
@@ -1074,33 +1108,48 @@ export function getBiomechanicsForExercise(
     | string
 ): BiomechanicsPatternData {
   const patternId = classifyBiomechPattern(input);
-  return BIOMECHANICS_PATTERNS[patternId];
+  const basePattern = BIOMECHANICS_PATTERNS[patternId];
+  const nameRaw = typeof input === 'string' ? input : input.name;
+  const matchedSlug = resolveExerciseMediaSlug(nameRaw);
+
+  if (matchedSlug) {
+    return {
+      ...basePattern,
+      videoUrl: `./videos/ex/${matchedSlug}.mp4`,
+      posterUrl: `./videos/posters/${matchedSlug}.jpg`,
+    };
+  }
+
+  return basePattern;
 }
 
 /**
- * Resolves the cohesive dark-studio anatomical poster path (`./videos/posters/<pattern>.jpg`)
- * for ExerciseThumbnail. Returns `null` for custom unknown exercises so `<MuscleBadge>` renders as fallback.
+ * Resolves the 1:1 white-studio ExerciseDB poster path (`./videos/posters/<slug>.jpg`)
+ * for ExerciseThumbnail. Falls back to the movement pattern's canonical poster for recognizable
+ * non-custom exercises, or returns `null` for custom unknown exercises so `<MuscleBadge>` renders.
  */
 export function getBiomechanicsPosterUrl(
   exerciseName: string,
   muscleGroup?: string,
   isCustom?: boolean
 ): string | null {
-  if (isCustom) return null;
   const trimmed = exerciseName.trim();
   if (!trimmed) return null;
 
-  // Always resolve known seed exercises; for non-seed names, resolve if recognizable keyword or muscleGroup
-  const knownSeed = isKnownSeedExercise(trimmed);
-  if (!knownSeed) {
-    const lower = trimmed.toLowerCase();
-    const recognizableKeyword =
-      /(press|bench|fly|squat|deadlift|lunge|row|pull|chin|curl|pushdown|skullcrusher|extension|raise|dip|push ?up|shrug|crunch|plank|thrust|calf|run|cycle|jump|swing|clean)/i.test(
-        lower
-      );
-    if (!recognizableKeyword) {
-      return null;
-    }
+  const matchedSlug = resolveExerciseMediaSlug(trimmed);
+  if (matchedSlug) {
+    return `./videos/posters/${matchedSlug}.jpg`;
+  }
+
+  if (isCustom) return null;
+
+  const lower = trimmed.toLowerCase();
+  const recognizableKeyword =
+    /(press|bench|fly|squat|deadlift|lunge|row|pull|chin|curl|pushdown|skullcrusher|extension|raise|dip|push ?up|shrug|crunch|plank|thrust|calf|run|cycle|jump|swing|clean)/i.test(
+      lower
+    );
+  if (!recognizableKeyword) {
+    return null;
   }
 
   const patternId = classifyBiomechPattern({ name: trimmed, muscleGroup });

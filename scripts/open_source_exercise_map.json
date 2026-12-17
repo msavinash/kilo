@@ -1,0 +1,1541 @@
+[
+  {
+    "name": "Bench Press (Barbell)",
+    "slug": "bench-press-barbell",
+    "exerciseDbId": "0025",
+    "matchedAnimation": "barbell bench press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/bench-press-barbell.mp4",
+    "posterUrl": "./videos/posters/bench-press-barbell.jpg"
+  },
+  {
+    "name": "Bench Press (Dumbbell)",
+    "slug": "bench-press-dumbbell",
+    "exerciseDbId": "0289",
+    "matchedAnimation": "dumbbell bench press",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/bench-press-dumbbell.mp4",
+    "posterUrl": "./videos/posters/bench-press-dumbbell.jpg"
+  },
+  {
+    "name": "Bench Press (Smith Machine)",
+    "slug": "bench-press-smith-machine",
+    "exerciseDbId": "0748",
+    "matchedAnimation": "smith bench press",
+    "matchedEquipment": "smith machine",
+    "videoUrl": "./videos/ex/bench-press-smith-machine.mp4",
+    "posterUrl": "./videos/posters/bench-press-smith-machine.jpg"
+  },
+  {
+    "name": "Incline Bench Press (Barbell)",
+    "slug": "incline-bench-press-barbell",
+    "exerciseDbId": "0047",
+    "matchedAnimation": "barbell incline bench press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/incline-bench-press-barbell.mp4",
+    "posterUrl": "./videos/posters/incline-bench-press-barbell.jpg"
+  },
+  {
+    "name": "Incline Bench Press (Dumbbell)",
+    "slug": "incline-bench-press-dumbbell",
+    "exerciseDbId": "0314",
+    "matchedAnimation": "dumbbell incline bench press",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/incline-bench-press-dumbbell.mp4",
+    "posterUrl": "./videos/posters/incline-bench-press-dumbbell.jpg"
+  },
+  {
+    "name": "Incline Bench Press (Smith Machine)",
+    "slug": "incline-bench-press-smith-machine",
+    "exerciseDbId": "0757",
+    "matchedAnimation": "smith incline bench press",
+    "matchedEquipment": "smith machine",
+    "videoUrl": "./videos/ex/incline-bench-press-smith-machine.mp4",
+    "posterUrl": "./videos/posters/incline-bench-press-smith-machine.jpg"
+  },
+  {
+    "name": "Decline Bench Press (Barbell)",
+    "slug": "decline-bench-press-barbell",
+    "exerciseDbId": "0033",
+    "matchedAnimation": "barbell decline bench press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/decline-bench-press-barbell.mp4",
+    "posterUrl": "./videos/posters/decline-bench-press-barbell.jpg"
+  },
+  {
+    "name": "Decline Bench Press (Dumbbell)",
+    "slug": "decline-bench-press-dumbbell",
+    "exerciseDbId": "0301",
+    "matchedAnimation": "dumbbell decline bench press",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/decline-bench-press-dumbbell.mp4",
+    "posterUrl": "./videos/posters/decline-bench-press-dumbbell.jpg"
+  },
+  {
+    "name": "Chest Press (Machine)",
+    "slug": "chest-press-machine",
+    "exerciseDbId": "0577",
+    "matchedAnimation": "lever chest press",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/chest-press-machine.mp4",
+    "posterUrl": "./videos/posters/chest-press-machine.jpg"
+  },
+  {
+    "name": "Incline Chest Press (Machine)",
+    "slug": "incline-chest-press-machine",
+    "exerciseDbId": "1299",
+    "matchedAnimation": "lever incline chest press",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/incline-chest-press-machine.mp4",
+    "posterUrl": "./videos/posters/incline-chest-press-machine.jpg"
+  },
+  {
+    "name": "Chest Fly (Dumbbell)",
+    "slug": "chest-fly-dumbbell",
+    "exerciseDbId": "0308",
+    "matchedAnimation": "dumbbell fly",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/chest-fly-dumbbell.mp4",
+    "posterUrl": "./videos/posters/chest-fly-dumbbell.jpg"
+  },
+  {
+    "name": "Incline Chest Fly (Dumbbell)",
+    "slug": "incline-chest-fly-dumbbell",
+    "exerciseDbId": "0319",
+    "matchedAnimation": "dumbbell incline fly",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/incline-chest-fly-dumbbell.mp4",
+    "posterUrl": "./videos/posters/incline-chest-fly-dumbbell.jpg"
+  },
+  {
+    "name": "Butterfly (Pec Deck)",
+    "slug": "butterfly-pec-deck",
+    "exerciseDbId": "0596",
+    "matchedAnimation": "lever seated fly",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/butterfly-pec-deck.mp4",
+    "posterUrl": "./videos/posters/butterfly-pec-deck.jpg"
+  },
+  {
+    "name": "Cable Fly Crossovers",
+    "slug": "cable-fly-crossovers",
+    "exerciseDbId": "1269",
+    "matchedAnimation": "cable standing up straight crossovers",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/cable-fly-crossovers.mp4",
+    "posterUrl": "./videos/posters/cable-fly-crossovers.jpg"
+  },
+  {
+    "name": "Low Cable Fly Crossovers",
+    "slug": "low-cable-fly-crossovers",
+    "exerciseDbId": "0179",
+    "matchedAnimation": "cable low fly",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/low-cable-fly-crossovers.mp4",
+    "posterUrl": "./videos/posters/low-cable-fly-crossovers.jpg"
+  },
+  {
+    "name": "Push Up",
+    "slug": "push-up",
+    "exerciseDbId": "0662",
+    "matchedAnimation": "push-up",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/push-up.mp4",
+    "posterUrl": "./videos/posters/push-up.jpg"
+  },
+  {
+    "name": "Chest Dip",
+    "slug": "chest-dip",
+    "exerciseDbId": "0251",
+    "matchedAnimation": "chest dip",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/chest-dip.mp4",
+    "posterUrl": "./videos/posters/chest-dip.jpg"
+  },
+  {
+    "name": "Chest Dip (Assisted)",
+    "slug": "chest-dip-assisted",
+    "exerciseDbId": "0009",
+    "matchedAnimation": "assisted chest dip (kneeling)",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/chest-dip-assisted.mp4",
+    "posterUrl": "./videos/posters/chest-dip-assisted.jpg"
+  },
+  {
+    "name": "Deadlift (Barbell)",
+    "slug": "deadlift-barbell",
+    "exerciseDbId": "0032",
+    "matchedAnimation": "barbell deadlift",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/deadlift-barbell.mp4",
+    "posterUrl": "./videos/posters/deadlift-barbell.jpg"
+  },
+  {
+    "name": "Deadlift (Trap Bar)",
+    "slug": "deadlift-trap-bar",
+    "exerciseDbId": "0811",
+    "matchedAnimation": "trap bar deadlift",
+    "matchedEquipment": "trap bar",
+    "videoUrl": "./videos/ex/deadlift-trap-bar.mp4",
+    "posterUrl": "./videos/posters/deadlift-trap-bar.jpg"
+  },
+  {
+    "name": "Pull Up",
+    "slug": "pull-up",
+    "exerciseDbId": "0652",
+    "matchedAnimation": "pull-up",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/pull-up.mp4",
+    "posterUrl": "./videos/posters/pull-up.jpg"
+  },
+  {
+    "name": "Pull Up (Assisted)",
+    "slug": "pull-up-assisted",
+    "exerciseDbId": "0017",
+    "matchedAnimation": "assisted pull-up",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/pull-up-assisted.mp4",
+    "posterUrl": "./videos/posters/pull-up-assisted.jpg"
+  },
+  {
+    "name": "Pull Up (Band)",
+    "slug": "pull-up-band",
+    "exerciseDbId": "0970",
+    "matchedAnimation": "band assisted pull-up",
+    "matchedEquipment": "band",
+    "videoUrl": "./videos/ex/pull-up-band.mp4",
+    "posterUrl": "./videos/posters/pull-up-band.jpg"
+  },
+  {
+    "name": "Chin Up",
+    "slug": "chin-up",
+    "exerciseDbId": "1326",
+    "matchedAnimation": "chin-up",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/chin-up.mp4",
+    "posterUrl": "./videos/posters/chin-up.jpg"
+  },
+  {
+    "name": "Chin Up (Assisted)",
+    "slug": "chin-up-assisted",
+    "exerciseDbId": "0572",
+    "matchedAnimation": "lever assisted chin-up",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/chin-up-assisted.mp4",
+    "posterUrl": "./videos/posters/chin-up-assisted.jpg"
+  },
+  {
+    "name": "Lat Pulldown (Cable)",
+    "slug": "lat-pulldown-cable",
+    "exerciseDbId": "0197",
+    "matchedAnimation": "cable pulldown (pro lat bar)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/lat-pulldown-cable.mp4",
+    "posterUrl": "./videos/posters/lat-pulldown-cable.jpg"
+  },
+  {
+    "name": "Lat Pulldown - Close Grip (Cable)",
+    "slug": "lat-pulldown-close-grip-cable",
+    "exerciseDbId": "0818",
+    "matchedAnimation": "twin handle parallel grip lat pulldown",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/lat-pulldown-close-grip-cable.mp4",
+    "posterUrl": "./videos/posters/lat-pulldown-close-grip-cable.jpg"
+  },
+  {
+    "name": "Lat Pulldown (Machine)",
+    "slug": "lat-pulldown-machine",
+    "exerciseDbId": "0579",
+    "matchedAnimation": "lever front pulldown",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/lat-pulldown-machine.mp4",
+    "posterUrl": "./videos/posters/lat-pulldown-machine.jpg"
+  },
+  {
+    "name": "Bent Over Row (Barbell)",
+    "slug": "bent-over-row-barbell",
+    "exerciseDbId": "0027",
+    "matchedAnimation": "barbell bent over row",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/bent-over-row-barbell.mp4",
+    "posterUrl": "./videos/posters/bent-over-row-barbell.jpg"
+  },
+  {
+    "name": "Pendlay Row (Barbell)",
+    "slug": "pendlay-row-barbell",
+    "exerciseDbId": "3017",
+    "matchedAnimation": "barbell pendlay row",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/pendlay-row-barbell.mp4",
+    "posterUrl": "./videos/posters/pendlay-row-barbell.jpg"
+  },
+  {
+    "name": "Bent Over Row (Dumbbell)",
+    "slug": "bent-over-row-dumbbell",
+    "exerciseDbId": "0293",
+    "matchedAnimation": "dumbbell bent over row",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/bent-over-row-dumbbell.mp4",
+    "posterUrl": "./videos/posters/bent-over-row-dumbbell.jpg"
+  },
+  {
+    "name": "Single Arm Dumbbell Row",
+    "slug": "single-arm-dumbbell-row",
+    "exerciseDbId": "0292",
+    "matchedAnimation": "dumbbell one arm bent-over row",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/single-arm-dumbbell-row.mp4",
+    "posterUrl": "./videos/posters/single-arm-dumbbell-row.jpg"
+  },
+  {
+    "name": "Seated Cable Row - V Grip (Cable)",
+    "slug": "seated-cable-row-v-grip-cable",
+    "exerciseDbId": "0861",
+    "matchedAnimation": "cable seated row",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/seated-cable-row-v-grip-cable.mp4",
+    "posterUrl": "./videos/posters/seated-cable-row-v-grip-cable.jpg"
+  },
+  {
+    "name": "Seated Cable Row - Wide Grip",
+    "slug": "seated-cable-row-wide-grip",
+    "exerciseDbId": "0218",
+    "matchedAnimation": "cable seated wide-grip row",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/seated-cable-row-wide-grip.mp4",
+    "posterUrl": "./videos/posters/seated-cable-row-wide-grip.jpg"
+  },
+  {
+    "name": "Seated Row (Machine)",
+    "slug": "seated-row-machine",
+    "exerciseDbId": "1350",
+    "matchedAnimation": "lever seated row",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/seated-row-machine.mp4",
+    "posterUrl": "./videos/posters/seated-row-machine.jpg"
+  },
+  {
+    "name": "T Bar Row",
+    "slug": "t-bar-row",
+    "exerciseDbId": "0606",
+    "matchedAnimation": "lever t bar row",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/t-bar-row.mp4",
+    "posterUrl": "./videos/posters/t-bar-row.jpg"
+  },
+  {
+    "name": "Chest Supported Incline Row (Dumbbell)",
+    "slug": "chest-supported-incline-row-dumbbell",
+    "exerciseDbId": "0327",
+    "matchedAnimation": "dumbbell incline row",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/chest-supported-incline-row-dumbbell.mp4",
+    "posterUrl": "./videos/posters/chest-supported-incline-row-dumbbell.jpg"
+  },
+  {
+    "name": "Straight Arm Lat Pulldown (Cable)",
+    "slug": "straight-arm-lat-pulldown-cable",
+    "exerciseDbId": "0238",
+    "matchedAnimation": "cable straight arm pulldown",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/straight-arm-lat-pulldown-cable.mp4",
+    "posterUrl": "./videos/posters/straight-arm-lat-pulldown-cable.jpg"
+  },
+  {
+    "name": "Back Extension (Hyperextension)",
+    "slug": "back-extension-hyperextension",
+    "exerciseDbId": "0489",
+    "matchedAnimation": "hyperextension",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/back-extension-hyperextension.mp4",
+    "posterUrl": "./videos/posters/back-extension-hyperextension.jpg"
+  },
+  {
+    "name": "Inverted Row",
+    "slug": "inverted-row",
+    "exerciseDbId": "0499",
+    "matchedAnimation": "inverted row",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/inverted-row.mp4",
+    "posterUrl": "./videos/posters/inverted-row.jpg"
+  },
+  {
+    "name": "Overhead Press (Barbell)",
+    "slug": "overhead-press-barbell",
+    "exerciseDbId": "1457",
+    "matchedAnimation": "barbell standing wide military press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/overhead-press-barbell.mp4",
+    "posterUrl": "./videos/posters/overhead-press-barbell.jpg"
+  },
+  {
+    "name": "Overhead Press (Dumbbell)",
+    "slug": "overhead-press-dumbbell",
+    "exerciseDbId": "0426",
+    "matchedAnimation": "dumbbell standing overhead press",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/overhead-press-dumbbell.mp4",
+    "posterUrl": "./videos/posters/overhead-press-dumbbell.jpg"
+  },
+  {
+    "name": "Seated Overhead Press (Barbell)",
+    "slug": "seated-overhead-press-barbell",
+    "exerciseDbId": "0091",
+    "matchedAnimation": "barbell seated overhead press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/seated-overhead-press-barbell.mp4",
+    "posterUrl": "./videos/posters/seated-overhead-press-barbell.jpg"
+  },
+  {
+    "name": "Seated Shoulder Press (Machine)",
+    "slug": "seated-shoulder-press-machine",
+    "exerciseDbId": "0603",
+    "matchedAnimation": "lever shoulder press",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/seated-shoulder-press-machine.mp4",
+    "posterUrl": "./videos/posters/seated-shoulder-press-machine.jpg"
+  },
+  {
+    "name": "Arnold Press (Dumbbell)",
+    "slug": "arnold-press-dumbbell",
+    "exerciseDbId": "2137",
+    "matchedAnimation": "dumbbell arnold press",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/arnold-press-dumbbell.mp4",
+    "posterUrl": "./videos/posters/arnold-press-dumbbell.jpg"
+  },
+  {
+    "name": "Push Press",
+    "slug": "push-press",
+    "exerciseDbId": "1456",
+    "matchedAnimation": "barbell standing close grip military press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/push-press.mp4",
+    "posterUrl": "./videos/posters/push-press.jpg"
+  },
+  {
+    "name": "Lateral Raise (Dumbbell)",
+    "slug": "lateral-raise-dumbbell",
+    "exerciseDbId": "0334",
+    "matchedAnimation": "dumbbell lateral raise",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/lateral-raise-dumbbell.mp4",
+    "posterUrl": "./videos/posters/lateral-raise-dumbbell.jpg"
+  },
+  {
+    "name": "Lateral Raise (Cable)",
+    "slug": "lateral-raise-cable",
+    "exerciseDbId": "0178",
+    "matchedAnimation": "cable lateral raise",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/lateral-raise-cable.mp4",
+    "posterUrl": "./videos/posters/lateral-raise-cable.jpg"
+  },
+  {
+    "name": "Lateral Raise (Machine)",
+    "slug": "lateral-raise-machine",
+    "exerciseDbId": "0584",
+    "matchedAnimation": "lever lateral raise",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/lateral-raise-machine.mp4",
+    "posterUrl": "./videos/posters/lateral-raise-machine.jpg"
+  },
+  {
+    "name": "Front Raise (Dumbbell)",
+    "slug": "front-raise-dumbbell",
+    "exerciseDbId": "0310",
+    "matchedAnimation": "dumbbell front raise",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/front-raise-dumbbell.mp4",
+    "posterUrl": "./videos/posters/front-raise-dumbbell.jpg"
+  },
+  {
+    "name": "Front Raise (Plate)",
+    "slug": "front-raise-plate",
+    "exerciseDbId": "0834",
+    "matchedAnimation": "weighted front raise",
+    "matchedEquipment": "weighted",
+    "videoUrl": "./videos/ex/front-raise-plate.mp4",
+    "posterUrl": "./videos/posters/front-raise-plate.jpg"
+  },
+  {
+    "name": "Front Raise (Cable)",
+    "slug": "front-raise-cable",
+    "exerciseDbId": "0162",
+    "matchedAnimation": "cable front raise",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/front-raise-cable.mp4",
+    "posterUrl": "./videos/posters/front-raise-cable.jpg"
+  },
+  {
+    "name": "Face Pull",
+    "slug": "face-pull",
+    "exerciseDbId": "0233",
+    "matchedAnimation": "cable standing rear delt row (with rope)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/face-pull.mp4",
+    "posterUrl": "./videos/posters/face-pull.jpg"
+  },
+  {
+    "name": "Rear Delt Reverse Fly (Cable)",
+    "slug": "rear-delt-reverse-fly-cable",
+    "exerciseDbId": "0225",
+    "matchedAnimation": "cable standing cross-over high reverse fly",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/rear-delt-reverse-fly-cable.mp4",
+    "posterUrl": "./videos/posters/rear-delt-reverse-fly-cable.jpg"
+  },
+  {
+    "name": "Rear Delt Reverse Fly (Dumbbell)",
+    "slug": "rear-delt-reverse-fly-dumbbell",
+    "exerciseDbId": "0383",
+    "matchedAnimation": "dumbbell reverse fly",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/rear-delt-reverse-fly-dumbbell.mp4",
+    "posterUrl": "./videos/posters/rear-delt-reverse-fly-dumbbell.jpg"
+  },
+  {
+    "name": "Reverse Fly Single Arm (Cable)",
+    "slug": "reverse-fly-single-arm-cable",
+    "exerciseDbId": "0191",
+    "matchedAnimation": "cable one arm lateral bent-over",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/reverse-fly-single-arm-cable.mp4",
+    "posterUrl": "./videos/posters/reverse-fly-single-arm-cable.jpg"
+  },
+  {
+    "name": "Reverse Pec Deck (Machine)",
+    "slug": "reverse-pec-deck-machine",
+    "exerciseDbId": "0602",
+    "matchedAnimation": "lever seated reverse fly",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/reverse-pec-deck-machine.mp4",
+    "posterUrl": "./videos/posters/reverse-pec-deck-machine.jpg"
+  },
+  {
+    "name": "Upright Row (Barbell)",
+    "slug": "upright-row-barbell",
+    "exerciseDbId": "0120",
+    "matchedAnimation": "barbell upright row",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/upright-row-barbell.mp4",
+    "posterUrl": "./videos/posters/upright-row-barbell.jpg"
+  },
+  {
+    "name": "Bicep Curl (Barbell)",
+    "slug": "bicep-curl-barbell",
+    "exerciseDbId": "0031",
+    "matchedAnimation": "barbell curl",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/bicep-curl-barbell.mp4",
+    "posterUrl": "./videos/posters/bicep-curl-barbell.jpg"
+  },
+  {
+    "name": "EZ Bar Biceps Curl",
+    "slug": "ez-bar-biceps-curl",
+    "exerciseDbId": "0447",
+    "matchedAnimation": "ez barbell curl",
+    "matchedEquipment": "ez barbell",
+    "videoUrl": "./videos/ex/ez-bar-biceps-curl.mp4",
+    "posterUrl": "./videos/posters/ez-bar-biceps-curl.jpg"
+  },
+  {
+    "name": "Bicep Curl (Dumbbell)",
+    "slug": "bicep-curl-dumbbell",
+    "exerciseDbId": "0294",
+    "matchedAnimation": "dumbbell biceps curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/bicep-curl-dumbbell.mp4",
+    "posterUrl": "./videos/posters/bicep-curl-dumbbell.jpg"
+  },
+  {
+    "name": "Hammer Curl (Dumbbell)",
+    "slug": "hammer-curl-dumbbell",
+    "exerciseDbId": "0313",
+    "matchedAnimation": "dumbbell hammer curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/hammer-curl-dumbbell.mp4",
+    "posterUrl": "./videos/posters/hammer-curl-dumbbell.jpg"
+  },
+  {
+    "name": "Hammer Curl (Cable)",
+    "slug": "hammer-curl-cable",
+    "exerciseDbId": "0165",
+    "matchedAnimation": "cable hammer curl (with rope)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/hammer-curl-cable.mp4",
+    "posterUrl": "./videos/posters/hammer-curl-cable.jpg"
+  },
+  {
+    "name": "Incline Dumbbell Curl",
+    "slug": "incline-dumbbell-curl",
+    "exerciseDbId": "0318",
+    "matchedAnimation": "dumbbell incline curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/incline-dumbbell-curl.mp4",
+    "posterUrl": "./videos/posters/incline-dumbbell-curl.jpg"
+  },
+  {
+    "name": "Preacher Curl (Barbell)",
+    "slug": "preacher-curl-barbell",
+    "exerciseDbId": "0070",
+    "matchedAnimation": "barbell preacher curl",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/preacher-curl-barbell.mp4",
+    "posterUrl": "./videos/posters/preacher-curl-barbell.jpg"
+  },
+  {
+    "name": "Preacher Curl (Dumbbell)",
+    "slug": "preacher-curl-dumbbell",
+    "exerciseDbId": "0372",
+    "matchedAnimation": "dumbbell preacher curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/preacher-curl-dumbbell.mp4",
+    "posterUrl": "./videos/posters/preacher-curl-dumbbell.jpg"
+  },
+  {
+    "name": "Preacher Curl (Machine)",
+    "slug": "preacher-curl-machine",
+    "exerciseDbId": "0592",
+    "matchedAnimation": "lever preacher curl",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/preacher-curl-machine.mp4",
+    "posterUrl": "./videos/posters/preacher-curl-machine.jpg"
+  },
+  {
+    "name": "Concentration Curl",
+    "slug": "concentration-curl",
+    "exerciseDbId": "0297",
+    "matchedAnimation": "dumbbell concentration curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/concentration-curl.mp4",
+    "posterUrl": "./videos/posters/concentration-curl.jpg"
+  },
+  {
+    "name": "Bicep Curl (Cable)",
+    "slug": "bicep-curl-cable",
+    "exerciseDbId": "0868",
+    "matchedAnimation": "cable curl",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/bicep-curl-cable.mp4",
+    "posterUrl": "./videos/posters/bicep-curl-cable.jpg"
+  },
+  {
+    "name": "Behind the Back Bicep Wrist Curl (Cable)",
+    "slug": "behind-the-back-bicep-wrist-curl-cable",
+    "exerciseDbId": "0224",
+    "matchedAnimation": "cable standing back wrist curl",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/behind-the-back-bicep-wrist-curl-cable.mp4",
+    "posterUrl": "./videos/posters/behind-the-back-bicep-wrist-curl-cable.jpg"
+  },
+  {
+    "name": "Spider Curl (Dumbbell)",
+    "slug": "spider-curl-dumbbell",
+    "exerciseDbId": "0374",
+    "matchedAnimation": "dumbbell prone incline curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/spider-curl-dumbbell.mp4",
+    "posterUrl": "./videos/posters/spider-curl-dumbbell.jpg"
+  },
+  {
+    "name": "Reverse Curl (Barbell)",
+    "slug": "reverse-curl-barbell",
+    "exerciseDbId": "0080",
+    "matchedAnimation": "barbell reverse curl",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/reverse-curl-barbell.mp4",
+    "posterUrl": "./videos/posters/reverse-curl-barbell.jpg"
+  },
+  {
+    "name": "Triceps Rope Pushdown",
+    "slug": "triceps-rope-pushdown",
+    "exerciseDbId": "0200",
+    "matchedAnimation": "cable pushdown (with rope attachment)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/triceps-rope-pushdown.mp4",
+    "posterUrl": "./videos/posters/triceps-rope-pushdown.jpg"
+  },
+  {
+    "name": "Triceps Pushdown (Cable)",
+    "slug": "triceps-pushdown-cable",
+    "exerciseDbId": "0241",
+    "matchedAnimation": "cable triceps pushdown (v-bar)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/triceps-pushdown-cable.mp4",
+    "posterUrl": "./videos/posters/triceps-pushdown-cable.jpg"
+  },
+  {
+    "name": "Skullcrusher (Barbell)",
+    "slug": "skullcrusher-barbell",
+    "exerciseDbId": "0060",
+    "matchedAnimation": "barbell lying triceps extension skull crusher",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/skullcrusher-barbell.mp4",
+    "posterUrl": "./videos/posters/skullcrusher-barbell.jpg"
+  },
+  {
+    "name": "Skullcrusher (Dumbbell)",
+    "slug": "skullcrusher-dumbbell",
+    "exerciseDbId": "0351",
+    "matchedAnimation": "dumbbell lying triceps extension",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/skullcrusher-dumbbell.mp4",
+    "posterUrl": "./videos/posters/skullcrusher-dumbbell.jpg"
+  },
+  {
+    "name": "Overhead Triceps Extension (Cable)",
+    "slug": "overhead-triceps-extension-cable",
+    "exerciseDbId": "0194",
+    "matchedAnimation": "cable overhead triceps extension (rope attachment)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/overhead-triceps-extension-cable.mp4",
+    "posterUrl": "./videos/posters/overhead-triceps-extension-cable.jpg"
+  },
+  {
+    "name": "Seated Triceps Press (Dumbbell)",
+    "slug": "seated-triceps-press-dumbbell",
+    "exerciseDbId": "2188",
+    "matchedAnimation": "dumbbell seated triceps extension",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/seated-triceps-press-dumbbell.mp4",
+    "posterUrl": "./videos/posters/seated-triceps-press-dumbbell.jpg"
+  },
+  {
+    "name": "Close Grip Bench Press (Barbell)",
+    "slug": "close-grip-bench-press-barbell",
+    "exerciseDbId": "0030",
+    "matchedAnimation": "barbell close-grip bench press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/close-grip-bench-press-barbell.mp4",
+    "posterUrl": "./videos/posters/close-grip-bench-press-barbell.jpg"
+  },
+  {
+    "name": "Triceps Dip",
+    "slug": "triceps-dip",
+    "exerciseDbId": "0814",
+    "matchedAnimation": "triceps dip",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/triceps-dip.mp4",
+    "posterUrl": "./videos/posters/triceps-dip.jpg"
+  },
+  {
+    "name": "Triceps Dip (Assisted)",
+    "slug": "triceps-dip-assisted",
+    "exerciseDbId": "0019",
+    "matchedAnimation": "assisted triceps dip (kneeling)",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/triceps-dip-assisted.mp4",
+    "posterUrl": "./videos/posters/triceps-dip-assisted.jpg"
+  },
+  {
+    "name": "Bench Dip",
+    "slug": "bench-dip",
+    "exerciseDbId": "0129",
+    "matchedAnimation": "bench dip (knees bent)",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/bench-dip.mp4",
+    "posterUrl": "./videos/posters/bench-dip.jpg"
+  },
+  {
+    "name": "Triceps Extension (Machine)",
+    "slug": "triceps-extension-machine",
+    "exerciseDbId": "0607",
+    "matchedAnimation": "lever triceps extension",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/triceps-extension-machine.mp4",
+    "posterUrl": "./videos/posters/triceps-extension-machine.jpg"
+  },
+  {
+    "name": "Triceps Kickback (Dumbbell)",
+    "slug": "triceps-kickback-dumbbell",
+    "exerciseDbId": "0333",
+    "matchedAnimation": "dumbbell kickback",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/triceps-kickback-dumbbell.mp4",
+    "posterUrl": "./videos/posters/triceps-kickback-dumbbell.jpg"
+  },
+  {
+    "name": "Single Arm Triceps Pushdown (Cable)",
+    "slug": "single-arm-triceps-pushdown-cable",
+    "exerciseDbId": "1723",
+    "matchedAnimation": "cable one arm tricep pushdown",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/single-arm-triceps-pushdown-cable.mp4",
+    "posterUrl": "./videos/posters/single-arm-triceps-pushdown-cable.jpg"
+  },
+  {
+    "name": "Diamond Push Up",
+    "slug": "diamond-push-up",
+    "exerciseDbId": "0283",
+    "matchedAnimation": "diamond push-up",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/diamond-push-up.mp4",
+    "posterUrl": "./videos/posters/diamond-push-up.jpg"
+  },
+  {
+    "name": "Squat (Barbell)",
+    "slug": "squat-barbell",
+    "exerciseDbId": "0043",
+    "matchedAnimation": "barbell full squat",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/squat-barbell.mp4",
+    "posterUrl": "./videos/posters/squat-barbell.jpg"
+  },
+  {
+    "name": "Front Squat",
+    "slug": "front-squat",
+    "exerciseDbId": "0042",
+    "matchedAnimation": "barbell front squat",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/front-squat.mp4",
+    "posterUrl": "./videos/posters/front-squat.jpg"
+  },
+  {
+    "name": "Squat (Smith Machine)",
+    "slug": "squat-smith-machine",
+    "exerciseDbId": "0770",
+    "matchedAnimation": "smith squat",
+    "matchedEquipment": "smith machine",
+    "videoUrl": "./videos/ex/squat-smith-machine.mp4",
+    "posterUrl": "./videos/posters/squat-smith-machine.jpg"
+  },
+  {
+    "name": "Goblet Squat",
+    "slug": "goblet-squat",
+    "exerciseDbId": "1760",
+    "matchedAnimation": "dumbbell goblet squat",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/goblet-squat.mp4",
+    "posterUrl": "./videos/posters/goblet-squat.jpg"
+  },
+  {
+    "name": "Hack Squat (Machine)",
+    "slug": "hack-squat-machine",
+    "exerciseDbId": "0743",
+    "matchedAnimation": "sled hack squat",
+    "matchedEquipment": "sled machine",
+    "videoUrl": "./videos/ex/hack-squat-machine.mp4",
+    "posterUrl": "./videos/posters/hack-squat-machine.jpg"
+  },
+  {
+    "name": "Pendulum Squat (Machine)",
+    "slug": "pendulum-squat-machine",
+    "exerciseDbId": "0741",
+    "matchedAnimation": "sled closer hack squat",
+    "matchedEquipment": "sled machine",
+    "videoUrl": "./videos/ex/pendulum-squat-machine.mp4",
+    "posterUrl": "./videos/posters/pendulum-squat-machine.jpg"
+  },
+  {
+    "name": "Leg Press (Machine)",
+    "slug": "leg-press-machine",
+    "exerciseDbId": "0739",
+    "matchedAnimation": "sled 45\u0432\u00b0 leg press",
+    "matchedEquipment": "sled machine",
+    "videoUrl": "./videos/ex/leg-press-machine.mp4",
+    "posterUrl": "./videos/posters/leg-press-machine.jpg"
+  },
+  {
+    "name": "Leg Press Horizontal (Machine)",
+    "slug": "leg-press-horizontal-machine",
+    "exerciseDbId": "2611",
+    "matchedAnimation": "lever horizontal one leg press",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/leg-press-horizontal-machine.mp4",
+    "posterUrl": "./videos/posters/leg-press-horizontal-machine.jpg"
+  },
+  {
+    "name": "Leg Extension (Machine)",
+    "slug": "leg-extension-machine",
+    "exerciseDbId": "0585",
+    "matchedAnimation": "lever leg extension",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/leg-extension-machine.mp4",
+    "posterUrl": "./videos/posters/leg-extension-machine.jpg"
+  },
+  {
+    "name": "Bulgarian Split Squat",
+    "slug": "bulgarian-split-squat",
+    "exerciseDbId": "0410",
+    "matchedAnimation": "dumbbell single leg split squat",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/bulgarian-split-squat.mp4",
+    "posterUrl": "./videos/posters/bulgarian-split-squat.jpg"
+  },
+  {
+    "name": "Lunge (Dumbbell)",
+    "slug": "lunge-dumbbell",
+    "exerciseDbId": "0336",
+    "matchedAnimation": "dumbbell lunge",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/lunge-dumbbell.mp4",
+    "posterUrl": "./videos/posters/lunge-dumbbell.jpg"
+  },
+  {
+    "name": "Lunge (Barbell)",
+    "slug": "lunge-barbell",
+    "exerciseDbId": "0054",
+    "matchedAnimation": "barbell lunge",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/lunge-barbell.mp4",
+    "posterUrl": "./videos/posters/lunge-barbell.jpg"
+  },
+  {
+    "name": "Walking Lunge (Dumbbell)",
+    "slug": "walking-lunge-dumbbell",
+    "exerciseDbId": "3635",
+    "matchedAnimation": "dumbbell contralateral forward lunge",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/walking-lunge-dumbbell.mp4",
+    "posterUrl": "./videos/posters/walking-lunge-dumbbell.jpg"
+  },
+  {
+    "name": "Reverse Lunge (Dumbbell)",
+    "slug": "reverse-lunge-dumbbell",
+    "exerciseDbId": "0381",
+    "matchedAnimation": "dumbbell rear lunge",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/reverse-lunge-dumbbell.mp4",
+    "posterUrl": "./videos/posters/reverse-lunge-dumbbell.jpg"
+  },
+  {
+    "name": "Step Up",
+    "slug": "step-up",
+    "exerciseDbId": "0431",
+    "matchedAnimation": "dumbbell step-up",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/step-up.mp4",
+    "posterUrl": "./videos/posters/step-up.jpg"
+  },
+  {
+    "name": "Sissy Squat (Weighted)",
+    "slug": "sissy-squat-weighted",
+    "exerciseDbId": "0851",
+    "matchedAnimation": "weighted sissy squat",
+    "matchedEquipment": "weighted",
+    "videoUrl": "./videos/ex/sissy-squat-weighted.mp4",
+    "posterUrl": "./videos/posters/sissy-squat-weighted.jpg"
+  },
+  {
+    "name": "Squat (Bodyweight)",
+    "slug": "squat-bodyweight",
+    "exerciseDbId": "3119",
+    "matchedAnimation": "potty squat",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/squat-bodyweight.mp4",
+    "posterUrl": "./videos/posters/squat-bodyweight.jpg"
+  },
+  {
+    "name": "Romanian Deadlift (Barbell)",
+    "slug": "romanian-deadlift-barbell",
+    "exerciseDbId": "0085",
+    "matchedAnimation": "barbell romanian deadlift",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/romanian-deadlift-barbell.mp4",
+    "posterUrl": "./videos/posters/romanian-deadlift-barbell.jpg"
+  },
+  {
+    "name": "Romanian Deadlift (Dumbbell)",
+    "slug": "romanian-deadlift-dumbbell",
+    "exerciseDbId": "1459",
+    "matchedAnimation": "dumbbell romanian deadlift",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/romanian-deadlift-dumbbell.mp4",
+    "posterUrl": "./videos/posters/romanian-deadlift-dumbbell.jpg"
+  },
+  {
+    "name": "Stiff Leg Deadlift (Barbell)",
+    "slug": "stiff-leg-deadlift-barbell",
+    "exerciseDbId": "0116",
+    "matchedAnimation": "barbell straight leg deadlift",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/stiff-leg-deadlift-barbell.mp4",
+    "posterUrl": "./videos/posters/stiff-leg-deadlift-barbell.jpg"
+  },
+  {
+    "name": "Lying Leg Curl (Machine)",
+    "slug": "lying-leg-curl-machine",
+    "exerciseDbId": "0586",
+    "matchedAnimation": "lever lying leg curl",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/lying-leg-curl-machine.mp4",
+    "posterUrl": "./videos/posters/lying-leg-curl-machine.jpg"
+  },
+  {
+    "name": "Seated Leg Curl (Machine)",
+    "slug": "seated-leg-curl-machine",
+    "exerciseDbId": "0599",
+    "matchedAnimation": "lever seated leg curl",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/seated-leg-curl-machine.mp4",
+    "posterUrl": "./videos/posters/seated-leg-curl-machine.jpg"
+  },
+  {
+    "name": "Standing Leg Curl (Machine)",
+    "slug": "standing-leg-curl-machine",
+    "exerciseDbId": "0582",
+    "matchedAnimation": "lever kneeling leg curl",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/standing-leg-curl-machine.mp4",
+    "posterUrl": "./videos/posters/standing-leg-curl-machine.jpg"
+  },
+  {
+    "name": "Good Morning (Barbell)",
+    "slug": "good-morning-barbell",
+    "exerciseDbId": "0044",
+    "matchedAnimation": "barbell good morning",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/good-morning-barbell.mp4",
+    "posterUrl": "./videos/posters/good-morning-barbell.jpg"
+  },
+  {
+    "name": "Nordic Hamstrings Curls",
+    "slug": "nordic-hamstrings-curls",
+    "exerciseDbId": "0696",
+    "matchedAnimation": "self assisted inverse leg curl (on floor)",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/nordic-hamstrings-curls.mp4",
+    "posterUrl": "./videos/posters/nordic-hamstrings-curls.jpg"
+  },
+  {
+    "name": "Glute Ham Raise",
+    "slug": "glute-ham-raise",
+    "exerciseDbId": "3193",
+    "matchedAnimation": "glute-ham raise",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/glute-ham-raise.mp4",
+    "posterUrl": "./videos/posters/glute-ham-raise.jpg"
+  },
+  {
+    "name": "Single Leg Romanian Deadlift (Dumbbell)",
+    "slug": "single-leg-romanian-deadlift-dumbbell",
+    "exerciseDbId": "1757",
+    "matchedAnimation": "dumbbell single leg deadlift",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/single-leg-romanian-deadlift-dumbbell.mp4",
+    "posterUrl": "./videos/posters/single-leg-romanian-deadlift-dumbbell.jpg"
+  },
+  {
+    "name": "Hip Thrust (Barbell)",
+    "slug": "hip-thrust-barbell",
+    "exerciseDbId": "3562",
+    "matchedAnimation": "barbell glute bridge two legs on bench (male)",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/hip-thrust-barbell.mp4",
+    "posterUrl": "./videos/posters/hip-thrust-barbell.jpg"
+  },
+  {
+    "name": "Hip Thrust (Machine)",
+    "slug": "hip-thrust-machine",
+    "exerciseDbId": "0130",
+    "matchedAnimation": "bench hip extension",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/hip-thrust-machine.mp4",
+    "posterUrl": "./videos/posters/hip-thrust-machine.jpg"
+  },
+  {
+    "name": "Hip Thrust (Smith Machine)",
+    "slug": "hip-thrust-smith-machine",
+    "exerciseDbId": "0756",
+    "matchedAnimation": "smith hip raise",
+    "matchedEquipment": "smith machine",
+    "videoUrl": "./videos/ex/hip-thrust-smith-machine.mp4",
+    "posterUrl": "./videos/posters/hip-thrust-smith-machine.jpg"
+  },
+  {
+    "name": "Glute Bridge",
+    "slug": "glute-bridge",
+    "exerciseDbId": "3013",
+    "matchedAnimation": "low glute bridge on floor",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/glute-bridge.mp4",
+    "posterUrl": "./videos/posters/glute-bridge.jpg"
+  },
+  {
+    "name": "Hip Abduction (Machine)",
+    "slug": "hip-abduction-machine",
+    "exerciseDbId": "0597",
+    "matchedAnimation": "lever seated hip abduction",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/hip-abduction-machine.mp4",
+    "posterUrl": "./videos/posters/hip-abduction-machine.jpg"
+  },
+  {
+    "name": "Hip Adduction (Machine)",
+    "slug": "hip-adduction-machine",
+    "exerciseDbId": "0598",
+    "matchedAnimation": "lever seated hip adduction",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/hip-adduction-machine.mp4",
+    "posterUrl": "./videos/posters/hip-adduction-machine.jpg"
+  },
+  {
+    "name": "Glute Kickback (Machine)",
+    "slug": "glute-kickback-machine",
+    "exerciseDbId": "2286",
+    "matchedAnimation": "lever hip extension v. 2",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/glute-kickback-machine.mp4",
+    "posterUrl": "./videos/posters/glute-kickback-machine.jpg"
+  },
+  {
+    "name": "Glute Kickback on Floor",
+    "slug": "glute-kickback-on-floor",
+    "exerciseDbId": "0228",
+    "matchedAnimation": "cable standing hip extension",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/glute-kickback-on-floor.mp4",
+    "posterUrl": "./videos/posters/glute-kickback-on-floor.jpg"
+  },
+  {
+    "name": "Cable Pull Through",
+    "slug": "cable-pull-through",
+    "exerciseDbId": "0196",
+    "matchedAnimation": "cable pull through (with rope)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/cable-pull-through.mp4",
+    "posterUrl": "./videos/posters/cable-pull-through.jpg"
+  },
+  {
+    "name": "Sumo Deadlift",
+    "slug": "sumo-deadlift",
+    "exerciseDbId": "0117",
+    "matchedAnimation": "barbell sumo deadlift",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/sumo-deadlift.mp4",
+    "posterUrl": "./videos/posters/sumo-deadlift.jpg"
+  },
+  {
+    "name": "Standing Calf Raise (Machine)",
+    "slug": "standing-calf-raise-machine",
+    "exerciseDbId": "0605",
+    "matchedAnimation": "lever standing calf raise",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/standing-calf-raise-machine.mp4",
+    "posterUrl": "./videos/posters/standing-calf-raise-machine.jpg"
+  },
+  {
+    "name": "Seated Calf Raise",
+    "slug": "seated-calf-raise",
+    "exerciseDbId": "0594",
+    "matchedAnimation": "lever seated calf raise",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/seated-calf-raise.mp4",
+    "posterUrl": "./videos/posters/seated-calf-raise.jpg"
+  },
+  {
+    "name": "Calf Press on Leg Press",
+    "slug": "calf-press-on-leg-press",
+    "exerciseDbId": "1391",
+    "matchedAnimation": "sled calf press on leg press",
+    "matchedEquipment": "sled machine",
+    "videoUrl": "./videos/ex/calf-press-on-leg-press.mp4",
+    "posterUrl": "./videos/posters/calf-press-on-leg-press.jpg"
+  },
+  {
+    "name": "Standing Calf Raise (Smith Machine)",
+    "slug": "standing-calf-raise-smith-machine",
+    "exerciseDbId": "0773",
+    "matchedAnimation": "smith standing leg calf raise",
+    "matchedEquipment": "smith machine",
+    "videoUrl": "./videos/ex/standing-calf-raise-smith-machine.mp4",
+    "posterUrl": "./videos/posters/standing-calf-raise-smith-machine.jpg"
+  },
+  {
+    "name": "Standing Calf Raise (Dumbbell)",
+    "slug": "standing-calf-raise-dumbbell",
+    "exerciseDbId": "0417",
+    "matchedAnimation": "dumbbell standing calf raise",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/standing-calf-raise-dumbbell.mp4",
+    "posterUrl": "./videos/posters/standing-calf-raise-dumbbell.jpg"
+  },
+  {
+    "name": "Single Leg Standing Calf Raise (Bodyweight)",
+    "slug": "single-leg-standing-calf-raise-bodyweight",
+    "exerciseDbId": "1490",
+    "matchedAnimation": "standing calf raise (on a staircase)",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/single-leg-standing-calf-raise-bodyweight.mp4",
+    "posterUrl": "./videos/posters/single-leg-standing-calf-raise-bodyweight.jpg"
+  },
+  {
+    "name": "Crunch (Machine)",
+    "slug": "crunch-machine",
+    "exerciseDbId": "1452",
+    "matchedAnimation": "lever seated crunch",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/crunch-machine.mp4",
+    "posterUrl": "./videos/posters/crunch-machine.jpg"
+  },
+  {
+    "name": "Cable Crunch",
+    "slug": "cable-crunch",
+    "exerciseDbId": "0175",
+    "matchedAnimation": "cable kneeling crunch",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/cable-crunch.mp4",
+    "posterUrl": "./videos/posters/cable-crunch.jpg"
+  },
+  {
+    "name": "Crunch",
+    "slug": "crunch",
+    "exerciseDbId": "0274",
+    "matchedAnimation": "crunch floor",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/crunch.mp4",
+    "posterUrl": "./videos/posters/crunch.jpg"
+  },
+  {
+    "name": "Decline Crunch",
+    "slug": "decline-crunch",
+    "exerciseDbId": "0277",
+    "matchedAnimation": "decline crunch",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/decline-crunch.mp4",
+    "posterUrl": "./videos/posters/decline-crunch.jpg"
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "slug": "hanging-leg-raise",
+    "exerciseDbId": "0472",
+    "matchedAnimation": "hanging leg raise",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/hanging-leg-raise.mp4",
+    "posterUrl": "./videos/posters/hanging-leg-raise.jpg"
+  },
+  {
+    "name": "Hanging Knee Raise",
+    "slug": "hanging-knee-raise",
+    "exerciseDbId": "1761",
+    "matchedAnimation": "hanging oblique knee raise",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/hanging-knee-raise.mp4",
+    "posterUrl": "./videos/posters/hanging-knee-raise.jpg"
+  },
+  {
+    "name": "Leg Raise Parallel Bars",
+    "slug": "leg-raise-parallel-bars",
+    "exerciseDbId": "0826",
+    "matchedAnimation": "vertical leg raise (on parallel bars)",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/leg-raise-parallel-bars.mp4",
+    "posterUrl": "./videos/posters/leg-raise-parallel-bars.jpg"
+  },
+  {
+    "name": "Lying Leg Raise",
+    "slug": "lying-leg-raise",
+    "exerciseDbId": "0865",
+    "matchedAnimation": "lying leg-hip raise",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/lying-leg-raise.mp4",
+    "posterUrl": "./videos/posters/lying-leg-raise.jpg"
+  },
+  {
+    "name": "Ab Wheel",
+    "slug": "ab-wheel",
+    "exerciseDbId": "0857",
+    "matchedAnimation": "wheel rollerout",
+    "matchedEquipment": "wheel roller",
+    "videoUrl": "./videos/ex/ab-wheel.mp4",
+    "posterUrl": "./videos/posters/ab-wheel.jpg"
+  },
+  {
+    "name": "Plank",
+    "slug": "plank",
+    "exerciseDbId": "3665",
+    "matchedAnimation": "power point plank",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/plank.mp4",
+    "posterUrl": "./videos/posters/plank.jpg"
+  },
+  {
+    "name": "Side Plank",
+    "slug": "side-plank",
+    "exerciseDbId": "0705",
+    "matchedAnimation": "side bridge v. 2",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/side-plank.mp4",
+    "posterUrl": "./videos/posters/side-plank.jpg"
+  },
+  {
+    "name": "Russian Twist (Weighted)",
+    "slug": "russian-twist-weighted",
+    "exerciseDbId": "0846",
+    "matchedAnimation": "weighted russian twist",
+    "matchedEquipment": "weighted",
+    "videoUrl": "./videos/ex/russian-twist-weighted.mp4",
+    "posterUrl": "./videos/posters/russian-twist-weighted.jpg"
+  },
+  {
+    "name": "Cable Twist (Up to down)",
+    "slug": "cable-twist-up-to-down",
+    "exerciseDbId": "0862",
+    "matchedAnimation": "cable twist (up-down)",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/cable-twist-up-to-down.mp4",
+    "posterUrl": "./videos/posters/cable-twist-up-to-down.jpg"
+  },
+  {
+    "name": "Pallof Press (Cable)",
+    "slug": "pallof-press-cable",
+    "exerciseDbId": "0979",
+    "matchedAnimation": "band horizontal pallof press",
+    "matchedEquipment": "band",
+    "videoUrl": "./videos/ex/pallof-press-cable.mp4",
+    "posterUrl": "./videos/posters/pallof-press-cable.jpg"
+  },
+  {
+    "name": "Wrist Roller",
+    "slug": "wrist-roller",
+    "exerciseDbId": "0859",
+    "matchedAnimation": "wrist rollerer",
+    "matchedEquipment": "weighted",
+    "videoUrl": "./videos/ex/wrist-roller.mp4",
+    "posterUrl": "./videos/posters/wrist-roller.jpg"
+  },
+  {
+    "name": "Seated Palms Up Wrist Curl (Dumbbell)",
+    "slug": "seated-palms-up-wrist-curl-dumbbell",
+    "exerciseDbId": "0401",
+    "matchedAnimation": "dumbbell seated palms up wrist curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/seated-palms-up-wrist-curl-dumbbell.mp4",
+    "posterUrl": "./videos/posters/seated-palms-up-wrist-curl-dumbbell.jpg"
+  },
+  {
+    "name": "Seated Palms Down Wrist Curl (Dumbbell)",
+    "slug": "seated-palms-down-wrist-curl-dumbbell",
+    "exerciseDbId": "0385",
+    "matchedAnimation": "dumbbell reverse wrist curl",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/seated-palms-down-wrist-curl-dumbbell.mp4",
+    "posterUrl": "./videos/posters/seated-palms-down-wrist-curl-dumbbell.jpg"
+  },
+  {
+    "name": "Barbell Wrist Curl",
+    "slug": "barbell-wrist-curl",
+    "exerciseDbId": "0126",
+    "matchedAnimation": "barbell wrist curl",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/barbell-wrist-curl.mp4",
+    "posterUrl": "./videos/posters/barbell-wrist-curl.jpg"
+  },
+  {
+    "name": "Dead Hang",
+    "slug": "dead-hang",
+    "exerciseDbId": "0688",
+    "matchedAnimation": "scapular pull-up",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/dead-hang.mp4",
+    "posterUrl": "./videos/posters/dead-hang.jpg"
+  },
+  {
+    "name": "Shrug (Barbell)",
+    "slug": "shrug-barbell",
+    "exerciseDbId": "0095",
+    "matchedAnimation": "barbell shrug",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/shrug-barbell.mp4",
+    "posterUrl": "./videos/posters/shrug-barbell.jpg"
+  },
+  {
+    "name": "Shrug (Dumbbell)",
+    "slug": "shrug-dumbbell",
+    "exerciseDbId": "0406",
+    "matchedAnimation": "dumbbell shrug",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/shrug-dumbbell.mp4",
+    "posterUrl": "./videos/posters/shrug-dumbbell.jpg"
+  },
+  {
+    "name": "Shrug (Smith Machine)",
+    "slug": "shrug-smith-machine",
+    "exerciseDbId": "0767",
+    "matchedAnimation": "smith shrug",
+    "matchedEquipment": "smith machine",
+    "videoUrl": "./videos/ex/shrug-smith-machine.mp4",
+    "posterUrl": "./videos/posters/shrug-smith-machine.jpg"
+  },
+  {
+    "name": "Shrug (Cable)",
+    "slug": "shrug-cable",
+    "exerciseDbId": "0220",
+    "matchedAnimation": "cable shrug",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/shrug-cable.mp4",
+    "posterUrl": "./videos/posters/shrug-cable.jpg"
+  },
+  {
+    "name": "Farmers Walk",
+    "slug": "farmers-walk",
+    "exerciseDbId": "2133",
+    "matchedAnimation": "farmers walk",
+    "matchedEquipment": "dumbbell",
+    "videoUrl": "./videos/ex/farmers-walk.mp4",
+    "posterUrl": "./videos/posters/farmers-walk.jpg"
+  },
+  {
+    "name": "Kettlebell Swing",
+    "slug": "kettlebell-swing",
+    "exerciseDbId": "0549",
+    "matchedAnimation": "kettlebell swing",
+    "matchedEquipment": "kettlebell",
+    "videoUrl": "./videos/ex/kettlebell-swing.mp4",
+    "posterUrl": "./videos/posters/kettlebell-swing.jpg"
+  },
+  {
+    "name": "Kettlebell Goblet Squat",
+    "slug": "kettlebell-goblet-squat",
+    "exerciseDbId": "0534",
+    "matchedAnimation": "kettlebell goblet squat",
+    "matchedEquipment": "kettlebell",
+    "videoUrl": "./videos/ex/kettlebell-goblet-squat.mp4",
+    "posterUrl": "./videos/posters/kettlebell-goblet-squat.jpg"
+  },
+  {
+    "name": "Kettlebell Turkish Get Up",
+    "slug": "kettlebell-turkish-get-up",
+    "exerciseDbId": "0551",
+    "matchedAnimation": "kettlebell turkish get up (squat style)",
+    "matchedEquipment": "kettlebell",
+    "videoUrl": "./videos/ex/kettlebell-turkish-get-up.mp4",
+    "posterUrl": "./videos/posters/kettlebell-turkish-get-up.jpg"
+  },
+  {
+    "name": "Power Clean",
+    "slug": "power-clean",
+    "exerciseDbId": "0648",
+    "matchedAnimation": "power clean",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/power-clean.mp4",
+    "posterUrl": "./videos/posters/power-clean.jpg"
+  },
+  {
+    "name": "Clean and Jerk",
+    "slug": "clean-and-jerk",
+    "exerciseDbId": "0028",
+    "matchedAnimation": "barbell clean and press",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/clean-and-jerk.mp4",
+    "posterUrl": "./videos/posters/clean-and-jerk.jpg"
+  },
+  {
+    "name": "Thruster (Barbell)",
+    "slug": "thruster-barbell",
+    "exerciseDbId": "3305",
+    "matchedAnimation": "barbell thruster",
+    "matchedEquipment": "barbell",
+    "videoUrl": "./videos/ex/thruster-barbell.mp4",
+    "posterUrl": "./videos/posters/thruster-barbell.jpg"
+  },
+  {
+    "name": "Burpee",
+    "slug": "burpee",
+    "exerciseDbId": "1160",
+    "matchedAnimation": "burpee",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/burpee.mp4",
+    "posterUrl": "./videos/posters/burpee.jpg"
+  },
+  {
+    "name": "Sled Push",
+    "slug": "sled-push",
+    "exerciseDbId": "3636",
+    "matchedAnimation": "high knee against wall",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/sled-push.mp4",
+    "posterUrl": "./videos/posters/sled-push.jpg"
+  },
+  {
+    "name": "Running (Treadmill)",
+    "slug": "running-treadmill",
+    "exerciseDbId": "0684",
+    "matchedAnimation": "run (equipment)",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/running-treadmill.mp4",
+    "posterUrl": "./videos/posters/running-treadmill.jpg"
+  },
+  {
+    "name": "Running (Outdoor)",
+    "slug": "running-outdoor",
+    "exerciseDbId": "0685",
+    "matchedAnimation": "run",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/running-outdoor.mp4",
+    "posterUrl": "./videos/posters/running-outdoor.jpg"
+  },
+  {
+    "name": "Walking (Treadmill)",
+    "slug": "walking-treadmill",
+    "exerciseDbId": "3666",
+    "matchedAnimation": "walking on incline treadmill",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/walking-treadmill.mp4",
+    "posterUrl": "./videos/posters/walking-treadmill.jpg"
+  },
+  {
+    "name": "Cycling (Indoor)",
+    "slug": "cycling-indoor",
+    "exerciseDbId": "0798",
+    "matchedAnimation": "stationary bike walk",
+    "matchedEquipment": "leverage machine",
+    "videoUrl": "./videos/ex/cycling-indoor.mp4",
+    "posterUrl": "./videos/posters/cycling-indoor.jpg"
+  },
+  {
+    "name": "Spinning",
+    "slug": "spinning",
+    "exerciseDbId": "2138",
+    "matchedAnimation": "stationary bike run v. 3",
+    "matchedEquipment": "stationary bike",
+    "videoUrl": "./videos/ex/spinning.mp4",
+    "posterUrl": "./videos/posters/spinning.jpg"
+  },
+  {
+    "name": "Rowing Machine",
+    "slug": "rowing-machine",
+    "exerciseDbId": "0160",
+    "matchedAnimation": "cable floor seated wide-grip row",
+    "matchedEquipment": "cable",
+    "videoUrl": "./videos/ex/rowing-machine.mp4",
+    "posterUrl": "./videos/posters/rowing-machine.jpg"
+  },
+  {
+    "name": "Stair Machine (Floors)",
+    "slug": "stair-machine-floors",
+    "exerciseDbId": "2311",
+    "matchedAnimation": "walking on stepmill",
+    "matchedEquipment": "stepmill machine",
+    "videoUrl": "./videos/ex/stair-machine-floors.mp4",
+    "posterUrl": "./videos/posters/stair-machine-floors.jpg"
+  },
+  {
+    "name": "Elliptical Trainer",
+    "slug": "elliptical-trainer",
+    "exerciseDbId": "2141",
+    "matchedAnimation": "walk elliptical cross trainer",
+    "matchedEquipment": "elliptical machine",
+    "videoUrl": "./videos/ex/elliptical-trainer.mp4",
+    "posterUrl": "./videos/posters/elliptical-trainer.jpg"
+  },
+  {
+    "name": "Jump Rope",
+    "slug": "jump-rope",
+    "exerciseDbId": "2612",
+    "matchedAnimation": "jump rope",
+    "matchedEquipment": "rope",
+    "videoUrl": "./videos/ex/jump-rope.mp4",
+    "posterUrl": "./videos/posters/jump-rope.jpg"
+  },
+  {
+    "name": "Swimming",
+    "slug": "swimming",
+    "exerciseDbId": "3433",
+    "matchedAnimation": "swimmer kicks v. 2 (male)",
+    "matchedEquipment": "body weight",
+    "videoUrl": "./videos/ex/swimming.mp4",
+    "posterUrl": "./videos/posters/swimming.jpg"
+  }
+]

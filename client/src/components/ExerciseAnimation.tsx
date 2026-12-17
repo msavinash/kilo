@@ -155,8 +155,9 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(true);
   const [slowMo, setSlowMo] = useState(false);
-  const [duration, setDuration] = useState(3.6);
+  const [duration, setDuration] = useState(3.0);
   const [currentTime, setCurrentTime] = useState(0);
+  const [videoError, setVideoError] = useState(false);
   const [viewMode, setViewMode] = useState<'video' | 'muscles'>('video');
 
   // Reset player state on exercise change
@@ -164,8 +165,10 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
     setPlaying(true);
     setSlowMo(false);
     setCurrentTime(0);
+    setVideoError(false);
     const v = videoRef.current;
     if (v) {
+      v.load();
       v.playbackRate = 1;
       v.currentTime = 0;
       v.play().catch(() => {
@@ -232,52 +235,69 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
 
   const renderVideoStage = (heightClass: string) => (
     <div
-      className={`relative w-full ${heightClass} rounded-xl overflow-hidden bg-[#0D1117] border flex items-center justify-center`}
-      style={{ borderColor: 'var(--border-subtle)' }}
+      className={`relative w-full ${heightClass} rounded-xl overflow-hidden bg-white border border-slate-200/90 shadow-xs flex items-center justify-center`}
     >
-      <video
-        ref={videoRef}
-        src={biomech.videoUrl}
-        poster={biomech.posterUrl}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        onLoadedMetadata={(e) => {
-          const v = e.currentTarget;
-          if (Number.isFinite(v.duration) && v.duration > 0) {
-            setDuration(v.duration);
-          }
-          v.playbackRate = slowMo ? 0.5 : 1;
-        }}
-        onTimeUpdate={(e) => {
-          setCurrentTime(e.currentTarget.currentTime);
-        }}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        className="w-full h-full object-contain bg-[#0D1117]"
-      />
+      {videoError ? (
+        <img
+          src={biomech.posterUrl}
+          alt={exercise.name}
+          className="w-full h-full object-contain bg-white p-2"
+        />
+      ) : (
+        <video
+          ref={videoRef}
+          src={biomech.videoUrl}
+          poster={biomech.posterUrl}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          onLoadedMetadata={(e) => {
+            const v = e.currentTarget;
+            if (Number.isFinite(v.duration) && v.duration > 0) {
+              setDuration(v.duration);
+            }
+            v.playbackRate = slowMo ? 0.5 : 1;
+          }}
+          onTimeUpdate={(e) => {
+            setCurrentTime(e.currentTarget.currentTime);
+          }}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => setVideoError(true)}
+          className="w-full h-full object-contain bg-white p-2"
+        />
+      )}
 
       {/* Top-left Phase Indicator */}
-      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[11px] font-semibold text-[#64D2FF] pointer-events-none">
-        {activePhase === 'eccentric'
-          ? 'Eccentric'
-          : activePhase === 'stretchPeak'
-            ? 'Stretch / Peak'
-            : 'Concentric'}
+      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-md border border-slate-200/90 shadow-xs text-[11px] font-semibold text-slate-800 inline-flex items-center gap-1.5 pointer-events-none">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#0A84FF]" />
+        <span>
+          {activePhase === 'eccentric'
+            ? 'Eccentric'
+            : activePhase === 'stretchPeak'
+              ? 'Stretch / Peak'
+              : 'Concentric'}
+        </span>
       </div>
 
       {/* Top-right Play / Pause */}
-      <button
-        type="button"
-        onClick={togglePlay}
-        aria-label={playing ? 'Pause video' : 'Play video'}
-        className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-white text-[11px] font-semibold inline-flex items-center gap-1"
-      >
-        {playing ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-        <span>{playing ? 'Pause' : 'Play'}</span>
-      </button>
+      {!videoError && (
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={playing ? 'Pause video' : 'Play video'}
+          className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/92 hover:bg-slate-100/95 backdrop-blur-md border border-slate-200/90 shadow-xs text-slate-800 text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
+        >
+          {playing ? (
+            <Pause className="w-3 h-3 text-[#0A84FF]" />
+          ) : (
+            <Play className="w-3 h-3 text-[#0A84FF]" />
+          )}
+          <span>{playing ? 'Pause' : 'Play'}</span>
+        </button>
+      )}
     </div>
   );
 
@@ -336,9 +356,9 @@ export const ExerciseAnimation: React.FC<ExerciseAnimationProps> = ({
               <input
                 type="range"
                 min={0}
-                max={duration || 3.6}
-                step={0.05}
-                value={Math.min(currentTime, duration || 3.6)}
+                max={duration || 3.0}
+                step={0.02}
+                value={Math.min(currentTime, duration || 3.0)}
                 onChange={handleScrub}
                 aria-label="Scrub movement timeline"
                 className="w-full h-1.5 rounded-lg accent-[#0A84FF] cursor-pointer"

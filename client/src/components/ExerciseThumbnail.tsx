@@ -16,26 +16,30 @@ export const ExerciseThumbnail: React.FC<ExerciseThumbnailProps> = ({
   size = 'md',
 }) => {
   const src = getBiomechanicsPosterUrl(exerciseName, muscleGroup, isCustom);
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  if (!src || failed) {
+  if (!src || failedSrc === src) {
     return <MuscleBadge muscleGroup={muscleGroup} size={size} />;
   }
 
   const dim =
-    size === 'sm' ? 'w-9 h-9 rounded-xl' : size === 'lg' ? 'w-14 h-14 rounded-2xl' : 'w-11 h-11 rounded-xl';
+    size === 'sm'
+      ? 'w-9 h-9 rounded-xl p-0.5'
+      : size === 'lg'
+        ? 'w-14 h-14 rounded-2xl p-1'
+        : 'w-11 h-11 rounded-xl p-0.5';
 
   return (
     <div
-      className={`${dim} shrink-0 overflow-hidden border bg-[#0D1117] flex items-center justify-center`}
-      style={{ borderColor: 'var(--border-subtle)' }}
+      className={`${dim} shrink-0 overflow-hidden bg-white border border-slate-200/90 shadow-xs flex items-center justify-center`}
     >
       <img
         src={src}
         alt={exerciseName}
         loading="lazy"
-        onError={() => setFailed(true)}
-        className="w-full h-full object-cover"
+        decoding="async"
+        onError={() => setFailedSrc(src)}
+        className="w-full h-full object-contain bg-white"
       />
     </div>
   );
