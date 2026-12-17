@@ -3,6 +3,7 @@ import {
   Exercise,
   ExerciseHistoryEntry,
   ExerciseStats,
+  CsvImportPreview,
   ImportResult,
   McpApiKey,
   OAuthClient,
@@ -128,7 +129,11 @@ export const api = {
   getStatsSummary: async (): Promise<StatsSummary> => localDb.getStatsSummary(),
 
   // Import / Export (100% client-side)
-  importWorkoutCsv: async (csvText: string): Promise<ImportResult> => localDb.importWorkoutCsv(csvText),
+  previewWorkoutCsv: (csvText: string): CsvImportPreview => localDb.previewWorkoutCsv(csvText),
+  importWorkoutCsv: async (
+    csvText: string,
+    options?: { autoCreateRoutines?: boolean; skipDuplicates?: boolean }
+  ): Promise<ImportResult> => localDb.importWorkoutCsv(csvText, options),
   exportWorkoutCsv: (): string => localDb.exportWorkoutCsv(),
   exportAllJson: (): string => localDb.exportAllJson(),
   buildAiMarkdownSummary: (): string => localDb.buildAiMarkdownSummary(),

@@ -4,6 +4,7 @@ import { api } from '../api';
 import { Exercise, ExerciseHistoryEntry, ExerciseStats, Settings } from '../types';
 import { formatDateHeader, formatWeight, kgToDisplay } from '../utils';
 import { MuscleBadge } from './MuscleBadge';
+import { ExerciseAnimation } from './ExerciseAnimation';
 
 interface ExerciseDetailModalProps {
   exercise: Exercise;
@@ -11,7 +12,7 @@ interface ExerciseDetailModalProps {
   onClose: () => void;
 }
 
-type DetailTab = 'summary' | 'history' | 'prs';
+type DetailTab = 'howto' | 'summary' | 'history' | 'prs';
 
 interface LineChartProps {
   title: string;
@@ -110,7 +111,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
   settings,
   onClose,
 }) => {
-  const [tab, setTab] = useState<DetailTab>('summary');
+  const [tab, setTab] = useState<DetailTab>('howto');
   const [stats, setStats] = useState<ExerciseStats | null>(null);
   const [history, setHistory] = useState<ExerciseHistoryEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -159,11 +160,12 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
 
       {/* Segmented Tabs */}
       <div
-        className="grid grid-cols-3 border-b shrink-0"
+        className="grid grid-cols-4 border-b shrink-0"
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
       >
         {(
           [
+            { id: 'howto', label: 'How To' },
             { id: 'summary', label: 'Summary' },
             { id: 'history', label: 'History' },
             { id: 'prs', label: 'PRs' },
@@ -186,12 +188,15 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
 
       {/* Content */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 pb-10">
-        {loading ? (
+        {tab === 'howto' ? (
+          <ExerciseAnimation exercise={exercise} />
+        ) : loading ? (
           <div className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
             Loading stats...
           </div>
         ) : tab === 'summary' ? (
           <>
+            <ExerciseAnimation exercise={exercise} compact />
             <MiniLineChart
               title="Heaviest Weight"
               unit={unit}

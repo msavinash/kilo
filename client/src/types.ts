@@ -252,4 +252,20 @@ export interface ImportResult {
   importedSets: number;
   createdCustomExercises: string[];
   skippedRows: number;
+  skippedDuplicates?: number;
+  createdRoutines?: string[];
+  totalPrsCalculated?: number;
+}
+
+export interface CsvImportPreview {
+  workoutsCount: number;
+  duplicateWorkoutsCount: number;
+  newWorkoutsCount: number;
+  setsCount: number;
+  dateStart: string | null;
+  dateEnd: string | null;
+  matchedExercisesCount: number;
+  newCustomExercises: string[];
+  routineTitlesToCreate: string[];
+  skippedRows: number;
 }

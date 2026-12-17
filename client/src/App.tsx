@@ -23,6 +23,7 @@ import { HistoryTab } from './tabs/HistoryTab';
 import { ExercisesTab } from './tabs/ExercisesTab';
 import { SettingsTab } from './tabs/SettingsTab';
 import { TutorialOverlay } from './components/TutorialOverlay';
+import { CsvImportWizard } from './components/CsvImportWizard';
 import { TOUR_STEPS } from './tour/steps';
 import { autoSyncToGoogleDriveIfConnected } from './services/googleDriveSync';
 
@@ -75,6 +76,7 @@ export const App: React.FC = () => {
   const [editingRoutine, setEditingRoutine] = useState<{ mode: 'new' | 'edit'; routine: Routine | null } | null>(null);
   const [selectedWorkout, setSelectedWorkout] = useState<Workout | null>(null);
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null);
+  const [showMigrationWizard, setShowMigrationWizard] = useState(false);
 
   // Interactive Spotlight Tutorial
   const [tourStep, setTourStep] = useState<number | null>(null);
@@ -697,6 +699,7 @@ export const App: React.FC = () => {
           onCreateFolder={handleCreateFolder}
           onDeleteFolder={handleDeleteFolder}
           onStartTutorial={handleStartTutorial}
+          onOpenMigrationWizard={() => setShowMigrationWizard(true)}
           showWelcomeBanner={!welcomeDismissed && tourStep === null}
           onDismissWelcomeBanner={dismissWelcome}
         />
@@ -730,6 +733,7 @@ export const App: React.FC = () => {
           onUpdateSettings={handleUpdateSettings}
           onDataImported={refreshAll}
           onStartTutorial={handleStartTutorial}
+          onOpenMigrationWizard={() => setShowMigrationWizard(true)}
         />
       )}
 
@@ -814,6 +818,16 @@ export const App: React.FC = () => {
           exercise={selectedExercise}
           settings={settings}
           onClose={() => setSelectedExercise(null)}
+        />
+      )}
+
+      {/* KILO Migration Wizard */}
+      {showMigrationWizard && (
+        <CsvImportWizard
+          onClose={() => setShowMigrationWizard(false)}
+          onImported={refreshAll}
+          onGoToHistory={() => setActiveTab('history')}
+          onGoToWorkout={() => setActiveTab('workout')}
         />
       )}
 

@@ -3,6 +3,7 @@ import {
   ExerciseHistoryEntry,
   ExerciseStats,
   ExerciseStatsPoint,
+  CsvImportPreview,
   ImportResult,
   PreviousSet,
   Routine,
@@ -695,9 +696,105 @@ export const localDb = {
     };
   },
 
-  // workout CSV Import
-  importWorkoutCsv(csvText: string): ImportResult {
+  // workout CSV Preview (100% local, non-mutating)
+  previewWorkoutCsv(csvText: string): CsvImportPreview {
     const db = readDb();
+    const lines = csvText
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .split('\n')
+      .filter((l) => l.trim().length > 0);
+
+    if (lines.length < 2) {
+      throw new Error('CSV must include a header row and at least one set row');
+    }
+
+    const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().trim());
+    const col = (name: string) => headers.indexOf(name);
+    const idxTitle = col('title');
+    const idxStart = col('start_time');
+    const idxExTitle = col('exercise_title');
+
+    if (idxExTitle < 0) {
+      throw new Error('Invalid workout CSV: missing exercise_title column');
+    }
+
+    const exByLowerName = new Map(db.exercises.map((e) => [e.name.toLowerCase(), e]));
+    const existingWorkoutKeys = new Set(
+      db.workouts.map((w) => `${w.title.toLowerCase()}__${new Date(w.startTime).toISOString()}`)
+    );
+    const existingRoutineTitles = new Set(db.routines.map((r) => r.title.toLowerCase()));
+
+    const workoutKeys = new Map<string, { title: string; startIso: string }>();
+    const matchedExSet = new Set<string>();
+    const newCustomExSet = new Set<string>();
+    const routineTitleSet = new Set<string>();
+    let setsCount = 0;
+    let skippedRows = 0;
+
+    for (let i = 1; i < lines.length; i++) {
+      const row = parseCsvLine(lines[i]);
+      const exName = row[idxExTitle]?.trim();
+      if (!exName) {
+        skippedRows += 1;
+        continue;
+      }
+
+      const wTitle = (idxTitle >= 0 ? row[idxTitle] : '') || 'Imported Workout';
+      const rawStart = (idxStart >= 0 ? row[idxStart] : '') || new Date().toISOString();
+      const startIso = Number.isNaN(Date.parse(rawStart))
+        ? new Date().toISOString()
+        : new Date(rawStart).toISOString();
+      const wKey = `${wTitle.toLowerCase()}__${startIso}`;
+
+      if (!workoutKeys.has(wKey)) {
+        workoutKeys.set(wKey, { title: wTitle, startIso });
+      }
+
+      if (!existingRoutineTitles.has(wTitle.toLowerCase())) {
+        routineTitleSet.add(wTitle);
+      }
+
+      if (exByLowerName.has(exName.toLowerCase())) {
+        matchedExSet.add(exName.toLowerCase());
+      } else {
+        newCustomExSet.add(exName);
+      }
+      setsCount += 1;
+    }
+
+    const dates = Array.from(workoutKeys.values())
+      .map((w) => w.startIso)
+      .sort((a, b) => Date.parse(a) - Date.parse(b));
+
+    let duplicateWorkoutsCount = 0;
+    for (const key of workoutKeys.keys()) {
+      if (existingWorkoutKeys.has(key)) duplicateWorkoutsCount += 1;
+    }
+
+    return {
+      workoutsCount: workoutKeys.size,
+      duplicateWorkoutsCount,
+      newWorkoutsCount: Math.max(0, workoutKeys.size - duplicateWorkoutsCount),
+      setsCount,
+      dateStart: dates[0] || null,
+      dateEnd: dates[dates.length - 1] || null,
+      matchedExercisesCount: matchedExSet.size,
+      newCustomExercises: Array.from(newCustomExSet),
+      routineTitlesToCreate: Array.from(routineTitleSet),
+      skippedRows,
+    };
+  },
+
+  // workout CSV Import (with duplicate-skip & optional smart routine builder)
+  importWorkoutCsv(
+    csvText: string,
+    options?: { autoCreateRoutines?: boolean; skipDuplicates?: boolean }
+  ): ImportResult {
+    const db = readDb();
+    const skipDuplicates = options?.skipDuplicates ?? true;
+    const autoCreateRoutines = options?.autoCreateRoutines ?? false;
+
     const lines = csvText
       .replace(/\r\n/g, '\n')
       .replace(/\r/g, '\n')
@@ -731,6 +828,9 @@ export const localDb = {
     }
 
     const exByLowerName = new Map(db.exercises.map((e) => [e.name.toLowerCase(), e]));
+    const existingWorkoutKeys = new Set(
+      db.workouts.map((w) => `${w.title.toLowerCase()}__${new Date(w.startTime).toISOString()}`)
+    );
     const createdCustomExercises: string[] = [];
     let importedSets = 0;
     let skippedRows = 0;
@@ -770,7 +870,7 @@ export const localDb = {
       const endIso = Number.isNaN(Date.parse(rawEnd)) ? startIso : new Date(rawEnd).toISOString();
       const desc = idxDesc >= 0 ? row[idxDesc] || '' : '';
 
-      const wKey = `${wTitle}__${startIso}`;
+      const wKey = `${wTitle.toLowerCase()}__${startIso}`;
       if (!grouped.has(wKey)) {
         grouped.set(wKey, {
           title: wTitle,
@@ -842,11 +942,18 @@ export const localDb = {
         rpe: rpe !== null && !Number.isNaN(rpe) ? rpe : null,
         completed: true,
       });
-      importedSets += 1;
     }
 
+    let importedWorkouts = 0;
+    let skippedDuplicates = 0;
     let importedExercises = 0;
-    for (const wGroup of grouped.values()) {
+    const newlyAddedWorkouts: Workout[] = [];
+
+    for (const [wKey, wGroup] of grouped.entries()) {
+      if (skipDuplicates && existingWorkoutKeys.has(wKey)) {
+        skippedDuplicates += 1;
+        continue;
+      }
       const durationSeconds = Math.max(
         60,
         Math.floor(
@@ -855,6 +962,7 @@ export const localDb = {
       );
       const exList = Array.from(wGroup.exercises.values()).map((entry, idx) => {
         importedExercises += 1;
+        importedSets += entry.sets.length;
         return {
           id: uid(),
           exerciseId: entry.exercise.id,
@@ -870,7 +978,7 @@ export const localDb = {
         };
       });
 
-      db.workouts.push({
+      const createdW: Workout = {
         id: `workout-${uid()}`,
         routineId: null,
         title: wGroup.title,
@@ -879,18 +987,79 @@ export const localDb = {
         endTime: wGroup.endTime,
         durationSeconds,
         exercises: exList,
-      });
+      };
+      db.workouts.push(createdW);
+      newlyAddedWorkouts.push(createdW);
+      importedWorkouts += 1;
+    }
+
+    // Optional Smart Routine Builder: build a Routine from the most recent session of each unique title
+    const createdRoutines: string[] = [];
+    if (autoCreateRoutines && newlyAddedWorkouts.length > 0) {
+      const existingRoutineTitles = new Set(db.routines.map((r) => r.title.toLowerCase()));
+      const latestByTitle = new Map<string, Workout>();
+      for (const w of newlyAddedWorkouts) {
+        const key = w.title.toLowerCase();
+        const prev = latestByTitle.get(key);
+        if (!prev || Date.parse(w.startTime) > Date.parse(prev.startTime)) {
+          latestByTitle.set(key, w);
+        }
+      }
+
+      const now = new Date().toISOString();
+      for (const [key, w] of latestByTitle.entries()) {
+        if (existingRoutineTitles.has(key)) continue;
+        db.routines.push({
+          id: `routine-${uid()}`,
+          folderId: null,
+          title: w.title,
+          notes: `Imported from KILO (${w.exercises.length} exercises)`,
+          createdAt: now,
+          updatedAt: now,
+          exercises: w.exercises.map((ex, idx) => ({
+            id: uid(),
+            exerciseId: ex.exerciseId,
+            exerciseName: ex.exerciseName,
+            muscleGroup: ex.muscleGroup,
+            equipment: ex.equipment,
+            exerciseType: ex.exerciseType,
+            sortOrder: idx,
+            supersetId: ex.supersetId,
+            restTimerSeconds: ex.restTimerSeconds,
+            notes: ex.notes,
+            sets: ex.sets.map((s, sIdx) => ({
+              id: uid(),
+              setIndex: sIdx,
+              setType: s.setType,
+              weightKg: s.weightKg,
+              reps: s.reps,
+              distanceKm: s.distanceKm,
+              durationSeconds: s.durationSeconds,
+              rpe: s.rpe,
+            })),
+          })),
+        });
+        createdRoutines.push(w.title);
+      }
     }
 
     db.exercises.sort((a, b) => a.name.localeCompare(b.name));
     recomputeWorkoutTotalsAndPrs(db);
     writeDb(db);
 
+    const newIds = new Set(newlyAddedWorkouts.map((w) => w.id));
+    const totalPrsCalculated = db.workouts
+      .filter((w) => newIds.has(w.id))
+      .reduce((acc, w) => acc + (w.prCount || 0), 0);
+
     return {
-      importedWorkouts: grouped.size,
+      importedWorkouts,
+      skippedDuplicates,
       importedExercises,
       importedSets,
       createdCustomExercises,
+      createdRoutines,
+      totalPrsCalculated,
       skippedRows,
     };
   },

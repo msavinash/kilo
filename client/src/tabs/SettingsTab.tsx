@@ -18,6 +18,7 @@ import {
   ChevronDown,
   ChevronRight,
   FileText,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { api, getCustomServerUrl, setCustomServerUrl } from '../api';
 import {
@@ -36,6 +37,7 @@ interface SettingsTabProps {
   onUpdateSettings: (patch: Partial<Settings>) => Promise<void>;
   onDataImported: () => Promise<void>;
   onStartTutorial: () => void;
+  onOpenMigrationWizard: () => void;
 }
 
 type SetupClientTab = 'gemini' | 'claude' | 'chatgpt' | 'cursor' | 'json';
@@ -57,6 +59,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
   onUpdateSettings,
   onDataImported,
   onStartTutorial,
+  onOpenMigrationWizard,
 }) => {
   // Zero-Server Google Drive Sync state
   const [driveState, setDriveState] = useState<GoogleDriveSyncState>(() => getGoogleDriveSyncState());
@@ -598,12 +601,22 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
           />
           <button
             type="button"
+            onClick={onOpenMigrationWizard}
+            className="w-full py-3 rounded-xl bg-[#0A84FF] hover:bg-[#1E90FF] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+          >
+            <FileSpreadsheet className="w-4 h-4" />
+            <span>Migrate from KILO (Guided Wizard)</span>
+          </button>
+
+          <button
+            type="button"
             disabled={importing}
             onClick={() => fileInputRef.current?.click()}
-            className="w-full py-2.5 rounded-xl bg-[#0A84FF] text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+            style={{ backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
           >
-            <Upload className="w-4 h-4" />
-            <span>{importing ? 'Importing workout CSV...' : 'Import workout CSV'}</span>
+            <Upload className="w-3.5 h-3.5 text-[#0A84FF]" />
+            <span>{importing ? 'Importing workout CSV...' : 'Quick Upload CSV File'}</span>
           </button>
 
           {importResult && (

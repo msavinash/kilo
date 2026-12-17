@@ -12,6 +12,7 @@ import {
   X,
   HelpCircle,
   Sparkles,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { Exercise, Routine, RoutineFolder } from '../types';
 
@@ -29,6 +30,7 @@ interface WorkoutTabProps {
   onCreateFolder: (name: string) => Promise<void>;
   onDeleteFolder: (id: string) => Promise<void>;
   onStartTutorial: () => void;
+  onOpenMigrationWizard: () => void;
   showWelcomeBanner: boolean;
   onDismissWelcomeBanner: () => void;
 }
@@ -47,6 +49,7 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
   onCreateFolder,
   onDeleteFolder,
   onStartTutorial,
+  onOpenMigrationWizard,
   showWelcomeBanner,
   onDismissWelcomeBanner,
 }) => {
@@ -206,6 +209,23 @@ export const WorkoutTab: React.FC<WorkoutTabProps> = ({
         >
           <Plus className="w-4 h-4 text-[#0A84FF]" />
           <span>Start Empty Workout</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenMigrationWizard}
+          className="w-full py-2.5 px-4 rounded-xl border flex items-center justify-between text-xs font-semibold transition-colors"
+          style={{
+            backgroundColor: 'var(--bg-card)',
+            borderColor: 'var(--border-subtle)',
+            color: 'var(--text-secondary)',
+          }}
+        >
+          <span className="inline-flex items-center gap-2">
+            <FileSpreadsheet className="w-4 h-4 text-[#0A84FF]" />
+            <span>Coming from KILO? Migrate your history &amp; routines</span>
+          </span>
+          <span className="text-[#0A84FF] shrink-0">Import →</span>
         </button>
       </section>
 
