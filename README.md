@@ -2,6 +2,8 @@
 
 **Open-source, zero-hosting, mobile-first personal workout tracker — built for precision personal strength logging, with zero-server Google Drive AI Sync (Gemini, Claude, ChatGPT), an interactive spotlight tutorial, and an optional self-hosted Universal MCP server.**
 
+> **Live Zero-Hosting Mobile PWA:** **[https://msavinash.github.io/kilo/](https://msavinash.github.io/kilo/)** — open on your phone and tap **Add to Home Screen** (runs 100% offline, $0 hosting).
+
 > **100% personal tracking. $0 hosting.** Zero social feeds, zero followers, zero public sharing, zero paywalls, and **zero backend server required** — fork the repo, enable GitHub Pages, and install KILO straight to your phone in 60 seconds.
 
 ---
@@ -30,9 +32,9 @@
 
 Anyone can get a private, live, zero-cost mobile PWA on **GitHub Pages**:
 
-1. **Fork** this repository on GitHub.
-2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or trigger the **Deploy KILO PWA to GitHub Pages** workflow under **Actions**).
+1. **Fork** [msavinash/kilo](https://github.com/msavinash/kilo) on GitHub.
+2. Either deploy `client/dist` to a `gh-pages` branch, or copy `docs/deploy-pages.yml` to `.github/workflows/deploy-pages.yml` and set **Settings → Pages → Source** to **GitHub Actions**.
+3. Push to `main` (or run the workflow under **Actions**).
    - *(Optional)* Add a `VITE_GOOGLE_CLIENT_ID` repository variable under **Settings → Secrets and variables → Actions → Variables** if you want Google Drive Auto-Sync pre-filled for your deployment (you can also paste your Client ID directly in the app's Settings tab).
 4. Open your `https://<your-username>.github.io/kilo/` URL on your phone and tap **Add to Home Screen** (iOS Safari / Android Chrome).
 
@@ -41,7 +43,7 @@ Everything runs 100% locally on your device — even in airplane mode at the gym
 ### Run the Zero-Server App Locally
 
 ```bash
-git clone https://github.com/your-org/kilo.git
+git clone https://github.com/msavinash/kilo.git
 cd kilo
 npm --prefix client install
 npm --prefix client run dev
@@ -124,8 +126,6 @@ npm start
 
 ```text
 kilo/
-├── .github/workflows/
-│   └── deploy-pages.yml     # Automatic zero-hosting GitHub Pages PWA deployment
 ├── client/                  # Standalone mobile-first React + Vite + Tailwind PWA
 │   └── src/
 │       ├── localDb/         # 100% client-side offline store + 167 exercises & starter routines
@@ -140,6 +140,7 @@ kilo/
 │   ├── src/mcp/             # Streamable HTTP MCP server (/mcp)
 │   └── tests/               # Vitest + Supertest integration tests
 ├── docs/
+│   ├── deploy-pages.yml     # GitHub Actions workflow template for GitHub Pages PWA deploy
 │   ├── mcp-setup.md         # Zero-Server Google Drive Sync vs. Self-Hosted Universal MCP guide
 │   └── gemini-mcp-setup.md  # Dedicated Google Gemini Connected Apps (MCP) walkthrough
 ├── Dockerfile               # Multi-stage Node 22 production build (optional self-hosted mode)
